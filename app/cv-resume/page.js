@@ -22,16 +22,12 @@ export default function CvResumePage() {
           <div className="cv-header-layout">
             <div className="cv-header-copy">
               <h1>Rafi Ahammed Ullas</h1>
-              <p>
-                Rajshahi, Bangladesh · <a href="tel:+8801708341448">+8801708341448</a> ·{" "}
-                <a href="mailto:engrrafi866@gmail.com">engrrafi866@gmail.com</a>
-              </p>
-              <p className="cv-profile-links">
-                <a href="https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/" target="_blank" rel="noreferrer">LinkedIn</a>
-                <span>·</span>
-                <a href="/">Portfolio Website</a>
-              </p>
-              <SocialLinks className="cv-social-links" />
+              <p>Rajshahi, Bangladesh</p>
+              <div className="cv-header-link-icons" aria-label="Contact and profile links">
+                <a className="cv-header-icon-link" href="tel:+8801708341448" aria-label="Call" title="Call"><span aria-hidden="true">☎</span></a>
+                <a className="cv-header-icon-link" href="/" aria-label="Portfolio website" title="Portfolio website"><span aria-hidden="true">⌂</span></a>
+                <SocialLinks className="cv-social-links" />
+              </div>
             </div>
             <img className="cv-profile-photo" src="/cv-profile-photo.jpg" alt="Rafi Ahammed Ullas — profile photograph" />
           </div>
@@ -110,12 +106,12 @@ export default function CvResumePage() {
             <div>
               <h3>Abdur Rashid</h3>
               <p>Chief Instructor, Rajshahi Mohila Polytechnic Institute</p>
-              <p className="cv-reference-phone">Phone: <a href="tel:+8801552498515">+8801552498515</a></p>
+              <p className="cv-reference-phone"><a className="cv-reference-icon-link" href="tel:+8801552498515" aria-label="Call Abdur Rashid" title="Call"><span aria-hidden="true">☎</span></a></p>
             </div>
             <div>
               <h3>Fazlul Huq</h3>
               <p>Instructor, Rajshahi Polytechnic Institute</p>
-              <p className="cv-reference-phone">Phone: <a href="tel:+8801913540578">+8801913540578</a></p>
+              <p className="cv-reference-phone"><a className="cv-reference-icon-link" href="tel:+8801913540578" aria-label="Call Fazlul Huq" title="Call"><span aria-hidden="true">☎</span></a></p>
             </div>
           </div>
         </section>
