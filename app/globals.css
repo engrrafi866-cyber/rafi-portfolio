@@ -1924,3 +1924,12 @@ img {
 .activity-stat-note {
   min-height: 1.4em;
 }
+
+
+/* YouTube social link accent */
+.social-icon-youtube {
+  background: #ff0033;
+  color: #fff;
+  font-size: 0.72rem;
+  letter-spacing: 0;
+}
