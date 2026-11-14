@@ -1,4 +1,41 @@
-export const metadata = { title: "CV / Resume" };
+const siteUrl = "https://rafi-portfolio-blush.vercel.app";
+const profileImage =
+  "https://rafi984.wordpress.com/wp-content/uploads/2026/11/rafi-profile-photo.jpg?w=1024";
+
+export const metadata = {
+  title: "CV / Resume",
+  description:
+    "View the CV of Rafi Ahammed Ullas: Computer Science and Engineering student, Computer Technology diploma background, education, and core skills.",
+  alternates: {
+    canonical: "/cv-resume/"
+  },
+  robots: {
+    index: true,
+    follow: true
+  },
+  openGraph: {
+    type: "profile",
+    url: "/cv-resume/",
+    siteName: "Rafi Ahammed Ullas | Portfolio",
+    title: "Rafi Ahammed Ullas - CV / Resume",
+    description:
+      "Academic background, core skills, and career objective of Rafi Ahammed Ullas.",
+    images: [
+      {
+        url: profileImage,
+        width: 1024,
+        height: 1024,
+        alt: "Portrait of Rafi Ahammed Ullas"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary",
+    title: "Rafi Ahammed Ullas - CV / Resume",
+    description:
+      "Academic background, core skills, and career objective of Rafi Ahammed Ullas."
+  }
+};
 
 const education = [
   {
@@ -27,14 +64,62 @@ const skills = [
   "Computer Operation"
 ];
 
+const profileJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Rafi Ahammed Ullas",
+  url: `${siteUrl}/cv-resume/`,
+  image: profileImage,
+  email: "mailto:engrrafi866@gmail.com",
+  jobTitle: "Computer Science and Engineering Student",
+  description:
+    "Computer Science and Engineering student with a Computer Technology diploma background and skills in graphic design, Microsoft Office, office management, and computer operation.",
+  sameAs: [
+    "https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/"
+  ],
+  knowsAbout: skills,
+  alumniOf: [
+    {
+      "@type": "EducationalOrganization",
+      name: "Rajshahi Polytechnic Institute"
+    },
+    {
+      "@type": "EducationalOrganization",
+      name: "Joteraghob Bilateral High School"
+    }
+  ],
+  affiliation: {
+    "@type": "CollegeOrUniversity",
+    name: "North Bengal International University"
+  }
+};
+
 export default function CvResumePage() {
   return (
     <div className="cv-page content-wrap">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }}
+      />
+
       <header className="cv-page-intro">
         <p className="eyebrow">PROFESSIONAL PROFILE</p>
         <h1>Curriculum Vitae</h1>
         <p>Academic background, core skills, and career objective.</p>
       </header>
+
+      <div className="cv-actions">
+        <a
+          className="cv-download-link"
+          href="/rafi-ahammed-ullas-cv.txt"
+          download
+        >
+          Download ATS-friendly CV (.txt)
+        </a>
+        <p className="cv-actions-note">
+          You can also print this page and choose “Save as PDF”.
+        </p>
+      </div>
 
       <article className="cv-sheet">
         <header className="cv-header">
