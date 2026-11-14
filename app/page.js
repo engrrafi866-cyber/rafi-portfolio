@@ -1,5 +1,6 @@
 import Link from "next/link";
 import SocialLinks from "../components/SocialLinks";
+import EngagementDashboard from "../components/EngagementDashboard";
 
 const sections = [
   { number: "01", label: "ABOUT", title: "Who I am", description: "A curious learner interested in technology, creative work, and discovering new experiences.", href: "/about/", action: "Read about me" },
@@ -43,6 +44,8 @@ export default function HomePage() {
       </section>
 
       <div className="section-divider" />
+
+      <EngagementDashboard />
 
       <section className="overview">
         <div className="section-heading">
