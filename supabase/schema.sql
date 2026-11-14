@@ -1,6 +1,6 @@
 -- Rafi Portfolio: privacy-conscious visitor and engagement counters
--- Run this entire file once in the Supabase SQL Editor.
--- Public visitors are counted by a random browser ID, not by name, email, IP, or phone number.
+-- Run this entire file in the Supabase SQL Editor.
+-- Visitor totals use a random browser ID, not names, emails, phone numbers, or IP addresses.
 
 create table if not exists public.portfolio_visitors (
   visitor_id uuid primary key,
@@ -23,14 +23,22 @@ create index if not exists portfolio_shares_created_at_idx
 
 create table if not exists public.portfolio_comments (
   id bigint generated always as identity primary key,
+  visitor_id uuid,
   display_name text not null default 'Visitor',
   message text not null,
-  status text not null default 'pending' check (status in ('pending', 'approved', 'rejected')),
+  status text not null default 'pending'
+    check (status in ('pending', 'approved', 'rejected')),
   created_at timestamptz not null default now()
 );
 
+alter table public.portfolio_comments
+  add column if not exists visitor_id uuid;
+
 create index if not exists portfolio_comments_status_created_at_idx
   on public.portfolio_comments (status, created_at desc);
+
+create index if not exists portfolio_comments_visitor_created_at_idx
+  on public.portfolio_comments (visitor_id, created_at desc);
 
 alter table public.portfolio_visitors enable row level security;
 alter table public.portfolio_likes enable row level security;
@@ -114,6 +122,7 @@ begin
     raise exception 'A visitor ID is required';
   end if;
 
+  -- Avoid accidental double-counting from repeated taps within 30 seconds.
   if exists (
     select 1 from public.portfolio_shares
     where visitor_id = p_visitor_id
@@ -129,7 +138,10 @@ begin
 end;
 $$;
 
+drop function if exists public.submit_portfolio_comment(text, text);
+
 create or replace function public.submit_portfolio_comment(
+  p_visitor_id uuid,
   p_display_name text,
   p_message text
 )
@@ -141,7 +153,12 @@ as $$
 declare
   clean_name text;
   clean_message text;
+  recent_comments integer;
 begin
+  if p_visitor_id is null then
+    raise exception 'A visitor ID is required';
+  end if;
+
   clean_name := coalesce(nullif(left(btrim(coalesce(p_display_name, '')), 40), ''), 'Visitor');
   clean_message := btrim(coalesce(p_message, ''));
 
@@ -149,8 +166,21 @@ begin
     raise exception 'Comment must be between 2 and 500 characters';
   end if;
 
-  insert into public.portfolio_comments (display_name, message, status)
-  values (clean_name, clean_message, 'pending');
+  select count(*) into recent_comments
+  from public.portfolio_comments
+  where visitor_id = p_visitor_id
+    and created_at > now() - interval '1 hour';
+
+  if recent_comments >= 3 then
+    raise exception 'Please wait before submitting another comment';
+  end if;
+
+  insert into public.portfolio_visitors (visitor_id)
+  values (p_visitor_id)
+  on conflict (visitor_id) do nothing;
+
+  insert into public.portfolio_comments (visitor_id, display_name, message, status)
+  values (p_visitor_id, clean_name, clean_message, 'pending');
 end;
 $$;
 
@@ -192,7 +222,7 @@ revoke all on function public.record_portfolio_visit(uuid) from public;
 revoke all on function public.toggle_portfolio_like(uuid) from public;
 revoke all on function public.is_portfolio_liked(uuid) from public;
 revoke all on function public.record_portfolio_share(uuid) from public;
-revoke all on function public.submit_portfolio_comment(text, text) from public;
+revoke all on function public.submit_portfolio_comment(uuid, text, text) from public;
 revoke all on function public.get_portfolio_stats() from public;
 revoke all on function public.get_approved_portfolio_comments() from public;
 
@@ -200,9 +230,9 @@ grant execute on function public.record_portfolio_visit(uuid) to anon, authentic
 grant execute on function public.toggle_portfolio_like(uuid) to anon, authenticated;
 grant execute on function public.is_portfolio_liked(uuid) to anon, authenticated;
 grant execute on function public.record_portfolio_share(uuid) to anon, authenticated;
-grant execute on function public.submit_portfolio_comment(text, text) to anon, authenticated;
+grant execute on function public.submit_portfolio_comment(uuid, text, text) to anon, authenticated;
 grant execute on function public.get_portfolio_stats() to anon, authenticated;
 grant execute on function public.get_approved_portfolio_comments() to anon, authenticated;
 
--- To publish a comment after reviewing it, run:
+-- Review comments in Table Editor. Approve one with:
 -- update public.portfolio_comments set status = 'approved' where id = 1;
