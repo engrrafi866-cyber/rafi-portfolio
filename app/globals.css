@@ -369,3 +369,19 @@ img { max-width: 100%; height: auto; }
   .header-socials { flex: 0 0 auto; gap: 4px; padding-left: 7px; }
   .header-social-icon { width: 28px; height: 28px; border-radius: 8px; }
 }
+
+
+/* Slightly smaller navigation labels so more menu items fit at a glance */
+.header-nav-group .main-nav { gap: clamp(7px, .8vw, 11px); }
+.header-nav-group .main-nav a {
+  font-size: .76rem;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+@media (max-width: 1050px) {
+  .header-nav-group .main-nav a { font-size: .74rem; }
+}
+@media (max-width: 700px) {
+  .header-nav-group .main-nav { gap: 10px; }
+  .header-nav-group .main-nav a { font-size: .70rem; }
+}
