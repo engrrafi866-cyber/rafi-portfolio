@@ -304,3 +304,68 @@ img { max-width: 100%; height: auto; }
 /* YouTube brand treatment for the header social icon */
 .header-social-youtube { background: #e62117; border-color: #e62117; color: #fff; }
 .header-social-youtube:hover { background: #c91d14; border-color: #fff; color: #fff; }
+
+
+/* Keep every navigation item and social icon on one horizontal line */
+.header-nav-group {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(7px, 1vw, 14px);
+}
+.header-nav-group .main-nav {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(9px, 1.15vw, 16px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+.header-nav-group .main-nav::-webkit-scrollbar { display: none; }
+.header-nav-group .main-nav a { flex: 0 0 auto; white-space: nowrap; }
+.header-socials { flex: 0 0 auto; white-space: nowrap; }
+@media (max-width: 1050px) {
+  .header-nav-group {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+  }
+  .header-nav-group .main-nav {
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .header-socials { flex: 0 0 auto; }
+}
+@media (max-width: 700px) {
+  .header-nav-group {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 7px;
+  }
+  .header-nav-group .main-nav {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    flex-wrap: nowrap;
+    gap: 13px;
+    overflow-x: auto;
+    padding: 2px 0 5px;
+  }
+  .header-nav-group .main-nav a { flex: 0 0 auto; font-size: .78rem; }
+  .header-socials { flex: 0 0 auto; gap: 4px; padding-left: 7px; }
+  .header-social-icon { width: 28px; height: 28px; border-radius: 8px; }
+}
