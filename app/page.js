@@ -28,7 +28,7 @@ export default function HomePage() {
         </div>
         <div className="hero-visual">
           <div className="portrait-frame">
-            <img src="/cv-profile-photo.jpg" alt="Portrait of Rafi Ahammed Ullas" width="220" height="275" />
+            <img className="hero-profile-photo" src="/cv-profile-photo.jpg?v=20261114" alt="Portrait of Rafi Ahammed Ullas" width="240" height="320" fetchPriority="high" decoding="async" />
           </div>
           <p className="portrait-caption">TECHNOLOGY · CREATIVE SKILLS · JOURNEYS</p>
         </div>
