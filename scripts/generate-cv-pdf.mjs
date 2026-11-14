@@ -88,6 +88,7 @@ try {
   const address = server.address();
   const baseUrl = `http://127.0.0.1:${address.port}`;
 
+  console.log("Starting headless Chromium for CV PDF generation...");
   browser = await puppeteer.launch({
     args: chromium.args,
     executablePath: await chromium.executablePath(),
@@ -103,8 +104,9 @@ try {
   page.setDefaultNavigationTimeout(60000);
   page.setDefaultTimeout(30000);
 
+  console.log("Loading the exported CV page...");
   const response = await page.goto(`${baseUrl}/cv-resume/`, {
-    waitUntil: "networkidle2",
+    waitUntil: "domcontentloaded",
     timeout: 60000
   });
 
@@ -125,8 +127,8 @@ try {
     );
   });
 
-  const hasCv = await page.locator(".cv-resume-document").count();
-  if (!hasCv) throw new Error("The rendered CV document was not found.");
+  await page.waitForSelector(".cv-resume-document", { visible: true });
+  console.log("CV page loaded; rendering the PDF...");
 
   // Use the CV page's own print stylesheet and disable reveal effects for a complete export.
   await page.emulateMediaType("print");
