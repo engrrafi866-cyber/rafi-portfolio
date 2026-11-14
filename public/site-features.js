@@ -89,11 +89,17 @@
   async function rpc(functionName, payload) {
     const response = await fetch(supabaseUrl + "/rest/v1/rpc/" + functionName, {
       method: "POST",
-      headers: {
-        apikey: anonKey,
-        Authorization: "Bearer " + anonKey,
-        "Content-Type": "application/json"
-      },
+      headers: (() => {
+        const headers = {
+          apikey: anonKey,
+          "Content-Type": "application/json"
+        };
+        // Legacy anon keys are JWTs; newer sb_publishable keys are not.
+        if (anonKey.startsWith("eyJ")) {
+          headers.Authorization = "Bearer " + anonKey;
+        }
+        return headers;
+      })(),
       body: JSON.stringify(payload || {})
     });
 
