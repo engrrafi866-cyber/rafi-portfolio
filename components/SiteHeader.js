@@ -16,6 +16,10 @@ export default function SiteHeader() {
         <Link className="brand" href="/" aria-label="Rafi Ahammed Ullas home">
           <span className="brand-name">Rafi Ahammed Ullas</span>
         </Link>
+        <div className="header-clock" aria-label="Bangladesh live date and time">
+          <span className="header-clock-date"><span className="header-clock-label">DATE</span><strong data-bangladesh-date>Loading…</strong></span>
+          <span className="header-clock-time"><span className="header-clock-label">BANGLADESH TIME</span><time data-bangladesh-clock>--:--:--</time></span>
+        </div>
         <nav className="main-nav" aria-label="Main navigation">
           {links.map((link) => <Link href={link.href} key={link.href}>{link.label}</Link>)}
         </nav>
