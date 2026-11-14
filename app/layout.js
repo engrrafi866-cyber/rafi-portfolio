@@ -58,6 +58,7 @@ export default function RootLayout({ children }) {
         <SiteHeader />
         <main className="site-main">{children}</main>
         <SiteFooter />
+        <script src="/site-features.js" defer></script>
       </body>
     </html>
   );
