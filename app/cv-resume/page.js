@@ -18,17 +18,22 @@ export default function CvResumePage() {
       <div className="cv-actions"><PrintCvButton /></div>
       <article className="cv-resume-document">
         <header className="cv-resume-header">
-          <p className="eyebrow">CURRICULUM VITAE · CV 2K26</p>
-          <h1>Rafi Ahammed Ullas</h1>
-          <p>
-            Rajshahi, Bangladesh · <a href="tel:+8801708341448">+8801708341448</a> ·{" "}
-            <a href="mailto:engrrafi866@gmail.com">engrrafi866@gmail.com</a>
-          </p>
-          <p className="cv-profile-links">
-            <a href="https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/" target="_blank" rel="noreferrer">LinkedIn</a>
-            <span>·</span>
-            <a href="/">Portfolio Website</a>
-          </p>
+          <div className="cv-header-layout">
+            <div className="cv-header-copy">
+              <p className="eyebrow">CURRICULUM VITAE · CV 2K26</p>
+              <h1>Rafi Ahammed Ullas</h1>
+              <p>
+                Rajshahi, Bangladesh · <a href="tel:+8801708341448">+8801708341448</a> ·{" "}
+                <a href="mailto:engrrafi866@gmail.com">engrrafi866@gmail.com</a>
+              </p>
+              <p className="cv-profile-links">
+                <a href="https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/" target="_blank" rel="noreferrer">LinkedIn</a>
+                <span>·</span>
+                <a href="/">Portfolio Website</a>
+              </p>
+            </div>
+            <img className="cv-profile-photo" src="/cv-profile-photo.jpg" alt="Rafi Ahammed Ullas — profile photograph" />
+          </div>
         </header>
 
         <section className="cv-card">
@@ -101,8 +106,16 @@ export default function CvResumePage() {
         <section className="cv-card">
           <h2>References</h2>
           <div className="cv-reference-grid">
-            <div><h3>Abdur Rashid</h3><p>Chief Instructor, Rajshahi Mohila Polytechnic Institute</p></div>
-            <div><h3>Fazlul Huq</h3><p>Instructor, Rajshahi Polytechnic Institute</p></div>
+            <div>
+              <h3>Abdur Rashid</h3>
+              <p>Chief Instructor, Rajshahi Mohila Polytechnic Institute</p>
+              <p className="cv-reference-phone">Phone: <a href="tel:+8801552498515">+8801552498515</a></p>
+            </div>
+            <div>
+              <h3>Fazlul Huq</h3>
+              <p>Instructor, Rajshahi Polytechnic Institute</p>
+              <p className="cv-reference-phone">Phone: <a href="tel:+8801913540578">+8801913540578</a></p>
+            </div>
           </div>
         </section>
         <footer className="cv-document-footer">Rafi Ahammed Ullas · Curriculum Vitae · 2026</footer>
