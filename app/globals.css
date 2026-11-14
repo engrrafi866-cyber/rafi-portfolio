@@ -252,3 +252,29 @@ img { max-width: 100%; height: auto; }
   .home-top-clock-item { padding: 3px 0; }
   .home-top-clock-item strong, .home-top-clock-item time { font-size: .94rem; }
 }
+
+/* Persistent live clock in the global sticky header */
+.site-header { position: sticky; top: 0; z-index: 1000; padding-top: 10px; padding-bottom: 10px; background: rgba(35,37,40,.97); backdrop-filter: blur(14px); box-shadow: 0 8px 24px rgba(0,0,0,.16); }
+.header-inner { display: grid; grid-template-columns: auto auto minmax(0,1fr) auto; align-items: center; gap: 14px 22px; }
+.header-clock { display: flex; align-items: center; gap: 13px; padding: 7px 12px; border: 1px solid rgba(75,217,159,.28); border-radius: 11px; background: rgba(75,217,159,.07); white-space: nowrap; }
+.header-clock-date, .header-clock-time { display: grid; gap: 1px; }
+.header-clock-label { color: var(--green); font-size: .58rem; font-weight: 800; letter-spacing: .1em; line-height: 1.2; }
+.header-clock-date strong, .header-clock-time time { color: #fff; font-size: .78rem; font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.4; }
+.header-clock-time { padding-left: 12px; border-left: 1px solid rgba(255,255,255,.13); }
+.main-nav { gap: 12px 15px; }
+.main-nav a { font-size: .88rem; }
+@media (max-width: 1050px) {
+  .header-inner { grid-template-columns: minmax(0,1fr) auto auto; }
+  .main-nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
+}
+@media (max-width: 700px) {
+  .site-header { padding: 9px 18px; }
+  .header-inner { grid-template-columns: minmax(0,1fr) auto; gap: 8px 10px; }
+  .brand { grid-column: 1; grid-row: 1; font-size: 1.03rem; }
+  .header-cta { grid-column: 2; grid-row: 1; padding: 8px 12px; font-size: .78rem; }
+  .header-clock { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; padding: 6px 10px; }
+  .header-clock-label { font-size: .55rem; }
+  .header-clock-date strong, .header-clock-time time { font-size: .75rem; }
+  .main-nav { grid-column: 1 / -1; grid-row: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; gap: 16px; padding: 2px 0 4px; scrollbar-width: thin; }
+  .main-nav a { flex: 0 0 auto; font-size: .82rem; }
+}
