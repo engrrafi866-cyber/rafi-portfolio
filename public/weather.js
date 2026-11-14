@@ -4,8 +4,7 @@
   const elements = document.querySelectorAll("[data-weather-summary]");
   if (!elements.length) return;
 
-  const weatherUrl =
-    "https://api.open-meteo.com/v1/forecast?latitude=24.3745&longitude=88.6042&current=temperature_2m,weather_code&temperature_unit=celsius&timezone=Asia%2FDhaka";
+  const weatherUrl = "/api/rajshahi-weather";
 
   const conditions = {
     0: ["☀️", "Clear sky"],

@@ -28,7 +28,7 @@ The project uses Next.js static export (`output: "export"`). The generated site 
 
 ## WordPress independence and backup status
 
-The portfolio frontend is hosted independently on Vercel. Its profile image is stored locally at `public/cv-profile-photo.jpg`; the homepage, metadata, and gallery no longer request files from WordPress. Rajshahi weather is loaded directly from the Open-Meteo public API and does not require WordPress or an API key.
+The portfolio frontend is hosted independently on Vercel. Its profile image is stored locally at `public/cv-profile-photo.jpg`; the homepage, metadata, and gallery no longer request files from WordPress. Rajshahi weather is fetched through a same-origin Vercel rewrite to the Open-Meteo public API; it does not require WordPress or an API key.
 
 The original WordPress.com site is currently suspended, so its page, post, media, theme, menu, and comment APIs cannot be read. This repository therefore contains the existing portfolio recreation and a record of the WordPress information that was previously available, **not a complete WordPress XML/database export**. Two original Rajshahi gallery photos are still missing and are shown as placeholders rather than broken WordPress links. See [wordpress-backup/README.md](./wordpress-backup/README.md) for the exact migration inventory and remaining items.
 
