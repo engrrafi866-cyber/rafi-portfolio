@@ -233,8 +233,7 @@
     const helper = document.createElement("textarea");
     helper.value = link;
     helper.setAttribute("readonly", "");
-    helper.style.position = "fixed";
-    helper.style.opacity = "0";
+    helper.className = "activity-copy-helper";
     document.body.appendChild(helper);
     helper.select();
     const copied = document.execCommand("copy");
