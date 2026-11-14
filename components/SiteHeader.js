@@ -9,6 +9,12 @@ const links = [
   { href: "/contact/", label: "Contact" }
 ];
 
+const socialLinks = [
+  { href: "https://www.facebook.com/rafiahammed66", label: "Facebook", mark: "f" },
+  { href: "https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/", label: "LinkedIn", mark: "in" },
+  { href: "mailto:engrrafi866@gmail.com", label: "Email", mark: "@" }
+];
+
 export default function SiteHeader() {
   return (
     <header className="site-header">
@@ -16,9 +22,18 @@ export default function SiteHeader() {
         <Link className="brand" href="/" aria-label="Rafi Ahammed Ullas home">
           <span className="brand-name">Rafi Ahammed Ullas</span>
         </Link>
-        <nav className="main-nav" aria-label="Main navigation">
-          {links.map((link) => <Link href={link.href} key={link.href}>{link.label}</Link>)}
-        </nav>
+        <div className="header-nav-group">
+          <nav className="main-nav" aria-label="Main navigation">
+            {links.map((link) => <Link href={link.href} key={link.href}>{link.label}</Link>)}
+          </nav>
+          <nav className="header-socials" aria-label="Social media">
+            {socialLinks.map((link) => (
+              <a className={`header-social-icon header-social-${link.label.toLowerCase()}`} href={link.href} key={link.label} aria-label={link.label} title={link.label} target={link.href.startsWith("mailto:") ? undefined : "_blank"} rel={link.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}>
+                <span aria-hidden="true">{link.mark}</span>
+              </a>
+            ))}
+          </nav>
+        </div>
         <div className="header-clock" aria-label="Bangladesh date and time">
           <strong data-bangladesh-date>Loading…</strong>
           <time data-bangladesh-clock>--:--:--</time>
