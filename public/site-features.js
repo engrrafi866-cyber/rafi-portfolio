@@ -3,12 +3,12 @@
 
   function updateBangladeshClock() {
     const now = new Date();
-    const timeText = new Intl.DateTimeFormat("en-GB", {
+    const timeText = new Intl.DateTimeFormat("en-US", {
       timeZone: "Asia/Dhaka",
       hour: "2-digit",
       minute: "2-digit",
       second: "2-digit",
-      hourCycle: "h23"
+      hour12: true
     }).format(now);
     const dateText = new Intl.DateTimeFormat("en-GB", {
       timeZone: "Asia/Dhaka",

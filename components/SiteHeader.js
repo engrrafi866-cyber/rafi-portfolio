@@ -37,7 +37,7 @@ export default function SiteHeader() {
         </div>
         <div className="header-clock" aria-label="Bangladesh date and time">
           <strong data-bangladesh-date>Loading…</strong>
-          <time data-bangladesh-clock>--:--:--</time>
+          <time data-bangladesh-clock>--:-- --</time>
         </div>
         <Link className="header-cta" href="/contact/">Contact Me</Link>
       </div>
