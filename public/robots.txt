@@ -1,4 +1,5 @@
 User-agent: *
-Allow: /
+Disallow: /
+Allow: /rafi-ahammed-ullas-cv.txt
 
-Sitemap: https://rafi-portfolio-blush.vercel.app/sitemap.xml
+# The CV text file is the only resource explicitly permitted for automated retrieval.
