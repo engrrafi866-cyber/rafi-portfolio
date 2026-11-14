@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SocialLinks from "../components/SocialLinks";
 
 const sections = [
   { number: "01", label: "ABOUT", title: "Who I am", description: "A curious learner interested in technology, creative work, and discovering new experiences.", href: "/about/", action: "Read about me" },
@@ -46,6 +47,15 @@ export default function HomePage() {
             </article>
           ))}
         </div>
+      </section>
+      <div className="section-divider" />
+      <section className="overview home-social-section" aria-labelledby="home-social-heading">
+        <div className="section-heading">
+          <p className="eyebrow">STAY CONNECTED</p>
+          <h2 id="home-social-heading">Find me on social media</h2>
+          <p>Follow my profiles or contact me through the links below.</p>
+        </div>
+        <SocialLinks className="home-social-links" />
       </section>
     </div>
   );
