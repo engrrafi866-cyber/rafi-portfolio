@@ -276,3 +276,27 @@ img { max-width: 100%; height: auto; }
   .header-clock { grid-column: 1 / -1; grid-row: 3; justify-content: center; padding: 5px 9px; }
   .header-clock strong, .header-clock time { font-size: .74rem; }
 }
+
+/* Compact, high-contrast social icons beside the primary navigation */
+.header-nav-group { min-width: 0; display: flex; align-items: center; justify-content: center; gap: 14px; }
+.header-socials { display: flex; flex: 0 0 auto; align-items: center; gap: 7px; }
+.header-social-icon { position: relative; display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; border: 1px solid rgba(75,217,159,.55); border-radius: 11px; background: linear-gradient(145deg, rgba(75,217,159,.16), rgba(255,255,255,.035)); color: #fff; font-size: .9rem; font-weight: 900; line-height: 1; box-shadow: 0 3px 10px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.08); transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease; }
+.header-social-linkedin { font-size: .72rem; letter-spacing: -.06em; }
+.header-social-email { font-size: 1rem; }
+.header-social-icon:hover { transform: translateY(-2px); border-color: var(--gold); background: rgba(255,189,38,.16); color: #fff; box-shadow: 0 6px 16px rgba(0,0,0,.24); }
+.header-social-icon:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 1050px) {
+  .header-inner { grid-template-columns: minmax(0,1fr) auto auto; }
+  .header-nav-group { grid-column: 1 / -1; grid-row: 2; width: 100%; justify-content: flex-start; }
+  .header-nav-group .main-nav { flex: 1 1 auto; min-width: 0; width: auto; grid-column: auto; grid-row: auto; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: thin; }
+  .header-socials { padding-left: 10px; border-left: 1px solid rgba(255,255,255,.16); }
+}
+@media (max-width: 700px) {
+  .header-inner { grid-template-columns: minmax(0,1fr) auto; gap: 8px 10px; }
+  .header-nav-group { grid-column: 1 / -1; grid-row: 2; gap: 9px; }
+  .header-nav-group .main-nav { gap: 14px; padding: 2px 0 5px; }
+  .header-nav-group .main-nav a { font-size: .8rem; }
+  .header-socials { gap: 5px; padding-left: 8px; }
+  .header-social-icon { width: 30px; height: 30px; border-radius: 9px; font-size: .82rem; }
+  .header-social-linkedin { font-size: .67rem; }
+}
