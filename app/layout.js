@@ -18,11 +18,11 @@ export const metadata = {
     canonical: "/"
   },
   robots: {
-    index: true,
-    follow: true,
+    index: false,
+    follow: false,
     googleBot: {
-      index: true,
-      follow: true
+      index: false,
+      follow: false
     }
   },
   openGraph: {
