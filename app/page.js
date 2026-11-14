@@ -16,16 +16,6 @@ const sections = [
 export default function HomePage() {
   return (
     <div className="home-wrap">
-      <section className="home-top-clock" aria-label="Bangladesh date and time">
-        <div className="home-top-clock-item">
-          <span className="activity-label">TODAY · BANGLADESH</span>
-          <strong data-bangladesh-date>Loading date…</strong>
-        </div>
-        <div className="home-top-clock-item">
-          <span className="activity-label">LIVE TIME · UTC+06:00</span>
-          <time data-bangladesh-clock>--:--:--</time>
-        </div>
-      </section>
 
       <section className="hero">
         <div className="hero-copy">
