@@ -35,9 +35,10 @@ export default function SiteHeader() {
             ))}
           </nav>
         </div>
-        <div className="header-clock" aria-label="Bangladesh date and time">
+        <div className="header-clock" aria-label="Bangladesh date, time and Rajshahi weather">
           <strong data-bangladesh-date>Loading…</strong>
           <time data-bangladesh-clock>--:-- --</time>
+          <span className="header-weather" data-weather-summary aria-label="Rajshahi weather" title="Rajshahi weather">—°C</span>
         </div>
         <Link className="header-cta" href="/contact/">Contact Me</Link>
       </div>

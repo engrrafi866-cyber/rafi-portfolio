@@ -1,0 +1,59 @@
+{
+  "source_site": {
+    "url": "https://rafi984.wordpress.com/",
+    "title": "Rafi Ahammed Ullas",
+    "description": "Personal website | Computer Science & Engineering | Design, learning & journeys",
+    "platform": "WordPress.com Simple",
+    "status": "suspended",
+    "status_checked": "2026-11-14",
+    "previously_recorded_theme": "Miko"
+  },
+  "known_pages": [
+    {
+      "id": 7,
+      "slug": "home",
+      "title": "Home",
+      "comment_status": "open",
+      "known_features": [
+        "Your thoughts matter community panel",
+        "Like and comment interaction",
+        "Live date and time link",
+        "Facebook sharing",
+        "WhatsApp sharing",
+        "Bangladesh Standard Time UTC+06:00 note",
+        "Native WordPress post comments block"
+      ]
+    }
+  ],
+  "independent_portfolio_routes": [
+    "/",
+    "/about/",
+    "/skills/",
+    "/projects/",
+    "/cv-resume/",
+    "/contact/",
+    "/gallery/"
+  ],
+  "media": [
+    {
+      "original_filename": "rafi-profile-photo.jpg",
+      "local_path": "public/cv-profile-photo.jpg",
+      "status": "portrait recovered from user-provided CV PDF; exact match to original WordPress binary unverified"
+    },
+    {
+      "original_filename": "i-love-rajshahi-riverfront-01.jpg",
+      "local_path": null,
+      "status": "original file unavailable; gallery placeholder used"
+    },
+    {
+      "original_filename": "i-love-rajshahi-sign-02.jpg",
+      "local_path": null,
+      "status": "original file unavailable; gallery placeholder used"
+    }
+  ],
+  "limitations": [
+    "This is a partial migration inventory, not a full WordPress export.",
+    "Site-scoped WordPress APIs are unavailable while the site is suspended.",
+    "WordPress database, dashboard, users, plugins, native comments, theme source, and full media library are not present in this repository."
+  ]
+}

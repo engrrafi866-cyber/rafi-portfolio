@@ -1,6 +1,6 @@
 # Rafi Portfolio
 
-A static Next.js recreation of the existing WordPress portfolio.
+A standalone Next.js portfolio hosted through GitHub and Vercel. The public-facing pages, styles, scripts, and available local media are stored in this repository; the site does not need WordPress to render.
 
 ## Run locally
 
@@ -26,11 +26,10 @@ The project uses Next.js static export (`output: "export"`). The generated site 
 3. Use `npm run build` as the build command.
 4. Deploy. Vercel detects the static export configuration.
 
-The profile image currently loads from the original WordPress media library. The WordPress site should remain available unless the image is copied into this repository later.
+## WordPress independence and backup status
 
-This project recreates the public-facing pages only. It does not move the WordPress dashboard, PHP backend, database, or WordPress editing tools to Vercel.
+The portfolio frontend is hosted independently on Vercel. Its profile image is stored locally at `public/cv-profile-photo.jpg`; the homepage, metadata, and gallery no longer request files from WordPress. Rajshahi weather is loaded directly from the Open-Meteo public API and does not require WordPress or an API key.
 
+The original WordPress.com site is currently suspended, so its page, post, media, theme, menu, and comment APIs cannot be read. This repository therefore contains the existing portfolio recreation and a record of the WordPress information that was previously available, **not a complete WordPress XML/database export**. Two original Rajshahi gallery photos are still missing and are shown as placeholders rather than broken WordPress links. See [wordpress-backup/README.md](./wordpress-backup/README.md) for the exact migration inventory and remaining items.
 
-## Live website statistics
-
-See [ANALYTICS_SETUP.md](./ANALYTICS_SETUP.md) for the Supabase setup, Vercel environment variables, and comment moderation steps.
+This project does not reproduce the WordPress dashboard, database, user accounts, PHP runtime, or the Miko theme's proprietary source. A complete content archive still requires a WordPress export (WXR XML) and the original media files when WordPress access is restored.

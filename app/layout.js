@@ -1,10 +1,10 @@
 import "./globals.css";
+import "./header-weather.css";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 
-const siteUrl = "https://rafi-portfolio-blush.vercel.app";
-const profileImage =
-  "https://rafi984.wordpress.com/wp-content/uploads/2026/11/rafi-profile-photo.jpg?w=1024";
+const siteUrl = "https://rafi-portfolio-rafi-ahammed-ullas.vercel.app";
+const profileImage = "/cv-profile-photo.jpg";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -59,6 +59,7 @@ export default function RootLayout({ children }) {
         <main className="site-main">{children}</main>
         <SiteFooter />
         <script src="/site-features.js" defer></script>
+        <script src="/weather.js" defer></script>
       </body>
     </html>
   );

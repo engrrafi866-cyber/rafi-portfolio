@@ -7,7 +7,6 @@ export const metadata = {
 
 const photos = [
   {
-    src: "https://rafi984.wordpress.com/wp-content/uploads/2026/11/i-love-rajshahi-riverfront-01.jpg",
     title: "I Love Rajshahi – Riverfront Visit",
     category: "Travel & Memories",
     caption: "রাজশাহীর নদীতীরের পরিবেশে ‘I Love Rajshahi’ সাইনবোর্ডের সামনে একটি স্মরণীয় মুহূর্ত।",
@@ -15,7 +14,6 @@ const photos = [
     alt: "A visitor standing in front of the I Love Rajshahi sign beside the riverside in Rajshahi."
   },
   {
-    src: "https://rafi984.wordpress.com/wp-content/uploads/2026/11/i-love-rajshahi-sign-02.jpg",
     title: "I Love Rajshahi – City Sign",
     category: "Travel & Memories",
     caption: "‘I Love Rajshahi’—নিজ শহরের প্রতি ভালোবাসার একটি ছবি।",
@@ -39,23 +37,11 @@ export default function GalleryPage() {
 
       <div className="gallery-grid">
         {photos.map((photo) => (
-          <article className="gallery-card" key={photo.src}>
-            <a
-              className="gallery-image-link"
-              href={photo.src}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Open full-size image: ${photo.title}`}
-            >
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                width="864"
-                height="1536"
-                loading="lazy"
-              />
-              <span className="gallery-open-label">VIEW FULL IMAGE ↗</span>
-            </a>
+          <article className="gallery-card" key={photo.title}>
+            <div className="gallery-image-placeholder" role="img" aria-label={photo.alt}>
+              <span>মূল ছবিটি GitHub ব্যাকআপে পাওয়া যায়নি</span>
+              <small>Original photo pending re-upload</small>
+            </div>
             <div className="gallery-card-copy">
               <span className="gallery-card-category">{photo.category}</span>
               <h3>{photo.title}</h3>

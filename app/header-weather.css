@@ -1,0 +1,17 @@
+.header-weather {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(255,255,255,.18);
+  color: #f5d58a;
+  font-size: .78rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+@media (max-width: 700px) {
+  .header-clock { gap: 7px; padding: 5px 7px; }
+  .header-clock strong { font-size: .68rem; }
+  .header-clock time, .header-weather { padding-left: 7px; font-size: .72rem; }
+}

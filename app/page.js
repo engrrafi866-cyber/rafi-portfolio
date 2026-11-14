@@ -28,7 +28,7 @@ export default function HomePage() {
         </div>
         <div className="hero-visual">
           <div className="portrait-frame">
-            <img src="https://rafi984.wordpress.com/wp-content/uploads/2026/11/rafi-profile-photo.jpg?w=1024" alt="Portrait of Rafi Ahammed Ullas" width="1024" height="1024" />
+            <img src="/cv-profile-photo.jpg" alt="Portrait of Rafi Ahammed Ullas" width="220" height="275" />
           </div>
           <p className="portrait-caption">TECHNOLOGY · CREATIVE SKILLS · JOURNEYS</p>
         </div>
