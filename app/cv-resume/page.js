@@ -1,5 +1,5 @@
 const cvUrl = "https://rafi984.wordpress.com/wp-content/uploads/2026/11/cv-2k26.pdf";
-const previewUrl = "/api/cv#toolbar=0&navpanes=0&view=FitH";
+const previewUrl = "/cv-2k26.pdf#toolbar=0&navpanes=0&view=FitH";
 
 export const metadata = {
   title: "CV / Resume — Rafi Ahammed Ullas",
@@ -16,7 +16,7 @@ export default function CvResumePage() {
       </div>
 
       <div className="cv-pdf-actions" style={{ display: "flex", flexWrap: "wrap", gap: "12px", margin: "20px 0 16px" }}>
-        <a className="button button-yellow" href="/api/cv?download=1">
+        <a className="button button-yellow" href="/cv-2k26.pdf" download="CV-2K26.pdf">
           Download CV (PDF)
         </a>
         <a className="button button-outline" href={cvUrl} target="_blank" rel="noreferrer">
