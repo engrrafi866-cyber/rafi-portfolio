@@ -2,6 +2,7 @@ import "./globals.css";
 import "./header-weather.css";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
+import { Analytics } from "@vercel/analytics/next";
 
 const siteUrl = "https://rafi-portfolio-rafi-ahammed-ullas.vercel.app";
 const profileImage = "/cv-profile-photo.jpg";
@@ -58,6 +59,7 @@ export default function RootLayout({ children }) {
         <SiteHeader />
         <main className="site-main">{children}</main>
         <SiteFooter />
+        <Analytics />
         <script src="/site-features.js" defer></script>
         <script src="/weather.js" defer></script>
       </body>
