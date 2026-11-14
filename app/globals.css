@@ -805,6 +805,16 @@ a:focus-visible {
   letter-spacing: 0.04em;
 }
 
+.footer-welcome .footer-privacy-note {
+  max-width: 760px;
+  margin-top: 12px;
+  color: #aeb4b8;
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
 
 /* Professional CV template */
 .cv-page.content-wrap {
