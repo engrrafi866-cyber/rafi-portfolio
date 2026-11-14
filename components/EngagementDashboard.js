@@ -15,20 +15,20 @@ export default function EngagementDashboard() {
       <div className="section-heading">
         <p className="eyebrow">LIVE WEBSITE ACTIVITY</p>
         <h2 id="activity-title">Portfolio community</h2>
-        <p>See visits and reactions, leave a comment, or share this website.</p>
+        <p>Live visitor counts and community reactions, designed for desktop and mobile.</p>
       </div>
 
       <div className="activity-panel">
         <div className="activity-stats-grid">
           <article className="activity-stat-card">
-            <span className="activity-stat-label">VISITORS</span>
+            <span className="activity-stat-label">UNIQUE VISITORS</span>
             <strong data-stat-value="visitors">—</strong>
-            <span className="activity-stat-note">Unique browsers</span>
+            <span className="activity-stat-note">One browser per visitor ID</span>
           </article>
           <article className="activity-stat-card">
             <span className="activity-stat-label">LIKES</span>
             <strong data-stat-value="likes">—</strong>
-            <span className="activity-stat-note">People who liked</span>
+            <span className="activity-stat-note">Unique browser likes</span>
           </article>
           <article className="activity-stat-card">
             <span className="activity-stat-label">COMMENTS</span>
@@ -38,7 +38,7 @@ export default function EngagementDashboard() {
           <article className="activity-stat-card">
             <span className="activity-stat-label">SHARES</span>
             <strong data-stat-value="shares">—</strong>
-            <span className="activity-stat-note">Successful share actions</span>
+            <span className="activity-stat-note">Successful share actions only</span>
           </article>
         </div>
 
@@ -77,7 +77,7 @@ export default function EngagementDashboard() {
             <div className="activity-comment-list" data-comment-list>
               <p className="activity-comment-empty">Approved comments will appear here.</p>
             </div>
-            <p className="activity-moderation-note">Comments are reviewed before they appear publicly.</p>
+            <p className="activity-moderation-note">Comments are checked before they appear publicly. Share counts record successful share-button actions, not forwarded messages.</p>
           </div>
         </div>
 
