@@ -786,3 +786,21 @@ a:focus-visible {
     transform: none;
   }
 }
+
+
+.footer-inner.footer-welcome {
+  display: flex;
+  min-height: 104px;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 0;
+  text-align: center;
+}
+
+.footer-welcome p {
+  margin: 0;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
