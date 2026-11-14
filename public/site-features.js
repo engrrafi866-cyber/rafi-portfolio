@@ -294,6 +294,7 @@
 
       try {
         await rpc("submit_portfolio_comment", {
+          p_visitor_id: visitorId,
           p_display_name: displayName,
           p_message: message
         });
