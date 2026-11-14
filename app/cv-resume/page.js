@@ -1,4 +1,5 @@
 const cvUrl = "https://rafi984.wordpress.com/wp-content/uploads/2026/11/cv-2k26.pdf";
+const previewUrl = "https://docs.google.com/gview?embedded=1&url=" + encodeURIComponent(cvUrl);
 
 export const metadata = {
   title: "CV / Resume — Rafi Ahammed Ullas",
@@ -18,6 +19,9 @@ export default function CvResumePage() {
         <a className="button button-yellow" href={cvUrl} download="CV-2K26.pdf">
           Download CV (PDF)
         </a>
+        <a className="button button-outline" href={cvUrl} target="_blank" rel="noreferrer">
+          Open Original PDF
+        </a>
       </div>
 
       <div
@@ -35,14 +39,16 @@ export default function CvResumePage() {
         }}
       >
         <iframe
-          src={cvUrl + "#view=FitH&toolbar=0&navpanes=0"}
-          title="Rafi Ahammed Ullas — CV 2K26 PDF preview"
+          src={previewUrl}
+          title="Rafi Ahammed Ullas — CV 2K26 embedded preview"
           loading="lazy"
+          referrerPolicy="no-referrer"
           style={{ display: "block", width: "100%", height: "100%", border: 0 }}
+          allow="fullscreen"
         />
       </div>
       <p style={{ maxWidth: "900px", margin: "12px auto 0", opacity: .75, fontSize: ".9rem" }}>
-        CV-এর প্রিভিউ এই পেজেই দেখা যাবে। পুরো PDF প্রয়োজন হলে Download CV (PDF) চাপুন।
+        CV-এর প্রিভিউ এই পেজেই দেখা যাবে। প্রিভিউ লোড না হলে উপরের Download CV (PDF) অথবা Open Original PDF ব্যবহার করুন।
       </p>
     </section>
   );
