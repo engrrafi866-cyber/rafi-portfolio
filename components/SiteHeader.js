@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LiveClock from "./LiveClock";
 
 const links = [
   { href: "/", label: "Home" },
@@ -26,6 +27,8 @@ export default function SiteHeader() {
             </Link>
           ))}
         </nav>
+
+        <LiveClock />
 
         <Link className="header-cta" href="/contact/">
           Contact Me
