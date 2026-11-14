@@ -1,5 +1,4 @@
 import Link from "next/link";
-import SocialLinks from "../components/SocialLinks";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
@@ -52,16 +51,6 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-      <div className="section-divider" />
-      <section className="overview home-social-section" aria-labelledby="home-social-heading">
-        <div className="section-heading">
-          <p className="eyebrow">STAY CONNECTED</p>
-          <h2 id="home-social-heading">Find me on social media</h2>
-          <p>Follow my profiles or contact me through the links below.</p>
-        </div>
-        <SocialLinks className="home-social-links" />
-      </section>
-      <div className="section-divider" />
       <section
         className="activity-dashboard"
         id="portfolio-activity"
