@@ -17,6 +17,14 @@
           "value": "noindex, nofollow, nosnippet"
         },
         {
+          "key": "Access-Control-Allow-Origin",
+          "value": "https://rafi-portfolio-blush.vercel.app"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        },
+        {
           "key": "X-Content-Type-Options",
           "value": "nosniff"
         },
