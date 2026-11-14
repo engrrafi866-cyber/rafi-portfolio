@@ -300,3 +300,7 @@ img { max-width: 100%; height: auto; }
   .header-social-icon { width: 30px; height: 30px; border-radius: 9px; font-size: .82rem; }
   .header-social-linkedin { font-size: .67rem; }
 }
+
+/* YouTube brand treatment for the header social icon */
+.header-social-youtube { background: #e62117; border-color: #e62117; color: #fff; }
+.header-social-youtube:hover { background: #c91d14; border-color: #fff; color: #fff; }
