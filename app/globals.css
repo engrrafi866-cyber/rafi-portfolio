@@ -229,3 +229,16 @@ img { max-width: 100%; height: auto; }
   .cv-page-intro { display: none; }
   .cv-sheet { padding: 0; box-shadow: none; }
 }
+
+.footer-inner-simple { grid-template-columns: 1fr; justify-items: center; gap: 12px; text-align: center; }
+.footer-inner-simple p { margin: 0; }
+.footer-notice { max-width: 1050px; color: #d7dadd; font-size: .98rem; line-height: 1.85; }
+.footer-welcome { color: var(--green); font-size: 1.1rem; font-weight: 800; letter-spacing: .04em; }
+.footer-facebook { color: #d7dadd; font-size: .92rem; overflow-wrap: anywhere; }
+.footer-facebook a { color: var(--green); }
+.cv-pdf-page { min-height: 48vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.cv-pdf-page h1 { margin: 0 0 12px; color: #fff; }
+.cv-pdf-pending { margin: 0; color: var(--muted); }
+@media (max-width: 700px) {
+  .footer-notice { font-size: .9rem; }
+}
