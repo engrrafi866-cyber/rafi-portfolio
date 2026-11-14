@@ -16,6 +16,17 @@ const sections = [
 export default function HomePage() {
   return (
     <div className="home-wrap">
+      <section className="home-top-clock" aria-label="Bangladesh date and time">
+        <div className="home-top-clock-item">
+          <span className="activity-label">TODAY · BANGLADESH</span>
+          <strong data-bangladesh-date>Loading date…</strong>
+        </div>
+        <div className="home-top-clock-item">
+          <span className="activity-label">LIVE TIME · UTC+06:00</span>
+          <time data-bangladesh-clock>--:--:--</time>
+        </div>
+      </section>
+
       <section className="hero">
         <div className="hero-copy">
           <p className="eyebrow">— WELCOME TO MY WEBSITE</p>
@@ -74,16 +85,6 @@ export default function HomePage() {
           <p className="eyebrow">COMMUNITY ACTIVITY</p>
           <h2 id="activity-heading">Your thoughts matter</h2>
           <p>Like, share, or leave a comment. Comments are reviewed before appearing publicly.</p>
-        </div>
-        <div className="activity-clock">
-          <div className="activity-clock-item">
-            <span className="activity-label">DATE · BANGLADESH</span>
-            <strong data-bangladesh-date>Loading date…</strong>
-          </div>
-          <div className="activity-clock-item">
-            <span className="activity-label">LOCAL TIME · UTC+06:00</span>
-            <time data-bangladesh-clock>--:--:--</time>
-          </div>
         </div>
         <div className="activity-stats" aria-label="Portfolio activity statistics">
           <div><span>Visitors</span><strong data-stat-value="visitors">—</strong></div>
