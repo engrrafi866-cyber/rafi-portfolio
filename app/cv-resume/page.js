@@ -10,8 +10,8 @@ export const metadata = {
     canonical: "/cv-resume/"
   },
   robots: {
-    index: false,
-    follow: false
+    index: true,
+    follow: true
   },
   openGraph: {
     type: "profile",
