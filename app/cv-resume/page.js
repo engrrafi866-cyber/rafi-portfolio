@@ -20,7 +20,10 @@ export default function CvResumePage() {
         <header className="cv-resume-header">
           <p className="eyebrow">CURRICULUM VITAE · CV 2K26</p>
           <h1>Rafi Ahammed Ullas</h1>
-          <p>Rajshahi, Bangladesh · <a href="mailto:engrrafi866@gmail.com">engrrafi866@gmail.com</a></p>
+          <p>
+            Rajshahi, Bangladesh · <a href="tel:+8801708341448">+8801708341448</a> ·{" "}
+            <a href="mailto:engrrafi866@gmail.com">engrrafi866@gmail.com</a>
+          </p>
           <p className="cv-profile-links">
             <a href="https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/" target="_blank" rel="noreferrer">LinkedIn</a>
             <span>·</span>
