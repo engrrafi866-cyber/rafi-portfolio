@@ -1898,3 +1898,29 @@ img {
   height: 1px;
   opacity: 0;
 }
+
+
+/* Balanced dashboard layout across desktop, tablet and mobile */
+@media (max-width: 900px) {
+  .activity-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .activity-comments-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 901px) {
+  .activity-stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.activity-stat-card {
+  overflow-wrap: anywhere;
+}
+
+.activity-stat-note {
+  min-height: 1.4em;
+}
