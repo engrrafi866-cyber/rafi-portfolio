@@ -46,23 +46,6 @@
           "value": "attachment; filename=\"Rafi-Ahammed-Ullas-CV.txt\""
         }
       ]
-    },
-    {
-      "source": "/cv-2k26.pdf",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/pdf"
-        },
-        {
-          "key": "Content-Disposition",
-          "value": "attachment; filename=\"Rafi-Ahammed-Ullas-CV-2K26.pdf\""
-        },
-        {
-          "key": "Cache-Control",
-          "value": "no-store, no-cache, must-revalidate, max-age=0"
-        }
-      ]
     }
   ]
 }
