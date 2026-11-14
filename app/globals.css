@@ -632,3 +632,75 @@ body {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Smooth, consistent motion throughout the portfolio */
+@keyframes site-ambient-drift {
+  from { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+  to { transform: translate3d(1.5%, 1%, 0) scale(1.05); }
+}
+@keyframes site-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-motion-ready .site-reveal {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(.99);
+    filter: blur(2px);
+    transition:
+      opacity .68s cubic-bezier(.2,.7,.2,1),
+      transform .68s cubic-bezier(.2,.7,.2,1),
+      filter .68s ease;
+    will-change: opacity, transform, filter;
+  }
+  .site-motion-ready .site-reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+    will-change: auto;
+  }
+  .site-motion-ready .overview-card:nth-child(2) { transition-delay: .06s; }
+  .site-motion-ready .overview-card:nth-child(3) { transition-delay: .12s; }
+  .site-motion-ready .overview-card:nth-child(4) { transition-delay: .18s; }
+  .site-motion-ready .overview-card:nth-child(5) { transition-delay: .24s; }
+  .site-motion-ready .overview-card:nth-child(6) { transition-delay: .30s; }
+  .hero::before { animation: site-ambient-drift 18s ease-in-out infinite alternate; }
+  .hero-visual .portrait-frame { animation: site-float 7s ease-in-out infinite; }
+  .button, .header-social-icon, .main-nav a, .social-link,
+  .cv-contact-item, .cv-social-item, .cv-reference-call {
+    transition:
+      transform .24s ease,
+      color .24s ease,
+      background-color .24s ease,
+      border-color .24s ease,
+      box-shadow .24s ease;
+  }
+  .button:hover, .header-social-icon:hover, .social-link:hover {
+    transform: translateY(-3px);
+  }
+  .main-nav a { position: relative; }
+  .main-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: -5px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--gold);
+    transition: right .24s ease;
+  }
+  .main-nav a:hover::after { right: 0; }
+  .gallery-card img, .portrait-frame img {
+    transition: transform .55s cubic-bezier(.2,.7,.2,1);
+  }
+  .gallery-card:hover img { transform: scale(1.035); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-motion-ready .site-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
