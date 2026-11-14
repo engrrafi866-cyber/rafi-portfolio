@@ -426,3 +426,144 @@
     margin-top: 2mm !important;
   }
 }
+
+
+/* The PDF export uses this exact CV document, not a separately generated copy. */
+.cv-download-button {
+  gap: 10px;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.cv-print-hint {
+  margin: 0;
+  color: #9ba9a2;
+  font-size: .78rem;
+  line-height: 1.45;
+  text-align: right;
+}
+.cv-download-button svg { flex: 0 0 auto; }
+@media (max-width: 760px) {
+  .cv-print-hint { text-align: center; }
+}
+@media print {
+  @page { size: A4 portrait; margin: 9mm; }
+  html, body {
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #111 !important;
+  }
+  body * { visibility: hidden !important; }
+  .cv-resume-document,
+  .cv-resume-document * { visibility: visible !important; }
+  .site-header, .site-footer, .cv-actions { display: none !important; }
+  .site-main, .cv-resume-page {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+  .cv-resume-document {
+    position: static !important;
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    color: #111 !important;
+    background: #fff !important;
+    font-size: 9pt !important;
+    line-height: 1.34 !important;
+  }
+  .cv-resume-header, .cv-card {
+    margin: 0 0 4mm !important;
+    padding: 4mm !important;
+    border: 1px solid #c9d1cd !important;
+    border-radius: 2mm !important;
+    background: #fff !important;
+    color: #111 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .cv-header-layout {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6mm !important;
+  }
+  .cv-header-copy { flex: 1 1 auto !important; min-width: 0 !important; }
+  .cv-resume-header h1 {
+    margin: 1mm 0 2mm !important;
+    color: #111 !important;
+    font-size: 20pt !important;
+    line-height: 1.1 !important;
+  }
+  .cv-resume-header p, .cv-card p, .cv-meta, .cv-document-footer {
+    color: #333 !important;
+  }
+  .cv-resume-header p { font-size: 8.5pt !important; }
+  .cv-profile-photo {
+    flex: 0 0 auto !important;
+    width: 26mm !important;
+    height: 35mm !important;
+    object-fit: contain !important;
+    padding: 1mm !important;
+    border: 1px solid #aaa !important;
+    border-radius: 1mm !important;
+    background: #fff !important;
+  }
+  .cv-contact-details, .cv-social-links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 2mm 5mm !important;
+    margin-top: 2mm !important;
+  }
+  .cv-contact-item, .cv-social-item, .cv-reference-call,
+  .cv-resume-header a, .cv-reference-phone a {
+    color: #111 !important;
+    font-size: 8pt !important;
+    text-decoration: none !important;
+  }
+  .cv-contact-item svg, .cv-social-item svg, .cv-reference-call svg {
+    color: #111 !important;
+  }
+  .cv-card h2 {
+    margin: 0 0 2mm !important;
+    color: #111 !important;
+    font-size: 11pt !important;
+  }
+  .cv-card h3 { color: #111 !important; font-size: 9.2pt !important; }
+  .cv-card p { font-size: 8.5pt !important; line-height: 1.32 !important; }
+  .cv-entry { break-inside: avoid; page-break-inside: avoid; }
+  .cv-entry + .cv-entry {
+    margin-top: 2.5mm !important;
+    padding-top: 2mm !important;
+    border-top: 1px solid #ddd !important;
+  }
+  .cv-skill-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 3mm !important;
+  }
+  .cv-reference-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 4mm !important;
+  }
+  .cv-reference-phone { margin-top: 1.5mm !important; }
+  .cv-document-footer {
+    padding: 1mm 0 0 !important;
+    color: #555 !important;
+    font-size: 7.5pt !important;
+    text-align: center !important;
+  }
+  .cv-print-control, .cv-print-hint { display: none !important; }
+  a { color: #111 !important; text-decoration: none !important; }
+}
