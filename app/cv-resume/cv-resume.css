@@ -324,3 +324,105 @@
     color: #111 !important;
   }
 }
+
+
+/* Refined CV contact block: real icons with readable contact details */
+.cv-contact-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  margin-top: 16px;
+}
+.cv-contact-item,
+.cv-social-item,
+.cv-reference-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #e8f4ee !important;
+  text-decoration: none !important;
+  font-size: .92rem;
+  line-height: 1.35;
+}
+.cv-contact-item svg,
+.cv-social-item svg,
+.cv-reference-call svg {
+  display: block;
+  flex: 0 0 auto;
+  width: 19px;
+  height: 19px;
+}
+.cv-contact-item:hover,
+.cv-social-item:hover,
+.cv-reference-call:hover {
+  color: #55dfad !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+.cv-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 18px;
+  margin-top: 14px;
+}
+.cv-social-item {
+  gap: 7px;
+  font-size: .88rem;
+  color: #bdebd8 !important;
+}
+.cv-social-item svg {
+  width: 20px;
+  height: 20px;
+}
+.cv-reference-call {
+  gap: 8px;
+  color: #9de7c9 !important;
+  font-weight: 500;
+}
+.cv-reference-call svg {
+  width: 17px;
+  height: 17px;
+}
+.cv-reference-phone {
+  margin-top: 9px !important;
+}
+@media (max-width: 560px) {
+  .cv-contact-details {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .cv-social-links {
+    gap: 11px 15px;
+  }
+  .cv-contact-item {
+    font-size: .86rem;
+    overflow-wrap: anywhere;
+  }
+}
+@media print {
+  .cv-contact-details,
+  .cv-social-links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 4mm 6mm !important;
+    margin-top: 3mm !important;
+  }
+  .cv-contact-item,
+  .cv-social-item,
+  .cv-reference-call {
+    color: #111 !important;
+    font-size: 8.5pt !important;
+    text-decoration: none !important;
+  }
+  .cv-contact-item svg,
+  .cv-social-item svg,
+  .cv-reference-call svg {
+    color: #111 !important;
+  }
+  .cv-reference-phone {
+    margin-top: 2mm !important;
+  }
+}
