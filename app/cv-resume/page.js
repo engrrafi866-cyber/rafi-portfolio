@@ -21,7 +21,6 @@ export default function CvResumePage() {
         <header className="cv-resume-header">
           <div className="cv-header-layout">
             <div className="cv-header-copy">
-              <p className="eyebrow">CURRICULUM VITAE · CV 2K26</p>
               <h1>Rafi Ahammed Ullas</h1>
               <p>
                 Rajshahi, Bangladesh · <a href="tel:+8801708341448">+8801708341448</a> ·{" "}
