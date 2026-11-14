@@ -1,54 +1,109 @@
-const cvUrl = "https://rafi984.wordpress.com/wp-content/uploads/2026/11/cv-2k26.pdf";
-const previewUrl = "/cv-2k26.pdf#toolbar=0&navpanes=0&view=FitH";
+import "./cv-resume.css";
+import PrintCvButton from "../../components/PrintCvButton";
 
 export const metadata = {
   title: "CV / Resume — Rafi Ahammed Ullas",
-  description: "View or download the original CV of Rafi Ahammed Ullas."
+  description: "Curriculum Vitae of Rafi Ahammed Ullas."
 };
+
+const skillGroups = [
+  { title: "Office & Computer Operations", items: "Computer Operation, Office Management, MS Word, MS Excel, MS PowerPoint" },
+  { title: "Typing & Language Proficiency", items: "English Typing (30 WPM), Bangla Typing (30 WPM), Bangla & English" },
+  { title: "Graphic Design & Technical Skills", items: "Adobe Photoshop, Adobe Illustrator, IT Support, C Language, AI-Assisted Web Development" }
+];
 
 export default function CvResumePage() {
   return (
-    <section className="content-wrap cv-pdf-page">
-      <div className="section-heading">
-        <p className="eyebrow">CURRICULUM VITAE</p>
-        <h1>CV / Resume</h1>
-        <p>Rafi Ahammed Ullas — CV 2K26</p>
-      </div>
+    <main className="content-wrap cv-resume-page">
+      <div className="cv-actions"><PrintCvButton /></div>
+      <article className="cv-resume-document">
+        <header className="cv-resume-header">
+          <p className="eyebrow">CURRICULUM VITAE · CV 2K26</p>
+          <h1>Rafi Ahammed Ullas</h1>
+          <p>Rajshahi, Bangladesh · <a href="mailto:engrrafi866@gmail.com">engrrafi866@gmail.com</a></p>
+          <p className="cv-profile-links">
+            <a href="https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <span>·</span>
+            <a href="/">Portfolio Website</a>
+          </p>
+        </header>
 
-      <div className="cv-pdf-actions" style={{ display: "flex", flexWrap: "wrap", gap: "12px", margin: "20px 0 16px" }}>
-        <a className="button button-yellow" href="/cv-2k26.pdf" download="CV-2K26.pdf">
-          Download CV (PDF)
-        </a>
-        <a className="button button-outline" href={cvUrl} target="_blank" rel="noreferrer">
-          Open Original PDF
-        </a>
-      </div>
+        <section className="cv-card">
+          <h2>Professional Summary</h2>
+          <p>Detail-oriented Computer Operator holding a Diploma in Computer Technology and pursuing a B.Sc. in Computer Science and Engineering (CSE). Skilled in bilingual typing (30 WPM in English and Bangla), MS Office (Word, Excel, PowerPoint), Adobe Photoshop, Illustrator, IT support, and AI-assisted workflows. Seeking a Computer Operator role to ensure accurate documentation and efficient daily operations.</p>
+        </section>
 
-      <div
-        className="cv-pdf-viewer"
-        style={{
-          width: "100%",
-          maxWidth: "900px",
-          height: "min(72vh, 780px)",
-          minHeight: "520px",
-          margin: "0 auto",
-          overflow: "hidden",
-          borderRadius: "14px",
-          border: "1px solid rgba(255,255,255,.16)",
-          background: "#f4f4f4"
-        }}
-      >
-        <iframe
-          src={previewUrl}
-          title="Rafi Ahammed Ullas — CV 2K26 PDF preview"
-          loading="eager"
-          style={{ display: "block", width: "100%", height: "100%", border: 0 }}
-          allow="fullscreen"
-        />
-      </div>
-      <p style={{ maxWidth: "900px", margin: "12px auto 0", opacity: .75, fontSize: ".9rem" }}>
-        CV-এর সম্পূর্ণ PDF এই পেজের মধ্যেই দেখা যাবে। ডাউনলোড করতে Download CV (PDF) চাপুন।
-      </p>
-    </section>
+        <section className="cv-card">
+          <h2>Core Skills</h2>
+          <div className="cv-skill-grid">
+            {skillGroups.map((group) => (
+              <div className="cv-entry" key={group.title}>
+                <h3>{group.title}</h3>
+                <p>{group.items}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="cv-card">
+          <h2>Industrial Attachment & Training</h2>
+          <div className="cv-entry">
+            <h3>Industrial Attachment — AI Project (Google Colab)</h3>
+            <p className="cv-meta">2026 · 3 Months · BDSET, Hi-Tech Park, Rajshahi</p>
+            <p>Worked on industry-oriented AI language workflows in Google Colab.</p>
+          </div>
+          <div className="cv-entry">
+            <h3>Professional Training — Graphic Design</h3>
+            <p className="cv-meta">2024 · 3 Months · RAJIT</p>
+            <p>Completed hands-on training in digital graphic design and print-ready document layout.</p>
+          </div>
+          <div className="cv-entry">
+            <h3>Industrial Attachment — Graphic Design</h3>
+            <p className="cv-meta">2023 · 3 Months · ARODESK, Hi-Tech Park, Rajshahi</p>
+            <p>Completed industry attachment in graphic design and visual production.</p>
+          </div>
+        </section>
+
+        <section className="cv-card">
+          <h2>Projects</h2>
+          <div className="cv-entry">
+            <h3>AI Language in Colab</h3>
+            <p>Built and tested an AI language project in Google Colab to process and evaluate language-based workflows.</p>
+          </div>
+          <div className="cv-entry">
+            <h3>Personal Portfolio Website</h3>
+            <p>Developed and deployed a responsive personal website showcasing skills, academic background, and projects.</p>
+          </div>
+        </section>
+
+        <section className="cv-card">
+          <h2>Education</h2>
+          <div className="cv-entry">
+            <h3>B.Sc. in Computer Science and Engineering (CSE)</h3>
+            <p className="cv-meta">2024 – Present · Batch: 28th</p>
+            <p>North Bengal International University, Rajshahi.</p>
+          </div>
+          <div className="cv-entry">
+            <h3>Four-Year Diploma in Engineering — Computer Technology</h3>
+            <p className="cv-meta">2023 · Session: 2018–19 · CGPA: 3.32 / 4.00</p>
+            <p>Rajshahi Polytechnic Institute, Rajshahi (Bangladesh Technical Education Board, Dhaka).</p>
+          </div>
+          <div className="cv-entry">
+            <h3>Secondary School Certificate (S.S.C. Vocational) — Computer & Information Technology</h3>
+            <p className="cv-meta">2018 · Session: 2016 · GPA: 4.93 / 5.00</p>
+            <p>Jotraghab Bilateral High School, Rajshahi (Bangladesh Technical Education Board, Dhaka).</p>
+          </div>
+        </section>
+
+        <section className="cv-card">
+          <h2>References</h2>
+          <div className="cv-reference-grid">
+            <div><h3>Abdur Rashid</h3><p>Chief Instructor, Rajshahi Mohila Polytechnic Institute</p></div>
+            <div><h3>Fazlul Huq</h3><p>Instructor, Rajshahi Polytechnic Institute</p></div>
+          </div>
+        </section>
+        <footer className="cv-document-footer">Rafi Ahammed Ullas · Curriculum Vitae · 2026</footer>
+      </article>
+    </main>
   );
 }
