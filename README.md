@@ -29,3 +29,8 @@ The project uses Next.js static export (`output: "export"`). The generated site 
 The profile image currently loads from the original WordPress media library. The WordPress site should remain available unless the image is copied into this repository later.
 
 This project recreates the public-facing pages only. It does not move the WordPress dashboard, PHP backend, database, or WordPress editing tools to Vercel.
+
+
+## Live website statistics
+
+See [ANALYTICS_SETUP.md](./ANALYTICS_SETUP.md) for the Supabase setup, Vercel environment variables, and comment moderation steps.
