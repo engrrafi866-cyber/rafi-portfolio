@@ -4,7 +4,7 @@
 .cv-resume-header { padding: 30px; border: 1px solid rgba(64, 220, 164, .35); border-radius: 18px; background: linear-gradient(135deg, rgba(25, 55, 45, .9), rgba(20, 27, 25, .96)); }
 .cv-header-layout { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .cv-header-copy { min-width: 0; }
-.cv-profile-photo { display: block; flex: 0 0 auto; width: 142px; height: 190px; object-fit: cover; object-position: center top; border-radius: 12px; border: 2px solid rgba(85, 223, 173, .55); }
+.cv-profile-photo { display: block; flex: 0 0 auto; width: 142px; height: 190px; object-fit: contain; object-position: center; background: #fff; border-radius: 12px; border: 2px solid rgba(85, 223, 173, .55); }
 .cv-resume-header h1 { margin: 8px 0 10px; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.1; }
 .cv-resume-header p { margin: 6px 0; color: #c8d1cc; }
 .cv-resume-header a, .cv-reference-phone a { color: #55dfad; text-decoration: none; }
@@ -48,4 +48,188 @@
   .cv-skill-grid { grid-template-columns: repeat(3, 1fr); }
   .cv-actions { display: none !important; }
   .cv-document-footer { text-align: center; }
+}
+
+
+/* Clear print controls and readable CV export layout */
+.cv-print-control {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.cv-print-note {
+  margin: 0;
+  color: #aebbb4;
+  font-size: .78rem;
+  text-align: right;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html, body {
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #111 !important;
+    -webkit-print-color-adjust: economy;
+    print-color-adjust: economy;
+  }
+
+  .site-header,
+  .site-footer,
+  .cv-actions {
+    display: none !important;
+  }
+
+  .site-main,
+  .cv-resume-page {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .cv-resume-document {
+    position: static !important;
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #111 !important;
+    background: #fff !important;
+    font-size: 9.5pt;
+    line-height: 1.42;
+  }
+
+  .cv-resume-header,
+  .cv-card {
+    margin: 0 0 7mm !important;
+    padding: 5mm !important;
+    border: 1px solid #c8cfcb !important;
+    border-radius: 2mm !important;
+    background: #fff !important;
+    color: #111 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv-header-layout {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8mm !important;
+  }
+
+  .cv-header-copy {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  .cv-resume-header h1 {
+    margin: 2mm 0 3mm !important;
+    color: #111 !important;
+    font-size: 23pt !important;
+    line-height: 1.12 !important;
+  }
+
+  .cv-resume-header p,
+  .cv-card p,
+  .cv-meta,
+  .cv-document-footer {
+    color: #333 !important;
+  }
+
+  .cv-resume-header p {
+    font-size: 9pt;
+    overflow-wrap: anywhere;
+  }
+
+  .cv-profile-photo {
+    flex: 0 0 auto !important;
+    width: 29mm !important;
+    height: 39mm !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    padding: 1mm;
+    border: 1px solid #aaa !important;
+    border-radius: 1mm !important;
+    background: #fff !important;
+  }
+
+  .cv-card h2 {
+    margin: 0 0 3mm !important;
+    color: #111 !important;
+    font-size: 12pt !important;
+  }
+
+  .cv-card h3 {
+    color: #111 !important;
+    font-size: 10pt !important;
+  }
+
+  .cv-card p {
+    font-size: 9.2pt;
+    line-height: 1.42;
+  }
+
+  .cv-entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv-entry + .cv-entry {
+    margin-top: 4mm !important;
+    padding-top: 3mm !important;
+    border-top: 1px solid #ddd !important;
+  }
+
+  .cv-skill-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 4mm !important;
+  }
+
+  .cv-reference-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5mm !important;
+  }
+
+  .cv-resume-header a,
+  .cv-reference-phone a {
+    color: #111 !important;
+    text-decoration: none !important;
+  }
+
+  .cv-document-footer {
+    padding: 2mm 0 0 !important;
+    color: #555 !important;
+    font-size: 8pt !important;
+    text-align: center !important;
+  }
+
+  a {
+    color: #111 !important;
+    text-decoration: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .cv-print-control { width: 100%; align-items: stretch; }
+  .cv-print-note { text-align: center; }
+}
+
+@media print {
+  .cv-print-note { display: none !important; }
 }
