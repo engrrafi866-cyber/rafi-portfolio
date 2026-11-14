@@ -1127,3 +1127,60 @@ a:focus-visible {
     display: none !important;
   }
 }
+
+
+/* CV photo and top-priority career objective */
+.cv-header {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+}
+
+.cv-photo {
+  display: block;
+  width: 112px;
+  height: 132px;
+  border: 3px solid #e2eee8;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.cv-objective-top {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border: 1px solid #e4eee8;
+  border-left: 4px solid #35bd87;
+  border-radius: 10px;
+  background: #f7faf8;
+}
+
+.cv-objective-top h3 {
+  margin-bottom: 7px;
+}
+
+.cv-objective-top p {
+  margin: 0;
+  color: #56646a;
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+@media (max-width: 700px) {
+  .cv-header {
+    grid-template-columns: 88px minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+  }
+
+  .cv-photo {
+    width: 88px;
+    height: 108px;
+  }
+
+  .cv-contact {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+}
