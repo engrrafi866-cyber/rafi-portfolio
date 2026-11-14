@@ -40,7 +40,6 @@ export default function SiteHeader() {
           <time data-bangladesh-clock>--:-- --</time>
           <span className="header-weather" data-weather-summary aria-label="Rajshahi weather" title="Rajshahi weather">—°C</span>
         </div>
-        <Link className="header-cta" href="/contact/">Contact Me</Link>
       </div>
     </header>
   );
