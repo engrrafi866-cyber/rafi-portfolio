@@ -520,7 +520,7 @@ body {
   max-width: none;
   margin-bottom: 22px;
   white-space: nowrap;
-  font-size: clamp(1rem, 2.3vw, 1.9rem);
+  font-size: clamp(1rem, 2.1vw, 1.75rem);
   line-height: 1.2;
   letter-spacing: -.055em;
 }
