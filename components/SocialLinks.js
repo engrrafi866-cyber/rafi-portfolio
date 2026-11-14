@@ -1,7 +1,8 @@
 const links = [
   { label: "Facebook", href: "https://www.facebook.com/rafiahammed66", mark: "f", external: true },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/", mark: "in", external: true },
-  { label: "Email", href: "mailto:engrrafi866@gmail.com", mark: "@", external: false }
+  { label: "Email", href: "mailto:engrrafi866@gmail.com", mark: "@", external: false },
+  { label: "YouTube", href: "https://www.youtube.com/@rs-866", mark: "▶", external: true }
 ];
 
 export default function SocialLinks({ className = "" }) {

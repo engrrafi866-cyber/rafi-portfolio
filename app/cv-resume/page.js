@@ -1,5 +1,6 @@
 import "./cv-resume.css";
 import PrintCvButton from "../../components/PrintCvButton";
+import SocialLinks from "../../components/SocialLinks";
 
 export const metadata = {
   title: "CV / Resume — Rafi Ahammed Ullas",
@@ -31,6 +32,7 @@ export default function CvResumePage() {
                 <span>·</span>
                 <a href="/">Portfolio Website</a>
               </p>
+              <SocialLinks className="cv-social-links" />
             </div>
             <img className="cv-profile-photo" src="/cv-profile-photo.jpg" alt="Rafi Ahammed Ullas — profile photograph" />
           </div>

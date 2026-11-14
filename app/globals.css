@@ -558,3 +558,77 @@ body {
     border-radius: 14px;
   }
 }
+
+
+/* Home portrait: compact, natural proportions, never stretch the source photo */
+.portrait-frame {
+  width: min(100%, 260px);
+  aspect-ratio: 4 / 5;
+}
+.portrait-frame img,
+.portrait-frame .hero-profile-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 700px) {
+  .portrait-frame {
+    width: min(58vw, 210px);
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* Social profile strip on the home page */
+.home-social-section {
+  padding: clamp(24px, 4vw, 42px) 0;
+  border-top: 1px solid var(--line);
+}
+.home-social-section .section-heading { margin-bottom: 18px; }
+.home-social-links { gap: 14px 20px; }
+.social-icon-youtube {
+  border-color: #e62117;
+  background: #e62117;
+  color: #fff;
+}
+
+/* Gentle, consistent motion across the site */
+@keyframes site-fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes site-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-header { animation: site-fade-in .4s ease-out both; }
+  .site-main { animation: site-fade-up .52s cubic-bezier(.2,.7,.2,1) both; }
+  .site-footer { animation: site-fade-in .6s ease-out both; }
+  .hero-copy { animation: site-fade-up .58s .04s ease-out both; }
+  .hero-visual { animation: site-fade-up .62s .1s ease-out both; }
+  .overview-card { animation: site-fade-up .48s ease-out both; }
+  .overview-card:nth-child(2) { animation-delay: .05s; }
+  .overview-card:nth-child(3) { animation-delay: .1s; }
+  .overview-card:nth-child(4) { animation-delay: .15s; }
+  .overview-card:nth-child(5) { animation-delay: .2s; }
+  .overview-card:nth-child(6) { animation-delay: .25s; }
+  .cv-card, .info-card, .gallery-card, .activity-dashboard {
+    transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+  }
+  .cv-card:hover, .info-card:hover, .gallery-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(75,217,159,.38);
+    box-shadow: 0 14px 30px rgba(0,0,0,.16);
+  }
+  .social-link { transition: transform .2s ease, color .2s ease; }
+  .social-link:hover { transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

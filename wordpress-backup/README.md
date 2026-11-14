@@ -1,6 +1,6 @@
 # WordPress migration inventory
 
-This folder records the WordPress site details that were available to the portfolio project. It is intentionally labelled as a **partial migration record**: it is not a full WordPress backup or WXR export.
+This folder records the WordPress site details and migration inventory for the portfolio project. A WordPress WXR 1.2 export was supplied and inspected on 14 November 2026. This remains a **partial migration record**, not a complete site/database backup.
 
 ## Source site
 
@@ -10,7 +10,7 @@ This folder records the WordPress site details that were available to the portfo
 - Platform: WordPress.com Simple
 - Last reported status: Suspended (checked 14 November 2026)
 - Theme previously recorded: Miko
-- The WordPress.com connector confirmed that site-scoped access is blocked while the site is suspended. Page, post, media, menu, template, and settings exports could not be retrieved in this state.
+- The WordPress.com connector previously confirmed that site-scoped access was blocked while the site was suspended. The supplied WXR export provides page content and some template/attachment metadata, but it does not include the actual media binaries or the WordPress database.
 
 ## Existing public-facing site recreated in this repository
 
@@ -25,6 +25,12 @@ These routes are implemented as Next.js pages and deployed independently of Word
 - `/gallery/` — Gallery
 
 The known WordPress home page was page ID `7`, slug `home`, with comments enabled. Its previously recorded community panel included like/comment, live date and time, Facebook sharing, WhatsApp sharing, and a Bangladesh Standard Time note. The independent portfolio has its own activity panel backed by Supabase.
+
+## Supplied WXR export
+
+The supplied WordPress eXtended RSS export uses WXR version 1.2 and contains these published pages: About, CV PDF, Home, Skills, Projects, and Contact. It also contains header/footer template parts, navigation, theme style records, and attachment metadata for the profile portrait, two Rajshahi gallery images, and the CV 2K26 PDF.
+
+The WXR export is useful for content migration, but WordPress explicitly notes that it is not a complete backup. Attachment records contain media references; they do not guarantee that the image/PDF bytes are embedded in the XML. The independent Next.js site remains the production application and does not require WordPress to run.
 
 ## Media inventory
 
@@ -44,4 +50,4 @@ The two missing gallery images are represented by clear placeholders. Upload the
 - WordPress database, users, roles, plugins, and dashboard configuration
 - The Miko theme's source files
 
-A full content backup requires a WordPress WXR XML export and the associated media files. Once WordPress access is restored, export **All content** from Tools → Export and keep the media files alongside the XML. The XML and media can then be added to this repository for archival and any remaining content migration.
+For a more complete archive, retain the original WXR XML together with every associated media file, and separately preserve a WordPress database/site backup if available. The WXR export alone does not include the database, users, plugins, or all media binaries.
