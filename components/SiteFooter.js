@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SocialLinks from "./SocialLinks";
 
 const links = [
   { href: "/", label: "Home" },
@@ -14,11 +15,12 @@ export default function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-inner">
         <div className="footer-top">
-          <div>
+          <div className="footer-identity">
             <Link className="footer-brand" href="/">Rafi Ahammed Ullas</Link>
             <p className="footer-tagline">
               Personal website · Computer Science &amp; Engineering · Design · Journeys
             </p>
+            <SocialLinks className="footer-socials" />
           </div>
           <nav className="footer-nav" aria-label="Footer navigation">
             {links.map((link) => (
