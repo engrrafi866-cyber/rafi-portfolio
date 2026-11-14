@@ -648,3 +648,141 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Social links */
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 43px;
+  padding: 8px 15px;
+  border: 1px solid rgba(75, 217, 159, 0.38);
+  border-radius: 999px;
+  background: rgba(45, 49, 53, 0.82);
+  color: #eef4f1;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.social-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--green);
+  background: rgba(75, 217, 159, 0.12);
+  color: #fff;
+}
+
+.social-icon {
+  display: inline-flex;
+  width: 23px;
+  height: 23px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--green);
+  color: #17231d;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.social-icon-linkedin {
+  font-size: 0.7rem;
+  letter-spacing: -0.07em;
+}
+
+.social-icon-email {
+  font-size: 0.82rem;
+}
+
+.hero-socials {
+  margin-top: 22px;
+}
+
+.contact-card {
+  max-width: 760px;
+}
+
+.contact-card h2 {
+  margin-bottom: 8px;
+}
+
+.contact-card > p:not(.card-label) {
+  margin: 0 0 20px;
+  color: var(--body);
+}
+
+.contact-socials {
+  gap: 12px;
+}
+
+.footer-identity {
+  max-width: 470px;
+}
+
+.footer-socials {
+  margin-top: 18px;
+  gap: 8px;
+}
+
+.footer-socials .social-link {
+  min-height: 38px;
+  padding: 7px 12px;
+  font-size: 0.82rem;
+}
+
+.overview-card,
+.info-card {
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.overview-card:hover,
+.info-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(75, 217, 159, 0.3);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.13);
+}
+
+@media (max-width: 700px) {
+  .hero-socials {
+    gap: 8px;
+  }
+
+  .social-link {
+    min-height: 41px;
+    padding: 8px 12px;
+    font-size: 0.83rem;
+  }
+
+  .footer-socials {
+    margin-top: 15px;
+  }
+
+  .contact-socials {
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-link,
+  .overview-card,
+  .info-card {
+    transition: none;
+  }
+
+  .social-link:hover,
+  .overview-card:hover,
+  .info-card:hover {
+    transform: none;
+  }
+}
