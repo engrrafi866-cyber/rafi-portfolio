@@ -54,11 +54,5 @@
       "destination": "/cv-resume/",
       "permanent": false
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/api/rajshahi-weather",
-      "destination": "https://api.open-meteo.com/v1/forecast?latitude=24.3745&longitude=88.6042&current=temperature_2m%2Cweather_code&temperature_unit=celsius&timezone=Asia%2FDhaka"
-    }
   ]
 }
