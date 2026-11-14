@@ -123,6 +123,13 @@ export default function CvResumePage() {
 
       <article className="cv-sheet">
         <header className="cv-header">
+          <div className="cv-photo-wrap">
+            <img
+              className="cv-photo"
+              src={profileImage}
+              alt="Rafi Ahammed Ullas"
+            />
+          </div>
           <div className="cv-name-block">
             <p className="cv-kicker">CURRICULUM VITAE</p>
             <h2>Rafi Ahammed Ullas</h2>
@@ -139,6 +146,15 @@ export default function CvResumePage() {
             </a>
           </address>
         </header>
+
+        <section className="cv-objective-top cv-section">
+          <h3>Career Objective</h3>
+          <p>
+            To build a career in an organization that values communication,
+            supports professional development, and creates opportunities
+            for learning, growth, and meaningful contribution.
+          </p>
+        </section>
 
         <section className="cv-summary cv-section">
           <h3>Professional Summary</h3>
@@ -176,14 +192,6 @@ export default function CvResumePage() {
               </ul>
             </section>
 
-            <section className="cv-section cv-objective">
-              <h3>Career Objective</h3>
-              <p>
-                To build a career in an organization that values communication,
-                supports professional development, and creates opportunities
-                for learning, growth, and meaningful contribution.
-              </p>
-            </section>
           </aside>
         </div>
       </article>
