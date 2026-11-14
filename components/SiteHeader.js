@@ -12,7 +12,8 @@ const links = [
 const socialLinks = [
   { href: "https://www.facebook.com/rafiahammed66", label: "Facebook", mark: "f" },
   { href: "https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/", label: "LinkedIn", mark: "in" },
-  { href: "mailto:engrrafi866@gmail.com", label: "Email", mark: "@" }
+  { href: "mailto:engrrafi866@gmail.com", label: "Email", mark: "@" },
+  { href: "https://www.youtube.com/@rs-866", label: "YouTube", mark: "▶" }
 ];
 
 export default function SiteHeader() {
