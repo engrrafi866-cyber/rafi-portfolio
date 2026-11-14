@@ -19,7 +19,7 @@ export default function HomePage() {
       <section className="hero">
         <div className="hero-copy">
           <p className="eyebrow">— WELCOME TO MY WEBSITE</p>
-          <h1 className="hero-title-one-line">Hello, I’m Rafi Ahammed Ullas</h1>
+          <h1 className="hero-title-one-line">Hello I'm Rafi Ahammed Ullas</h1>
           <p className="hero-description">CSE student with a Computer Technology background, interested in design, digital skills, and new journeys.</p>
           <div className="hero-actions">
             <Link className="button button-yellow" href="/about/">About Me</Link>
