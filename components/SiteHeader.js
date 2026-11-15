@@ -6,7 +6,8 @@ const links = [
   { href: "/skills/", label: "Skills" },
   { href: "/projects/", label: "Projects" },
   { href: "/cv-resume/", label: "CV / Resume" },
-  { href: "/contact/", label: "Contact" }
+  { href: "/contact/", label: "Contact" },
+  { href: "/admin/", label: "Admin Login", className: "admin-login-link" }
 ];
 
 const socialLinks = [
@@ -25,7 +26,7 @@ export default function SiteHeader() {
         </Link>
         <div className="header-nav-group">
           <nav className="main-nav" aria-label="Main navigation">
-            {links.map((link) => <Link href={link.href} key={link.href}>{link.label}</Link>)}
+            {links.map((link) => <Link href={link.href} key={link.href} className={link.className || undefined}>{link.label}</Link>)}
           </nav>
           <nav className="header-socials" aria-label="Social media">
             {socialLinks.map((link) => (
