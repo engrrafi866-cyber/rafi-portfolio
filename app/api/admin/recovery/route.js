@@ -62,17 +62,20 @@ export async function POST(request) {
       const password = String(body.password || "");
       if (!/^\d{6}$/.test(code)) return NextResponse.json({ error: "Enter the 6-digit verification code." }, { status: 400 });
       if (password.length < 12 || password.length > 128) return NextResponse.json({ error: "Use a password between 12 and 128 characters." }, { status: 400 });
+      let invalidCode = false;
       await updateState(s => {
         const recovery = s.adminRecovery;
         if (!recovery || recovery.expiresAt < Date.now() || recovery.attempts >= 5) throw new Error("The code expired or is no longer valid. Request a new code.");
         if (!safeEqual(recovery.codeHash, digest(code))) {
           recovery.attempts += 1;
-          throw new Error("Incorrect verification code.");
+          invalidCode = true;
+          return s;
         }
         s.adminPasswordHash = passwordHash(password);
         s.adminRecovery = null;
         return s;
       });
+      if (invalidCode) return NextResponse.json({ error: "Incorrect verification code." }, { status: 400 });
       return NextResponse.json({ ok: true, message: "Admin password updated. Sign in with your new password." });
     }
 
