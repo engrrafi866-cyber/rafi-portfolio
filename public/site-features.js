@@ -196,16 +196,18 @@
   }
 
   async function refreshStats() {
-    const stats = await rpc("get_portfolio_stats");
-    setStat("visitors", stats.visitors);
-    setStat("likes", stats.likes);
-    setStat("comments", stats.comments);
-    setStat("shares", stats.shares);
-  }
-
-  async function refreshComments() {
-    const comments = await rpc("get_approved_portfolio_comments");
-    renderComments(comments);
+    // One snapshot request supplies stats, approved comments, and this
+    // visitor's like state instead of three separate Blob reads.
+    const query = visitorId ? "?visitorId=" + encodeURIComponent(visitorId) : "";
+    const response = await fetch("/api/portfolio" + query, { cache: "no-store" });
+    if (!response.ok) throw new Error("Portfolio data request failed.");
+    const snapshot = await response.json();
+    setStat("visitors", snapshot.stats.visitors);
+    setStat("likes", snapshot.stats.likes);
+    setStat("comments", snapshot.stats.comments);
+    setStat("shares", snapshot.stats.shares);
+    renderComments(snapshot.comments);
+    setLikeState(snapshot.liked);
   }
 
   function setLikeState(value) {
@@ -233,14 +235,8 @@
 
     try {
       await rpc("record_portfolio_visit", { p_visitor_id: visitorId });
-      await Promise.all([refreshStats(), refreshComments()]);
-      const currentLike = await rpc("is_portfolio_liked", { p_visitor_id: visitorId });
-      setLikeState(currentLike);
-      setStatus("Live statistics are connected. Counts refresh automatically.");
-      window.setInterval(() => {
-        refreshStats().catch(() => {});
-        refreshComments().catch(() => {});
-      }, 60000);
+      await refreshStats();
+      setStatus("Live statistics are connected.");
     } catch (error) {
       console.error("Portfolio analytics:", error);
       setStatus("Could not load live statistics. Check the Vercel portfolio data service.", true);
