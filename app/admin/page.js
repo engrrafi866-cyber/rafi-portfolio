@@ -81,7 +81,7 @@ export default function AdminPage() {
         <h2>Administrator sign in</h2><p>Enter your private dashboard password.</p>
         <form onSubmit={login}><label htmlFor="admin-password">Admin password</label><input id="admin-password" type="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" required minLength={1} />
           <button className="admin-primary-button" type="submit" disabled={loading}>{loading ? "Signing in…" : "Sign in"}</button></form>
-        <button className="admin-secondary-button" type="button" onClick={() => { setRecoveryMode(true); setError(""); setNotice(""); }}>Set up / forgot password?</button>
+        <a className="admin-secondary-button" href="/admin/recovery/" style={{ display: "block", textAlign: "center", textDecoration: "none" }}>Set up / forgot password?</a>
       </> : <>
         <h2>{codeSent ? "Verify your Gmail" : "Set or reset password"}</h2>
         <p>A verification code will be sent to the authorized administrator Gmail address.</p>
