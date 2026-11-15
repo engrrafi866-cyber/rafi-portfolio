@@ -18,7 +18,7 @@ returns table (
 )
 language sql
 stable
-security definer
+security invoker
 set search_path = public, pg_temp
 as $$
   select c.id, c.display_name, c.message, c.created_at, c.admin_reply, c.admin_replied_at
@@ -41,7 +41,7 @@ returns table (
 )
 language plpgsql
 stable
-security definer
+security invoker
 set search_path = public, pg_temp
 as $$
 begin
@@ -60,7 +60,7 @@ $$;
 create or replace function public.admin_reply_to_portfolio_comment(p_comment_id bigint, p_reply text)
 returns void
 language plpgsql
-security definer
+security invoker
 set search_path = public, pg_temp
 as $$
 declare
@@ -126,3 +126,31 @@ grant execute on function public.admin_list_portfolio_comments() to authenticate
 grant execute on function public.admin_reply_to_portfolio_comment(bigint, text) to authenticated;
 grant execute on function public.admin_set_portfolio_comment_status(bigint, text) to authenticated;
 grant execute on function public.admin_delete_portfolio_comment(bigint) to authenticated;
+
+-- Restrict the comment table itself with RLS. Admin functions run as invoker,
+-- so these policies remain the final authorization boundary.
+drop policy if exists "portfolio_comments_public_read_approved" on public.portfolio_comments;
+drop policy if exists "portfolio_comments_admin_read" on public.portfolio_comments;
+drop policy if exists "portfolio_comments_admin_update" on public.portfolio_comments;
+drop policy if exists "portfolio_comments_admin_delete" on public.portfolio_comments;
+
+grant select on public.portfolio_comments to anon, authenticated;
+grant update (status, admin_reply, admin_replied_at) on public.portfolio_comments to authenticated;
+grant delete on public.portfolio_comments to authenticated;
+
+create policy "portfolio_comments_public_read_approved"
+on public.portfolio_comments for select to anon
+using (status = 'approved');
+
+create policy "portfolio_comments_admin_read"
+on public.portfolio_comments for select to authenticated
+using ((select auth.jwt() ->> 'email') = 'engrrafi866@gmail.com');
+
+create policy "portfolio_comments_admin_update"
+on public.portfolio_comments for update to authenticated
+using ((select auth.jwt() ->> 'email') = 'engrrafi866@gmail.com')
+with check ((select auth.jwt() ->> 'email') = 'engrrafi866@gmail.com');
+
+create policy "portfolio_comments_admin_delete"
+on public.portfolio_comments for delete to authenticated
+using ((select auth.jwt() ->> 'email') = 'engrrafi866@gmail.com');
