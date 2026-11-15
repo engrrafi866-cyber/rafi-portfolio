@@ -49,7 +49,7 @@ export async function POST(request) {
     if (body.action === "reset-password") {
       const code = String(body.code || "").trim();
       const password = String(body.password || "");
-      if (!/^\\d{6}$/.test(code)) return respond(isForm, "Enter the 6-digit SMS verification code.", 400);
+      if (code.length !== 6 || Array.from(code).some(c => c < "0" || c > "9")) return respond(isForm, "Enter the 6-digit SMS verification code.", 400);
       if (password.length < 12 || password.length > 128) return respond(isForm, "Use a password between 12 and 128 characters.", 400);
       const { client, service } = getTwilioClient();
       const check = await client.verify.v2.services(service).verificationChecks.create({ to: configuredPhone, code });
