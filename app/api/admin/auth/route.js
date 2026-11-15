@@ -4,7 +4,10 @@ import { createSession, getState } from "../../../../lib/portfolio-store";
 export const runtime = "nodejs";
 
 function normalizePhone(value) {
-  return String(value || "").replace(/[\\s()-]/g, "");
+  const digits = Array.from(String(value || "")).filter(c => c >= "0" && c <= "9").join("");
+  if (digits.startsWith("880")) return "+" + digits;
+  if (digits.startsWith("0")) return "+88" + digits;
+  return digits ? "+" + digits : "";
 }
 function verifyPassword(password, stored) {
   if (!stored || typeof stored !== "string") return false;
