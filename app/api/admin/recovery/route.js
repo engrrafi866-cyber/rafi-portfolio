@@ -5,7 +5,12 @@ import { updateState } from "../../../../lib/portfolio-store";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-const normalizePhone = value => String(value || "").replace(/[\\s()-]/g, "");
+const normalizePhone = value => {
+  const digits = Array.from(String(value || "")).filter(c => c >= "0" && c <= "9").join("");
+  if (digits.startsWith("880")) return "+" + digits;
+  if (digits.startsWith("0")) return "+88" + digits;
+  return digits ? "+" + digits : "";
+};
 const passwordHash = password => {
   const salt = randomBytes(16).toString("hex");
   return salt + ":" + scryptSync(password, salt, 64).toString("hex");
