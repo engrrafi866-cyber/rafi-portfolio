@@ -1,29 +1,29 @@
-# Live portfolio statistics setup
+# Portfolio Admin Dashboard
 
-The homepage clock runs from a same-origin external script, so it does not depend on React client hydration.
+The private admin dashboard is available at `/admin/` on the portfolio domain.
 
-The visitor, like, comment, and share counters use Supabase. They will show a dash until the database is connected; no fake counts are displayed.
+## Admin identity and sign-in
 
-## 1. Create a Supabase project
-Create a project at https://supabase.com. In Project Settings → API, copy the Project URL and the publishable/anon key. Never use or share the service_role/secret key in the website.
+- The only authorized administrator is `engrrafi866@gmail.com`.
+- Sign-in uses Supabase Auth email OTP / magic link; no password is stored in the website.
+- The dashboard checks the signed-in email in the browser and every admin database function independently checks the signed JWT email.
+- The dashboard can list pending/approved/rejected comments, save a reply, approve/reject comments, and delete comments.
+- Replies are shown publicly underneath their comments only after the comment is approved.
 
-## 2. Create the database tables and functions
-Open SQL Editor in Supabase, paste the complete contents of supabase/schema.sql, and run it once.
+## One-time Supabase setup
 
-## 3. Add the public project values to Vercel
-In the Vercel project settings, add these Environment Variables for Production (and Preview if desired):
-- NEXT_PUBLIC_SUPABASE_URL = your Supabase Project URL
-- NEXT_PUBLIC_SUPABASE_ANON_KEY = your Supabase publishable/anon key
+1. In Supabase → Authentication → URL Configuration, set the Site URL to `https://rafi-portfolio-blush.vercel.app`.
+2. Add `https://rafi-portfolio-blush.vercel.app/admin/` to the Redirect URLs allowlist.
+3. In SQL Editor, run `supabase/admin-dashboard.sql`. This migration has already been applied to the connected project `rafi-portfolio`; rerunning is safe.
+4. Confirm Email provider is enabled in Authentication → Sign In / Providers.
+5. For reliable delivery, configure a custom SMTP provider if Supabase's default email limits are insufficient.
 
-Then redeploy the latest commit. The public key is designed for browser use; the SQL file enables RLS, denies direct table access, and exposes only the limited database functions needed by this page.
+The Vercel project already has `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` configured for Production, Preview, and Development. Keep the service-role/secret key out of browser code and Vercel `NEXT_PUBLIC_*` variables.
 
-## 4. Moderate comments
-New comments are stored as pending and are not shown publicly until reviewed. In Supabase SQL Editor, approve a reviewed comment with:
-update public.portfolio_comments set status = 'approved' where id = 1;
+## Deployment
 
-## Counting notes
-- Visitors means unique browser installations that have a random ID stored locally. It does not identify a real person and may count the same person on multiple browsers/devices.
-- Likes are one active like per browser ID and can be removed by pressing Like again.
-- Shares count successful share actions, with a 30-second repeat limit per browser.
-- Comments count submitted comments; only approved comments appear in the public list.
-- This is lightweight portfolio analytics, not audited analytics or bot-proof measurement.
+The repository is connected to Vercel. Commits to the production branch should trigger a deployment. After deployment, visit `https://rafi-portfolio-blush.vercel.app/admin/`, request a magic link for the authorized email, and open the email link on the same device/browser.
+
+## Notes
+
+Like/share records are based on random browser IDs and do not reveal a real-world identity. Email-based admin access does not identify anonymous visitors.
