@@ -4,6 +4,7 @@ import nodemailer from "nodemailer";
 import { getState, updateState } from "../../../../lib/portfolio-store";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 const ADMIN_EMAIL = "engrrafi866@gmail.com";
 const digest = value => createHmac("sha256", process.env.PORTFOLIO_SESSION_SECRET || "").update(value).digest("hex");
 const safeEqual = (a, b) => {
@@ -19,42 +20,66 @@ const passwordHash = password => {
 export async function POST(request) {
   try {
     const body = await request.json();
-    if (body.email?.trim().toLowerCase() !== ADMIN_EMAIL) {
+    if (typeof body.email !== "string" || body.email.trim().toLowerCase() !== ADMIN_EMAIL) {
       return NextResponse.json({ error: "This email is not authorized for admin access." }, { status: 403 });
     }
 
     if (body.action === "request-code") {
-      const user = process.env.GMAIL_SMTP_USER;
+      const user = process.env.GMAIL_SMTP_USER?.trim();
       const appPassword = process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, "");
       if (!user || user.toLowerCase() !== ADMIN_EMAIL || !appPassword) {
-        return NextResponse.json({ error: "Gmail delivery is not configured yet. Add GMAIL_SMTP_USER and GMAIL_APP_PASSWORD in Vercel Environment Variables." }, { status: 503 });
+        console.error("[admin-recovery] Gmail SMTP environment is incomplete", {
+          hasUser: Boolean(user), userMatches: user?.toLowerCase() === ADMIN_EMAIL, hasAppPassword: Boolean(appPassword)
+        });
+        return NextResponse.json({ error: "Gmail delivery is not configured. Check GMAIL_SMTP_USER and GMAIL_APP_PASSWORD in Vercel Production Environment Variables, then redeploy." }, { status: 503 });
       }
+
       const current = await getState();
       if (current.adminRecovery?.sentAt && Date.now() - current.adminRecovery.sentAt < 60_000) {
         return NextResponse.json({ error: "Please wait one minute before requesting another code." }, { status: 429 });
       }
+
       const code = String(randomInt(100000, 1000000));
-      await updateState(s => {
-        s.adminRecovery = { codeHash: digest(code), expiresAt: Date.now() + 10 * 60_000, sentAt: Date.now(), attempts: 0 };
-        return s;
+      const transporter = nodemailer.createTransport({
+        host: "smtp.gmail.com",
+        port: 465,
+        secure: true,
+        connectionTimeout: 12000,
+        greetingTimeout: 12000,
+        socketTimeout: 20000,
+        auth: { user, pass: appPassword }
       });
+
       try {
-        const transporter = nodemailer.createTransport({
-          host: "smtp.gmail.com", port: 465, secure: true,
-          auth: { user, pass: appPassword }
-        });
         await transporter.sendMail({
-          from: '"Rafi Portfolio Admin" <' + ADMIN_EMAIL + '>',
+          from: '"Rafi Portfolio Admin" <' + user + '>',
           to: ADMIN_EMAIL,
           subject: "Your portfolio admin verification code",
           text: "Your verification code is " + code + ". It expires in 10 minutes. If you did not request this, ignore this email.",
           html: "<p>Your portfolio admin verification code is:</p><p style=\"font-size:28px;font-weight:700;letter-spacing:6px\">" + code + "</p><p>This code expires in 10 minutes. If you did not request this, ignore this email.</p>"
         });
       } catch (mailError) {
-        await updateState(s => { s.adminRecovery = null; return s; });
-        throw new Error("Gmail could not send the verification email. Check the Gmail App Password and SMTP settings.");
+        // SMTP diagnostics only. Never log credentials or the one-time code.
+        console.error("[admin-recovery] Gmail SMTP send failed", {
+          code: mailError?.code || "UNKNOWN",
+          responseCode: mailError?.responseCode || null,
+          command: mailError?.command || null,
+          response: String(mailError?.response || mailError?.message || "SMTP error").slice(0, 300)
+        });
+        const smtpCode = mailError?.code;
+        const message = smtpCode === "EAUTH" || mailError?.responseCode === 535
+          ? "Gmail rejected the App Password. Create a fresh Google App Password and replace GMAIL_APP_PASSWORD in Vercel, then redeploy."
+          : smtpCode === "ETIMEDOUT" || smtpCode === "ECONNECTION"
+            ? "Vercel could not connect to Gmail SMTP. Please retry shortly; if it continues, check the SMTP service."
+            : "Gmail did not accept the email request. Check the App Password and Gmail account security settings, then retry.";
+        return NextResponse.json({ error: message }, { status: 502 });
       }
-      return NextResponse.json({ ok: true, message: "Verification code sent to your authorized Gmail address." });
+
+      await updateState(s => {
+        s.adminRecovery = { codeHash: digest(code), expiresAt: Date.now() + 10 * 60_000, sentAt: Date.now(), attempts: 0 };
+        return s;
+      });
+      return NextResponse.json({ ok: true, message: "Verification code sent to your authorized Gmail address. Check Inbox and Spam." });
     }
 
     if (body.action === "reset-password") {
@@ -81,6 +106,10 @@ export async function POST(request) {
 
     return NextResponse.json({ error: "Unsupported recovery action." }, { status: 400 });
   } catch (error) {
-    return NextResponse.json({ error: error.message || "Password recovery failed." }, { status: 400 });
+    console.error("[admin-recovery] Request failed", {
+      message: String(error?.message || "Unknown error").slice(0, 300),
+      code: error?.code || null
+    });
+    return NextResponse.json({ error: error.message || "Password recovery failed." }, { status: 500 });
   }
 }
