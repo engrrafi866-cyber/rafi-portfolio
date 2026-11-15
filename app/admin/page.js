@@ -17,6 +17,11 @@ export default function AdminPage() {
   const [codeSent, setCodeSent] = useState(false);
   const [recoveryCode, setRecoveryCode] = useState("");
   const [newPassword, setNewPassword] = useState("");
+  const [totpCode, setTotpCode] = useState("");
+  const [security, setSecurity] = useState({ totpEnabled: false, passkeyCount: 0 });
+  const [totpSetup, setTotpSetup] = useState(null);
+  const [totpSetupCode, setTotpSetupCode] = useState("");
+  const [securityBusy, setSecurityBusy] = useState(false);
 
   async function load() {
     setLoading(true); setError("");
@@ -26,6 +31,8 @@ export default function AdminPage() {
       const d = await r.json();
       if (!r.ok) throw Error(d.error);
       setData(d); setReplies(Object.fromEntries(d.comments.map(c => [c.id, c.admin_reply || ""]))); setSigned(true);
+      const sr = await fetch("/api/admin/security", { cache: "no-store" });
+      if (sr.ok) setSecurity(await sr.json());
     } catch (e) { setError(e.message || "Could not load dashboard."); }
     finally { setLoading(false); }
   }
@@ -39,6 +46,59 @@ export default function AdminPage() {
       setPassword(""); await load();
     } catch (e) { setError(e.message || "Sign-in failed."); }
     finally { setLoading(false); }
+  }
+  async function loginWithTotp(e) {
+    e.preventDefault(); setLoading(true); setError(""); setNotice("");
+    try {
+      const r = await fetch("/api/admin/auth", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ method: "totp", code: totpCode }) });
+      const d = await r.json(); if (!r.ok) throw Error(d.error);
+      setTotpCode(""); await load();
+    } catch (e) { setError(e.message || "Authenticator sign-in failed."); }
+    finally { setLoading(false); }
+  }
+  async function loginWithPasskey() {
+    setLoading(true); setError(""); setNotice("");
+    try {
+      const { startAuthentication } = await import("@simplewebauthn/browser");
+      const optionsResponse = await fetch("/api/admin/passkey?action=auth-options", { cache: "no-store" });
+      const options = await optionsResponse.json(); if (!optionsResponse.ok) throw Error(options.error);
+      const credential = await startAuthentication({ optionsJSON: options });
+      const r = await fetch("/api/admin/passkey", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "auth-verify", response: credential }) });
+      const d = await r.json(); if (!r.ok) throw Error(d.error);
+      await load();
+    } catch (e) { setError(e.message || "Passkey sign-in failed."); }
+    finally { setLoading(false); }
+  }
+  async function setupTotp() {
+    setSecurityBusy(true); setError(""); setNotice("");
+    try {
+      const r = await fetch("/api/admin/security", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "setup-totp" }) });
+      const d = await r.json(); if (!r.ok) throw Error(d.error);
+      setTotpSetup(d); setNotice("Scan this QR code with your authenticator app, then enter its 6-digit code to confirm.");
+    } catch (e) { setError(e.message || "Could not start authenticator setup."); }
+    finally { setSecurityBusy(false); }
+  }
+  async function confirmTotp(e) {
+    e.preventDefault(); setSecurityBusy(true); setError(""); setNotice("");
+    try {
+      const r = await fetch("/api/admin/security", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "confirm-totp", code: totpSetupCode }) });
+      const d = await r.json(); if (!r.ok) throw Error(d.error);
+      setTotpSetup(null); setTotpSetupCode(""); setSecurity(d); setNotice("Authenticator app login enabled.");
+    } catch (e) { setError(e.message || "Could not confirm authenticator app."); }
+    finally { setSecurityBusy(false); }
+  }
+  async function addPasskey() {
+    setSecurityBusy(true); setError(""); setNotice("");
+    try {
+      const { startRegistration } = await import("@simplewebauthn/browser");
+      const optionsResponse = await fetch("/api/admin/passkey?action=register-options", { cache: "no-store" });
+      const options = await optionsResponse.json(); if (!optionsResponse.ok) throw Error(options.error);
+      const credential = await startRegistration({ optionsJSON: options });
+      const r = await fetch("/api/admin/passkey", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "register-verify", response: credential }) });
+      const d = await r.json(); if (!r.ok) throw Error(d.error);
+      await load(); setNotice("Passkey added. You can now sign in with this device.");
+    } catch (e) { setError(e.message || "Could not add passkey."); }
+    finally { setSecurityBusy(false); }
   }
   async function requestCode(e) {
     e.preventDefault(); setLoading(true); setError(""); setNotice("");
@@ -80,7 +140,11 @@ export default function AdminPage() {
       {!recoveryMode ? <>
         <h2>Administrator sign in</h2><p>Enter your private dashboard password.</p>
         <form onSubmit={login}><label htmlFor="admin-password">Admin password</label><input id="admin-password" type="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" required minLength={1} />
-          <button className="admin-primary-button" type="submit" disabled={loading}>{loading ? "Signing in…" : "Sign in"}</button></form>
+          <button className="admin-primary-button" type="submit" disabled={loading}>{loading ? "Signing in…" : "Sign in with password"}</button></form>
+        <div className="admin-security-divider">OR SIGN IN WITH AUTHENTICATOR</div>
+        <form onSubmit={loginWithTotp}><label htmlFor="admin-totp-login">6-digit authenticator code</label><input id="admin-totp-login" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={totpCode} onChange={e => setTotpCode(e.target.value.replace(/\\D/g, "").slice(0, 6))} placeholder="000000" required />
+          <button className="admin-primary-button" type="submit" disabled={loading || totpCode.length !== 6}>{loading ? "Verifying…" : "Sign in with code"}</button></form>
+        <button className="admin-secondary-button" type="button" onClick={loginWithPasskey} disabled={loading}>Sign in with passkey</button>
         <a className="admin-secondary-button" href="/admin/recovery/" style={{ display: "block", textAlign: "center", textDecoration: "none" }}>Set up / forgot password?</a>
       </> : <>
         <h2>{codeSent ? "Verify your Gmail" : "Set or reset password"}</h2>
@@ -94,6 +158,20 @@ export default function AdminPage() {
       <small>Authorized administrator: {ADMIN_EMAIL}</small>
     </div> : <>
       <div className="admin-toolbar"><div><strong>{ADMIN_EMAIL}</strong><span>Administrator</span></div><div className="admin-toolbar-actions"><button className="admin-secondary-button" onClick={load} disabled={loading}>↻ Refresh</button><button className="admin-secondary-button" onClick={logout}>Sign out</button></div></div>
+      <section className="admin-login-card" style={{ marginBottom: 24 }}>
+        <h2>Login security</h2>
+        <p>Password, authenticator code and passkey are independent sign-in options. Set them up here; your password remains available.</p>
+        <p>Authenticator app: <strong>{security.totpEnabled ? "Enabled" : "Not set up"}</strong> · Passkeys: <strong>{security.passkeyCount}</strong></p>
+        {!security.totpEnabled && !totpSetup && <button className="admin-primary-button" type="button" onClick={setupTotp} disabled={securityBusy}>Set up authenticator app (QR)</button>}
+        {totpSetup && <div style={{ marginTop: 16 }}>
+          <p>Scan this QR code in your authenticator app:</p>
+          <img src={totpSetup.qrDataUrl} alt="Authenticator setup QR code" width="260" height="260" style={{ display: "block", maxWidth: "100%", background: "#fff", padding: 10, borderRadius: 12 }} />
+          <p>Manual setup key: <strong style={{ overflowWrap: "anywhere" }}>{totpSetup.secret}</strong></p>
+          <form onSubmit={confirmTotp}><label htmlFor="totp-confirm-code">Enter the current 6-digit code to enable it</label><input id="totp-confirm-code" inputMode="numeric" maxLength={6} value={totpSetupCode} onChange={e => setTotpSetupCode(e.target.value.replace(/\\D/g, "").slice(0, 6))} required />
+            <button className="admin-primary-button" type="submit" disabled={securityBusy || totpSetupCode.length !== 6}>Confirm authenticator</button></form>
+        </div>}
+        <button className="admin-secondary-button" type="button" onClick={addPasskey} disabled={securityBusy}>Add passkey to this device</button>
+      </section>
       <section className="admin-stats" aria-label="Portfolio statistics">{[["Visitors", data?.stats.visitors], ["Likes", data?.stats.likes], ["Comments", data?.stats.comments], ["Shares", data?.stats.shares]].map(([label, value]) => <article className="admin-stat-card" key={label}><span>{label}</span><strong>{value ?? "—"}</strong></article>)}</section>
       <section className="admin-comments-section"><div className="admin-section-heading"><div><p className="eyebrow">COMMUNITY INBOX</p><h2>Comments & replies</h2></div><span>{data?.comments.length || 0} total</span></div>
         {loading ? <p className="admin-empty">Loading…</p> : !data?.comments.length ? <p className="admin-empty">No comments yet.</p> : <div className="admin-comment-list">{data.comments.map(c => <article className="admin-comment-card" key={c.id}><div className="admin-comment-meta"><div><strong>{c.display_name || "Visitor"}</strong><span>Comment #{c.id} · {date(c.created_at)}</span></div><span className={"admin-status admin-status-" + c.status}>{c.status}</span></div><p className="admin-comment-message">{c.message}</p><label htmlFor={"reply-" + c.id}>Your reply</label><textarea id={"reply-" + c.id} rows={3} maxLength={1000} value={replies[c.id] || ""} onChange={e => setReplies(v => ({ ...v, [c.id]: e.target.value }))} /><div className="admin-comment-actions"><button className="admin-primary-button" onClick={() => action({ action: "reply", id: c.id, reply: replies[c.id] || "" })}>Save reply</button>{c.status !== "approved" && <button className="admin-secondary-button" onClick={() => action({ action: "status", id: c.id, status: "approved" })}>Approve</button>}{c.status !== "rejected" && <button className="admin-secondary-button" onClick={() => action({ action: "status", id: c.id, status: "rejected" })}>Reject</button>}<button className="admin-secondary-button" onClick={() => { if (window.confirm("Delete this comment permanently?")) action({ action: "delete", id: c.id }); }}>Delete</button></div></article>)}</div>}
