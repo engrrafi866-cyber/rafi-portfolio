@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && npm install --no-save --no-package-lock --ignore-scripts @sparticuz/chromium@153.0.0 puppeteer-core@25.11.0 && node scripts/generate-cv-pdf.mjs",
+    "build": "next build",
     "start": "next start"
   },
   "dependencies": {
