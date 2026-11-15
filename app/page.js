@@ -1,9 +1,6 @@
 import Link from "next/link";
 import SocialLinks from "../components/SocialLinks";
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
-
 const sections = [
   { number: "01", label: "ABOUT", title: "Who I am", description: "A curious learner interested in technology, creative work, and discovering new experiences.", href: "/about/", action: "Read about me" },
   { number: "02", label: "EDUCATION", title: "My studies", description: "Computer Technology diploma background and current Computer Science & Engineering studies.", href: "/about/", action: "View education" },
@@ -64,9 +61,6 @@ export default function HomePage() {
         className="activity-dashboard"
         id="portfolio-activity"
         data-analytics-dashboard
-        data-supabase-url={supabaseUrl}
-        data-supabase-key={supabaseKey}
-        data-configured={supabaseUrl && supabaseKey ? "true" : "false"}
         aria-labelledby="activity-heading"
       >
         <div className="activity-heading">
