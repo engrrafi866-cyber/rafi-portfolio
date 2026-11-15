@@ -46,7 +46,7 @@ export default function AdminPage() {
     try {
       const r = await fetch("/api/admin/recovery", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "request-code", phone }) });
       const d = await r.json(); if (!r.ok) throw Error(d.error);
-      setCodeSent(true); setNotice("Verification code sent. Check your SMS messages.");
+      setCodeSent(true); setNotice("A 6-digit verification code was sent to your registered Gmail inbox.");
     } catch (e) { setError(e.message || "Could not send verification code."); }
     finally { setLoading(false); }
   }
@@ -82,12 +82,12 @@ export default function AdminPage() {
         <h2>Administrator sign in</h2><p>Enter your registered mobile number and private dashboard password.</p>
         <form onSubmit={login}><label htmlFor="admin-phone">Mobile number</label><input id="admin-phone" type="tel" inputMode="tel" autoComplete="username" value={phone} onChange={e => setPhone(e.target.value)} required /><label htmlFor="admin-password">Admin password</label><input id="admin-password" type="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" required minLength={1} />
           <button className="admin-primary-button" type="submit" disabled={loading || !phone.trim()}>{loading ? "Signing in…" : "Sign in"}</button></form>
-        <a className="admin-secondary-button" href="/admin/recovery/" style={{ display: "block", textAlign: "center", textDecoration: "none" }}>Set up / forgot password?</a>
+        <button className="admin-secondary-button" type="button" onClick={() => { setRecoveryMode(true); setCodeSent(false); setError(""); setNotice(""); }} style={{ display: "block", width: "100%" }}>Forgot password? Get Gmail OTP</button>
       </> : <>
-        <h2>{codeSent ? "Verify your mobile number" : "Reset password"}</h2>
-        <p>A one-time verification code will be sent by SMS to the registered administrator number.</p>
-        {!codeSent ? <form onSubmit={requestCode}><label htmlFor="recovery-phone">Registered mobile number</label><input id="recovery-phone" type="tel" inputMode="tel" value={phone} onChange={e => setPhone(e.target.value)} required /><button className="admin-primary-button" type="submit" disabled={loading || !phone.trim()}>{loading ? "Sending…" : "Send SMS code"}</button></form> :
-          <form onSubmit={resetPassword}><label htmlFor="recovery-code">6-digit SMS code</label><input id="recovery-code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={recoveryCode} onChange={e => setRecoveryCode(e.target.value.replace(/\D/g, "").slice(0, 6))} required />
+        <h2>{codeSent ? "Verify your Gmail OTP" : "Reset password"}</h2>
+        <p>A one-time 6-digit code will be sent to the administrator Gmail address on file.</p>
+        {!codeSent ? <form onSubmit={requestCode}><label htmlFor="recovery-phone">Registered mobile number</label><input id="recovery-phone" type="tel" inputMode="tel" value={phone} onChange={e => setPhone(e.target.value)} required /><button className="admin-primary-button" type="submit" disabled={loading || !phone.trim()}>{loading ? "Sending…" : "Send Gmail OTP"}</button></form> :
+          <form onSubmit={resetPassword}><label htmlFor="recovery-code">6-digit Gmail OTP</label><input id="recovery-code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={recoveryCode} onChange={e => setRecoveryCode(e.target.value.replace(/\D/g, "").slice(0, 6))} required />
             <label htmlFor="new-admin-password">New password (12+ characters)</label><input id="new-admin-password" type="password" autoComplete="new-password" minLength={12} maxLength={128} value={newPassword} onChange={e => setNewPassword(e.target.value)} required />
             <button className="admin-primary-button" type="submit" disabled={loading || recoveryCode.length !== 6 || newPassword.length < 12}>{loading ? "Updating…" : "Save new password"}</button></form>}
         <button className="admin-secondary-button" type="button" onClick={() => { setRecoveryMode(false); setCodeSent(false); setError(""); setNotice(""); }}>Back to sign in</button>
