@@ -704,3 +704,9 @@ body {
     filter: none !important;
   }
 }
+
+
+/* Public owner replies in the portfolio community feed */
+.activity-comment-reply { margin: 12px 0 0 14px; padding: 10px 13px; border-left: 3px solid var(--green); border-radius: 0 9px 9px 0; background: rgba(75,217,159,.07); }
+.activity-comment-reply strong { color: var(--green); font-size: .82rem; }
+.activity-comment-reply p { margin: 5px 0 0; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
