@@ -142,7 +142,7 @@ export default function AdminPage() {
         <form onSubmit={login}><label htmlFor="admin-password">Admin password</label><input id="admin-password" type="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" required minLength={1} />
           <button className="admin-primary-button" type="submit" disabled={loading}>{loading ? "Signing in…" : "Sign in with password"}</button></form>
         <div className="admin-security-divider">OR SIGN IN WITH AUTHENTICATOR</div>
-        <form onSubmit={loginWithTotp}><label htmlFor="admin-totp-login">6-digit authenticator code</label><input id="admin-totp-login" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={totpCode} onChange={e => setTotpCode(e.target.value.replace(/\\D/g, "").slice(0, 6))} placeholder="000000" required />
+        <form onSubmit={loginWithTotp}><label htmlFor="admin-totp-login">6-digit authenticator code</label><input id="admin-totp-login" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={totpCode} onChange={e => setTotpCode(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="000000" required />
           <button className="admin-primary-button" type="submit" disabled={loading || totpCode.length !== 6}>{loading ? "Verifying…" : "Sign in with code"}</button></form>
         <button className="admin-secondary-button" type="button" onClick={loginWithPasskey} disabled={loading}>Sign in with passkey</button>
         <a className="admin-secondary-button" href="/admin/recovery/" style={{ display: "block", textAlign: "center", textDecoration: "none" }}>Set up / forgot password?</a>
@@ -167,7 +167,7 @@ export default function AdminPage() {
           <p>Scan this QR code in your authenticator app:</p>
           <img src={totpSetup.qrDataUrl} alt="Authenticator setup QR code" width="260" height="260" style={{ display: "block", maxWidth: "100%", background: "#fff", padding: 10, borderRadius: 12 }} />
           <p>Manual setup key: <strong style={{ overflowWrap: "anywhere" }}>{totpSetup.secret}</strong></p>
-          <form onSubmit={confirmTotp}><label htmlFor="totp-confirm-code">Enter the current 6-digit code to enable it</label><input id="totp-confirm-code" inputMode="numeric" maxLength={6} value={totpSetupCode} onChange={e => setTotpSetupCode(e.target.value.replace(/\\D/g, "").slice(0, 6))} required />
+          <form onSubmit={confirmTotp}><label htmlFor="totp-confirm-code">Enter the current 6-digit code to enable it</label><input id="totp-confirm-code" inputMode="numeric" maxLength={6} value={totpSetupCode} onChange={e => setTotpSetupCode(e.target.value.replace(/\D/g, "").slice(0, 6))} required />
             <button className="admin-primary-button" type="submit" disabled={securityBusy || totpSetupCode.length !== 6}>Confirm authenticator</button></form>
         </div>}
         <button className="admin-secondary-button" type="button" onClick={addPasskey} disabled={securityBusy}>Add passkey to this device</button>
