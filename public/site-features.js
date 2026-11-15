@@ -69,11 +69,7 @@
   const dashboard = document.querySelector("[data-analytics-dashboard]");
   if (!dashboard) return;
 
-  const supabaseUrl = (dashboard.dataset.supabaseUrl || "").replace(/\/$/, "");
-  const anonKey = dashboard.dataset.supabaseKey || "";
-  const configured = dashboard.dataset.configured === "true" &&
-    /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(supabaseUrl) &&
-    anonKey.length > 20;
+  const configured = true;
 
   const statusElement = dashboard.querySelector("[data-analytics-status]");
   const likeButton = dashboard.querySelector('[data-action="like"]');
@@ -116,29 +112,29 @@
   }
 
   async function rpc(functionName, payload) {
-    const response = await fetch(supabaseUrl + "/rest/v1/rpc/" + functionName, {
-      method: "POST",
-      headers: (() => {
-        const headers = {
-          apikey: anonKey,
-          "Content-Type": "application/json"
-        };
-        // Legacy anon keys are JWTs; newer sb_publishable keys are not.
-        if (anonKey.startsWith("eyJ")) {
-          headers.Authorization = "Bearer " + anonKey;
-        }
-        return headers;
-      })(),
-      body: JSON.stringify(payload || {})
-    });
-
-    if (!response.ok) {
-      const message = await response.text();
-      throw new Error(message || ("Request failed: " + response.status));
+    const p = payload || {};
+    let response;
+    if (functionName === "get_portfolio_stats" || functionName === "get_approved_portfolio_comments" || functionName === "is_portfolio_liked") {
+      const query = p.p_visitor_id ? "?visitorId=" + encodeURIComponent(p.p_visitor_id) : "";
+      response = await fetch("/api/portfolio" + query, { cache: "no-store" });
+      if (!response.ok) throw new Error("Portfolio data request failed.");
+      const data = await response.json();
+      if (functionName === "get_portfolio_stats") return data.stats;
+      if (functionName === "get_approved_portfolio_comments") return data.comments;
+      return data.liked;
     }
-
-    const responseText = await response.text();
-    return responseText ? JSON.parse(responseText) : null;
+    const actions = {
+      record_portfolio_visit: { action: "visit", visitorId: p.p_visitor_id },
+      toggle_portfolio_like: { action: "like", visitorId: p.p_visitor_id },
+      record_portfolio_share: { action: "share", visitorId: p.p_visitor_id },
+      submit_portfolio_comment: { action: "comment", visitorId: p.p_visitor_id, name: p.p_display_name, message: p.p_message }
+    };
+    const body = actions[functionName];
+    if (!body) throw new Error("Unknown portfolio action.");
+    response = await fetch("/api/portfolio", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Portfolio action failed.");
+    return functionName === "toggle_portfolio_like" ? data.liked : data;
   }
 
   function setStat(name, value) {
@@ -223,7 +219,7 @@
 
   async function initializeDashboard() {
     if (!configured) {
-      setStatus("Database is not connected yet. Add the Supabase project URL and publishable anon key to the Vercel build settings, then redeploy.", true);
+      setStatus("Portfolio data service is not available yet. Please try again later.", true);
       if (likeButton) likeButton.disabled = true;
       if (commentForm) {
         commentForm.querySelectorAll("input, textarea, button").forEach((element) => {
@@ -247,7 +243,7 @@
       }, 60000);
     } catch (error) {
       console.error("Portfolio analytics:", error);
-      setStatus("Could not load live statistics. Check the Supabase setup and database SQL.", true);
+      setStatus("Could not load live statistics. Check the Vercel portfolio data service.", true);
     }
   }
 
