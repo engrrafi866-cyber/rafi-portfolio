@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
 import { scryptSync, timingSafeEqual } from "node:crypto";
 import { createSession, getState } from "../../../../lib/portfolio-store";
-import { decryptSecret, verifyTotp } from "../../../../lib/admin-security";
 export const runtime = "nodejs";
 
+function normalizePhone(value) {
+  return String(value || "").replace(/[\\s()-]/g, "");
+}
 function verifyPassword(password, stored) {
   if (!stored || typeof stored !== "string") return false;
   const [salt, expectedHex] = stored.split(":");
@@ -23,20 +25,17 @@ function success() {
 export async function POST(request) {
   try {
     const body = await request.json();
-    const state = await getState();
-    let valid = false;
-    if (body.method === "totp") {
-      if (!state.adminTotpSecret) return NextResponse.json({ error: "Authenticator login is not set up yet. Sign in with your password and enable it in Security settings." }, { status: 400 });
-      try { valid = verifyTotp(decryptSecret(state.adminTotpSecret), body.code); }
-      catch { valid = false; }
-      if (!valid) return NextResponse.json({ error: "Incorrect or expired authenticator code." }, { status: 401 });
-    } else {
-      const { password } = body;
-      valid = state.adminPasswordHash
-        ? typeof password === "string" && verifyPassword(password, state.adminPasswordHash)
-        : typeof password === "string" && Boolean(process.env.PORTFOLIO_ADMIN_PASSWORD) && password === process.env.PORTFOLIO_ADMIN_PASSWORD;
-      if (!valid) return NextResponse.json({ error: "Incorrect admin password." }, { status: 401 });
+    const configuredPhone = normalizePhone(process.env.PORTFOLIO_ADMIN_PHONE);
+    const submittedPhone = normalizePhone(body.phone);
+    if (!configuredPhone || submittedPhone !== configuredPhone) {
+      return NextResponse.json({ error: "Incorrect administrator phone number or password." }, { status: 401 });
     }
+    const state = await getState();
+    const { password } = body;
+    const valid = state.adminPasswordHash
+      ? typeof password === "string" && verifyPassword(password, state.adminPasswordHash)
+      : typeof password === "string" && Boolean(process.env.PORTFOLIO_ADMIN_PASSWORD) && password === process.env.PORTFOLIO_ADMIN_PASSWORD;
+    if (!valid) return NextResponse.json({ error: "Incorrect administrator phone number or password." }, { status: 401 });
     return success();
   } catch {
     return NextResponse.json({ error: "Sign-in request failed. Please retry." }, { status: 400 });
