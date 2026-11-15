@@ -183,6 +183,18 @@
 
       heading.append(name, date);
       item.append(heading, message);
+
+      if (comment.admin_reply) {
+        const reply = document.createElement("div");
+        reply.className = "activity-comment-reply";
+        const replyTitle = document.createElement("strong");
+        replyTitle.textContent = "Rafi's reply";
+        const replyMessage = document.createElement("p");
+        replyMessage.textContent = comment.admin_reply;
+        reply.append(replyTitle, replyMessage);
+        item.appendChild(reply);
+      }
+
       commentList.appendChild(item);
     });
   }
