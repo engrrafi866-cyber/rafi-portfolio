@@ -2,42 +2,111 @@ import { NextResponse } from "next/server";
 import { getState, updateState } from "../../../lib/portfolio-store";
 
 export const runtime = "nodejs";
-const json = (data, status = 200) => NextResponse.json(data, { status, headers: { "Cache-Control": "no-store" } });
+
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const json = (data, status = 200) =>
+  NextResponse.json(data, {
+    status,
+    headers: {
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff"
+    }
+  });
 
 export async function GET(request) {
   try {
     const state = await getState();
     const visitorId = request.nextUrl.searchParams.get("visitorId") || "";
     return json({
-      stats: { visitors: state.visitors, likes: state.likes.length, comments: state.comments.filter(c => c.status === "approved").length, shares: state.shares },
-      comments: state.comments.filter(c => c.status === "approved"),
-      liked: state.likes.includes(visitorId)
+      stats: {
+        visitors: Number(state.visitors) || 0,
+        likes: Array.isArray(state.likes) ? state.likes.length : 0,
+        shares: Number(state.shares) || 0
+      },
+      liked: UUID_PATTERN.test(visitorId) && state.likes.includes(visitorId)
     });
-  } catch { return json({ error: "Could not read portfolio data." }, 500); }
+  } catch (error) {
+    console.error("Portfolio stats read failed:", error);
+    return json({ error: "Portfolio statistics are temporarily unavailable." }, 503);
+  }
 }
 
 export async function POST(request) {
+  const contentLength = Number(request.headers.get("content-length") || 0);
+  if (contentLength > 8192) {
+    return json({ error: "Request is too large." }, 413);
+  }
+
+  let body;
   try {
-    const body = await request.json();
-    const id = String(body.visitorId || "").slice(0, 80);
-    if (!/^[a-f0-9-]{16,80}$/i.test(id)) return json({ error: "Invalid visitor ID." }, 400);
-    let result;
-    await updateState(state => {
-      if (body.action === "visit") {
-        if (!state.visitorIds.includes(id)) { state.visitorIds.push(id); state.visitors += 1; }
-      } else if (body.action === "like") {
-        const index = state.likes.indexOf(id);
-        if (index >= 0) state.likes.splice(index, 1); else state.likes.push(id);
-        result = state.likes.includes(id);
-      } else if (body.action === "share") {
-        state.shares += 1;
-      } else if (body.action === "comment") {
-        const message = String(body.message || "").trim();
-        if (message.length < 2 || message.length > 500) throw new Error("Comment must be 2–500 characters.");
-        state.comments.push({ id: state.nextCommentId++, visitor_id: id, display_name: String(body.name || "Visitor").trim().slice(0, 40) || "Visitor", message, status: "pending", created_at: new Date().toISOString(), admin_reply: null, admin_replied_at: null });
-      } else return;
+    body = await request.json();
+  } catch {
+    return json({ error: "A valid JSON request is required." }, 400);
+  }
+
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return json({ error: "Invalid request." }, 400);
+  }
+
+  const visitorId = String(body.visitorId || "");
+  const action = String(body.action || "");
+
+  if (!UUID_PATTERN.test(visitorId)) {
+    return json({ error: "Invalid visitor ID." }, 400);
+  }
+  if (!["visit", "like", "share"].includes(action)) {
+    return json({ error: "Unsupported activity action." }, 400);
+  }
+
+  const now = Date.now();
+  let result = { liked: null, counted: true };
+
+  try {
+    await updateState((state) => {
+      state.visitorIds = Array.isArray(state.visitorIds) ? state.visitorIds : [];
+      state.likes = Array.isArray(state.likes) ? state.likes : [];
+      state.visitors = Math.max(0, Number(state.visitors) || 0);
+      state.shares = Math.max(0, Number(state.shares) || 0);
+      state.shareCooldowns =
+        state.shareCooldowns && typeof state.shareCooldowns === "object"
+          ? state.shareCooldowns
+          : {};
+
+      if (action === "visit") {
+        if (!state.visitorIds.includes(visitorId)) {
+          state.visitorIds.push(visitorId);
+          state.visitors += 1;
+        }
+      } else if (action === "like") {
+        const index = state.likes.indexOf(visitorId);
+        if (index >= 0) {
+          state.likes.splice(index, 1);
+        } else {
+          state.likes.push(visitorId);
+        }
+        result.liked = state.likes.includes(visitorId);
+      } else if (action === "share") {
+        const lastShareAt = Number(state.shareCooldowns[visitorId]) || 0;
+        if (now - lastShareAt < 30000) {
+          result.counted = false;
+        } else {
+          state.shares += 1;
+          state.shareCooldowns[visitorId] = now;
+        }
+
+        for (const [id, timestamp] of Object.entries(state.shareCooldowns)) {
+          if (now - Number(timestamp) > 86400000) {
+            delete state.shareCooldowns[id];
+          }
+        }
+      }
+
       return state;
     });
-    return json({ ok: true, liked: result });
-  } catch (error) { return json({ error: error.message || "Could not save your request." }, 400); }
+
+    return json({ ok: true, ...result });
+  } catch (error) {
+    console.error("Portfolio activity write failed:", error);
+    return json({ error: "Could not save this activity. Please try again later." }, 503);
+  }
 }
