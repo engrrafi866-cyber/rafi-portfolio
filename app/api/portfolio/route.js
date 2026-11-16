@@ -20,6 +20,8 @@ async function sendGmailNotification({ name, email, message, createdAt }) {
   const pending = [];
   const queued = [];
   let socketError = null;
+  socket.setTimeout(15000);
+  socket.on("timeout", () => socket.destroy(new Error("Gmail SMTP connection timed out.")));
 
   socket.on("data", (chunk) => {
     buffer += chunk.toString("utf8");
@@ -214,6 +216,7 @@ export async function POST(request) {
       return json({ error: "Your message was saved, but the Gmail alert could not be sent. Please try again later." }, 502);
     }
 
+    return json({ ok: true, message: "Your message was sent and a Gmail notification has been delivered." });
   }
 
   const now = Date.now();
