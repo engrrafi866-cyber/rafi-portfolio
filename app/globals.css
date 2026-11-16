@@ -1349,3 +1349,59 @@ p, li, h1, h2, h3, h4 { overflow-wrap: anywhere; }
   .brand-name { font-size:.72rem; }
   .brand-copy small { font-size:.49rem; }
 }
+
+
+/* Header navigation emphasis and social links beneath the clock */
+.main-nav a {
+  font-weight: 800 !important;
+  letter-spacing: .015em;
+}
+.header-nav-group { gap: 0; }
+.header-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-self: end;
+  gap: 3px;
+  line-height: 1.35;
+}
+.header-clock strong { font-weight: 800; }
+.header-clock time { font-size: .9rem; font-weight: 800; color: #263746; }
+.header-weather { font-size: .76rem; font-weight: 700; }
+.header-socials {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 11px;
+  margin-top: 8px;
+}
+.header-social-icon {
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(228,193,111,.55);
+  border-radius: 50%;
+  background: linear-gradient(145deg,#243342,#17232e);
+  color: #e4c16f;
+  box-shadow: 0 4px 12px rgba(10,18,26,.16);
+  transition: transform .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.header-social-icon svg { display:block; width:21px; height:21px; }
+.header-social-icon:hover {
+  transform: translateY(-3px);
+  background: #e4c16f;
+  color: #15212b;
+  box-shadow: 0 7px 18px rgba(10,18,26,.22);
+}
+@media (max-width: 1000px) {
+  .header-clock { align-items: flex-end; }
+}
+@media (max-width: 700px) {
+  .header-clock { align-items: center; justify-self: center; }
+  .header-socials { justify-content: center; margin-top: 7px; gap: 13px; }
+  .header-social-icon { width: 40px; height: 40px; }
+  .header-social-icon svg { width: 22px; height: 22px; }
+  .main-nav a { font-weight: 800 !important; }
+}
