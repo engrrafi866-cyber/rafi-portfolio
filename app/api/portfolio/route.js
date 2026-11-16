@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import tls from "node:tls";
+import { sendGmailNotification as sendGmailViaApi } from "../../../lib/gmail.js";
 
 
 export const runtime = "nodejs";
@@ -34,8 +34,7 @@ async function supabaseRpc(functionName, payload = {}) {
 }
 
 async function sendGmailNotification({ name, email, message, createdAt }) {
-  const { sendGmailNotification: send } = await import("../../../../lib/gmail.js");
-  return send({
+  return sendGmailViaApi({
     subject: "Portfolio message from " + name,
     replyTo: email,
     body: [
