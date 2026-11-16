@@ -12,16 +12,22 @@ const links = [
 const socialLinks = [
   { href: "https://www.facebook.com/rafiahammed66", label: "Facebook", mark: "f" },
   { href: "https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/", label: "LinkedIn", mark: "in" },
-  { href: "mailto:engrrafi866@gmail.com", label: "Email", mark: "@" },
   { href: "https://www.youtube.com/@rs-866", label: "YouTube", mark: "▶" }
 ];
 
 export default function SiteHeader() {
   return (
     <header className="site-header">
+      <div className="institution-strip">
+        <div className="institution-strip-inner">
+          <span>PERSONAL PORTFOLIO</span>
+          <span>Rajshahi, Bangladesh</span>
+        </div>
+      </div>
       <div className="header-inner">
         <Link className="brand" href="/" aria-label="Rafi Ahammed Ullas home">
-          <span className="brand-name">Rafi Ahammed Ullas</span>
+          <span className="brand-emblem" aria-hidden="true">RAU</span>
+          <span className="brand-copy"><span className="brand-name">Rafi Ahammed Ullas</span><small>Computer Science &amp; Engineering</small></span>
         </Link>
         <div className="header-nav-group">
           <nav className="main-nav" aria-label="Main navigation">
