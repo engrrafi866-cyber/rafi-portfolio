@@ -54,10 +54,14 @@ export default function HomePage() {
         </div>
         <div className="hero-visual" aria-label="Portfolio introduction">
           <div className="portrait-frame">
-            <div className="home-feature-panel">
-              <span className="home-feature-mark" aria-hidden="true">R.</span>
-              <span className="home-feature-caption">LEARN · CREATE · BUILD</span>
-            </div>
+            <img
+              className="hero-profile-photo"
+              src="/cv-profile-photo.jpg"
+              alt="Rafi Ahammed Ullas"
+              width="520"
+              height="650"
+              fetchPriority="high"
+            />
           </div>
           <p className="portrait-caption">TECHNOLOGY · DIGITAL SKILLS · CREATIVE WORK</p>
         </div>
