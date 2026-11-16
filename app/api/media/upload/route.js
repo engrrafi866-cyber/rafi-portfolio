@@ -1,25 +1,18 @@
 import { NextResponse } from "next/server";
-import { randomUUID, timingSafeEqual } from "node:crypto";
 import sharp from "sharp";
+import { randomUUID } from "node:crypto";
 import { put } from "@vercel/blob";
+import { ADMIN_COOKIE, isSameOriginRequest, isValidAdminSession } from "../../../../lib/admin-auth";
 
 export const runtime = "nodejs";
 
 const MAX_UPLOAD_BYTES = 12 * 1024 * 1024;
 const ALLOWED_FORMATS = new Set(["jpeg", "png", "webp", "avif", "tiff"]);
 
-function isAuthorized(request) {
-  const expected = process.env.PORTFOLIO_ADMIN_PASSWORD || "";
-  const supplied = request.headers.get("x-admin-password") || "";
-  if (!expected || !supplied) return false;
-  const a = Buffer.from(expected);
-  const b = Buffer.from(supplied);
-  return a.length === b.length && timingSafeEqual(a, b);
-}
-
 export async function POST(request) {
-  if (!isAuthorized(request)) {
-    return NextResponse.json({ error: "Admin authorization required." }, { status: 401 });
+  const session = request.cookies.get(ADMIN_COOKIE)?.value;
+  if (!isSameOriginRequest(request) || !isValidAdminSession(session)) {
+    return NextResponse.json({ error: "Owner sign-in required." }, { status: 401 });
   }
 
   const length = Number(request.headers.get("content-length") || 0);
@@ -74,7 +67,7 @@ export async function POST(request) {
       width: metadata.width || null,
       height: metadata.height || null,
       storedAs: "WebP"
-    });
+    }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     console.error("Media image upload failed:", error);
     return NextResponse.json({ error: "Image could not be optimized and saved. Please try again." }, { status: 500 });
