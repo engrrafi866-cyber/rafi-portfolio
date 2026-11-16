@@ -1199,3 +1199,11 @@ a:hover { color: #ffe2a0; }
   .footer-qr img { width:68px; height:68px; }
   .footer-social-menu { justify-self:start; }
 }
+
+/* Footer rows: copyright and social links stay separate */
+.footer-inner-simple {
+  grid-template-areas: "copy qr" "copyright qr" "social qr";
+  align-items: center;
+}
+.footer-welcome { grid-area: copyright; }
+.footer-social-menu { grid-area: social; justify-self: start; }
