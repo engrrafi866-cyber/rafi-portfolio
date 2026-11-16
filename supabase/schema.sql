@@ -236,3 +236,11 @@ grant execute on function public.get_approved_portfolio_comments() to anon, auth
 
 -- Review comments in Table Editor. Approve one with:
 -- update public.portfolio_comments set status = 'approved' where id = 1;
+
+
+-- PUBLIC SITE IS VIEW-ONLY: visitor-facing counters and reactions are read-only.
+-- Keep the public read functions, but deny every visitor write operation.
+revoke execute on function public.record_portfolio_visit(uuid) from public, anon, authenticated;
+revoke execute on function public.toggle_portfolio_like(uuid) from public, anon, authenticated;
+revoke execute on function public.record_portfolio_share(uuid) from public, anon, authenticated;
+revoke execute on function public.submit_portfolio_comment(uuid, text, text) from public, anon, authenticated;
