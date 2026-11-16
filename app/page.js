@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import SocialLinks from "../components/SocialLinks";
 
 const sections = [
   { number: "01", label: "PROJECTS", title: "Selected work", description: "Explore practical, academic, and creative work as the portfolio grows.", href: "/projects/", action: "Explore projects" },
@@ -28,23 +27,8 @@ export default function HomePage() {
             </div>
             <p className="portrait-caption">TECHNOLOGY · DIGITAL SKILLS · CREATIVE WORK</p>
           </div>
-          <a className="hero-qr-card" href="https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=https%3A%2F%2Frafi-portfolio-rafi-ahammed-ullas.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open QR code to visit this portfolio">
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=https%3A%2F%2Frafi-portfolio-rafi-ahammed-ullas.vercel.app" alt="Scan to visit portfolio" width="92" height="92" />
-            <span>SCAN ME</span>
-          </a>
         </div>
       </section>
-      <div className="home-announcement">
-        <span className="announcement-label">WELCOME</span>
-        <p>Welcome to the official portfolio of Rafi Ahammed Ullas — explore education, skills, projects and professional interests.</p>
-      </div>
-      <section className="home-facts" aria-label="Portfolio highlights">
-        <div><strong>CSE</strong><span>Current field of study</span></div>
-        <div><strong>ICT</strong><span>Technology background</span></div>
-        <div><strong>Design</strong><span>Creative interests</span></div>
-        <div><strong>Projects</strong><span>Learning through practice</span></div>
-      </section>
-      <div className="section-divider" />
       <section className="overview">
         <div className="section-heading">
           <p className="eyebrow">EXPLORE</p>
@@ -61,27 +45,6 @@ export default function HomePage() {
             </article>
           ))}
         </div>
-      </section>
-      <section className="home-updates" aria-labelledby="home-updates-heading">
-        <div className="section-heading">
-          <p className="eyebrow">PORTFOLIO DIRECTORY</p>
-          <h2 id="home-updates-heading">Explore the portfolio</h2>
-          <p>Quick access to the main sections and information.</p>
-        </div>
-        <div className="home-updates-grid">
-          <Link href="/about/"><span>01</span><strong>Biography &amp; Education</strong><small>Background and academic journey</small></Link>
-          <Link href="/skills/"><span>02</span><strong>Skills &amp; Expertise</strong><small>Technical and creative capabilities</small></Link>
-          <Link href="/projects/"><span>03</span><strong>Projects &amp; Work</strong><small>Selected work and practice</small></Link>
-          <Link href="/cv-resume/"><span>04</span><strong>CV / Resume</strong><small>View professional information</small></Link>
-        </div>
-      </section>
-      <section className="home-social-section" aria-labelledby="home-social-heading">
-        <div className="section-heading">
-          <p className="eyebrow">ELSEWHERE ONLINE</p>
-          <h2>Professional profiles</h2>
-          <p>Find my public work and profiles through these links.</p>
-        </div>
-        <SocialLinks className="home-social-links" />
       </section>
     </div>
   );
