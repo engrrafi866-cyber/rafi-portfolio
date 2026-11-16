@@ -65,8 +65,7 @@
 
 
   function initializeVisualCycle() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const themes = ["mint", "violet", "ocean"];
     const shapes = ["circle", "soft", "tilt"];
     const cardShapes = ["round", "soft", "angled"];
@@ -89,7 +88,7 @@
     };
 
     applyVisualState();
-    window.setInterval(applyVisualState, 10000);
+    if (!reduceMotion) window.setInterval(applyVisualState, 10000);
   }
 
   initializeSiteMotion();
