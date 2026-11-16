@@ -26,7 +26,7 @@ export default function SiteHeader() {
       </div>
       <div className="header-inner">
         <Link className="brand" href="/" aria-label="Rafi Ahammed Ullas home">
-          <span className="brand-emblem" aria-hidden="true">RAU</span>
+          <span className="brand-emblem brand-qr" aria-label="Scan to open portfolio"><img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240%26margin=8%26data=https%3A%2F%2Frafi-portfolio-rafi-ahammed-ullas.vercel.app%2F" alt="Scan to open Rafi Ahammed Ullas portfolio" /></span>
           <span className="brand-copy"><span className="brand-name">Rafi Ahammed Ullas</span><small>Computer Science &amp; Engineering</small></span>
         </Link>
         <div className="header-nav-group">
