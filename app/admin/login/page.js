@@ -1,15 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 export default function AdminLoginPage() {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const router = useRouter();
-  const params = useSearchParams();
-  const next = params.get("next") === "/admin/media" ? "/admin/media/" : "/admin/media/";
 
   async function submit(event) {
     event.preventDefault();
@@ -21,12 +19,13 @@ export default function AdminLoginPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password }),
-        cache: "no-store"
+        cache: "no-store",
+        credentials: "same-origin"
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Sign-in failed.");
       setPassword("");
-      router.replace(next);
+      router.replace("/admin/media/");
       router.refresh();
     } catch (reason) {
       setError(reason.message || "Sign-in failed.");
@@ -36,7 +35,7 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main className="page-shell">
+    <div className="page-shell">
       <section className="media-uploader-card" style={{ maxWidth: 480, margin: "4rem auto" }}>
         <p className="eyebrow">OWNER ACCESS</p>
         <h1>Admin sign in</h1>
@@ -48,6 +47,6 @@ export default function AdminLoginPage() {
         </form>
         {error ? <p className="media-uploader-error" role="alert">{error}</p> : null}
       </section>
-    </main>
+    </div>
   );
 }
