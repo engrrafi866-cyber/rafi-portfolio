@@ -1221,3 +1221,23 @@ a:hover { color: #ffe2a0; }
 .footer-qr-image { display:block; width:96px; height:96px; }
 .footer-qr span { color:#111; font-size:.62rem; font-weight:900; }
 @media (max-width:700px) { .brand-qr { width:54px; height:54px; flex-basis:54px; } .footer-qr { width:96px; min-height:96px; } .footer-qr-image { width:80px; height:80px; } }
+
+/* Centered footer without QR code */
+.footer-inner-simple {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  width: 100%;
+  text-align: center !important;
+}
+.footer-inner-simple .footer-notice,
+.footer-inner-simple .footer-welcome,
+.footer-inner-simple .footer-social-menu {
+  grid-area: auto !important;
+  justify-self: center !important;
+  text-align: center !important;
+  margin: 0 auto !important;
+}
+.footer-inner-simple .footer-social-menu { display:flex; justify-content:center; }
