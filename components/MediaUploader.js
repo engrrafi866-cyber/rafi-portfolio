@@ -19,6 +19,7 @@ export default function MediaUploader() {
   async function submit(event) {
     event.preventDefault();
     if (!file || !password || busy) return;
+    const formElement = event.currentTarget;
     setBusy(true);
     setError("");
     setResult(null);
@@ -35,7 +36,7 @@ export default function MediaUploader() {
       if (!response.ok) throw new Error(data.error || "Upload failed.");
       setResult(data);
       setFile(null);
-      event.currentTarget.reset();
+      formElement.reset();
     } catch (reason) {
       setError(reason.message || "Upload failed. Please try again.");
     } finally {
