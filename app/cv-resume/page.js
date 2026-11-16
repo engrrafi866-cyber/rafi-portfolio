@@ -35,6 +35,7 @@ export default function CvResumePage() {
               <h1>Rafi Ahammed Ullas</h1>
               <p>Rajshahi, Bangladesh</p>
               <div className="cv-contact-details" aria-label="Contact information">
+                <a className="cv-contact-item" href="tel:+8801708341448"><CvIcon name="phone" /><span>+8801708341448</span></a>
                 <a className="cv-contact-item" href="mailto:engrrafi866@gmail.com"><CvIcon name="email" /><span>engrrafi866@gmail.com</span></a>
               </div>
               <nav className="cv-social-links" aria-label="Profile links">
@@ -117,7 +118,16 @@ export default function CvResumePage() {
 
         <section className="cv-card">
           <h2>References</h2>
-          <p>Professional references are available upon request.</p>
+          <div className="cv-entry">
+            <h3>Abdur Rashid</h3>
+            <p className="cv-meta">Chief Instructor, Rajshahi Mohila Polytechnic Institute</p>
+            <p>Phone: +8801552498515</p>
+          </div>
+          <div className="cv-entry">
+            <h3>Fazlul Huq</h3>
+            <p className="cv-meta">Instructor, Rajshahi Polytechnic Institute</p>
+            <p>Phone: +8801913540578</p>
+          </div>
         </section>
         <footer className="cv-document-footer">Rafi Ahammed Ullas · Curriculum Vitae · 2026</footer>
       </article>
