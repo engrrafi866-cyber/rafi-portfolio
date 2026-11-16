@@ -20,13 +20,13 @@ function wrap(text, limit = 88) {
 
 function makePdf() {
   const sections = [
-    ["RAFI AHAMMED ULLAS", ["Rajshahi, Bangladesh", "Email: engrrafi866@gmail.com", "LinkedIn: linkedin.com/in/rafi-ahammed-ullas-ab794a434", "Portfolio: rafi-portfolio-blush.vercel.app"]],
+    ["RAFI AHAMMED ULLAS", ["Rajshahi, Bangladesh", "Phone: +8801708341448", "Email: engrrafi866@gmail.com", "LinkedIn: linkedin.com/in/rafi-ahammed-ullas-ab794a434", "Portfolio: rafi-portfolio-blush.vercel.app"]],
     ["PROFESSIONAL SUMMARY", ["Detail-oriented Computer Operator holding a Diploma in Computer Technology and pursuing a B.Sc. in Computer Science and Engineering (CSE). Skilled in bilingual typing (30 WPM in English and Bangla), MS Office, Adobe Photoshop, Illustrator, IT support, and AI-assisted workflows."]],
     ["CORE SKILLS", ["Office & Computer Operations: Computer Operation, Office Management, MS Word, MS Excel, MS PowerPoint", "Typing & Language: English Typing (30 WPM), Bangla Typing (30 WPM), Bangla & English", "Graphic Design & Technical: Adobe Photoshop, Adobe Illustrator, IT Support, C Language, AI-Assisted Web Development"]],
     ["INDUSTRIAL ATTACHMENT & TRAINING", ["2026 | 3 Months | BDSET, Hi-Tech Park, Rajshahi - AI Project (Google Colab). Worked on industry-oriented AI language workflows.", "2024 | 3 Months | RAJIT - Professional training in graphic design and print-ready document layout.", "2023 | 3 Months | ARODESK, Hi-Tech Park, Rajshahi - Industrial attachment in graphic design and visual production."]],
     ["PROJECTS", ["AI Language in Colab: Built and tested an AI language project in Google Colab to process and evaluate language-based workflows.", "Personal Portfolio Website: Developed and deployed a responsive personal website showcasing skills, academic background, and projects."]],
     ["EDUCATION", ["B.Sc. in Computer Science and Engineering (CSE) | 2024-Present | Batch: 28th | North Bengal International University, Rajshahi.", "Four-Year Diploma in Engineering - Computer Technology | 2023 | Session: 2018-19 | CGPA: 3.32 / 4.00 | Rajshahi Polytechnic Institute, Rajshahi.", "Secondary School Certificate (S.S.C. Vocational) - Computer & Information Technology | 2018 | Session: 2016 | GPA: 4.93 / 5.00 | Jotraghab Bilateral High School, Rajshahi."]],
-    ["REFERENCES", ["Professional references are available upon request."]]
+    ["REFERENCES", ["Abdur Rashid | Chief Instructor, Rajshahi Mohila Polytechnic Institute | Phone: +8801552498515", "Fazlul Huq | Instructor, Rajshahi Polytechnic Institute | Phone: +8801913540578"]]
   ];
   const lines = [];
   for (const [heading, paragraphs] of sections) {
