@@ -22,10 +22,16 @@ export default function HomePage() {
           </div>
         </div>
         <div className="hero-visual" aria-label="Portfolio introduction">
-          <div className="portrait-frame">
-            <Image className="hero-profile-photo" src="/cv-profile-photo.jpg" alt="Rafi Ahammed Ullas" width={520} height={650} priority quality={78} sizes="(max-width: 700px) 58vw, 260px" />
+          <div className="hero-visual-main">
+            <div className="portrait-frame">
+              <Image className="hero-profile-photo" src="/cv-profile-photo.jpg" alt="Rafi Ahammed Ullas" width={520} height={650} priority quality={88} sizes="(max-width: 700px) 58vw, 240px" />
+            </div>
+            <p className="portrait-caption">TECHNOLOGY · DIGITAL SKILLS · CREATIVE WORK</p>
           </div>
-          <p className="portrait-caption">TECHNOLOGY · DIGITAL SKILLS · CREATIVE WORK</p>
+          <a className="hero-qr-card" href="/portfolio-qr.svg" target="_blank" rel="noopener noreferrer" aria-label="Open QR code to visit this portfolio">
+            <Image src="/portfolio-qr.svg" alt="Scan to visit portfolio" width={92} height={92} />
+            <span>SCAN ME</span>
+          </a>
         </div>
       </section>
       <div className="section-divider" />
@@ -53,18 +59,6 @@ export default function HomePage() {
           <p>Find my public work and profiles through these links.</p>
         </div>
         <SocialLinks className="home-social-links" />
-      </section>
-      <section className="home-social-section" aria-labelledby="portfolio-qr-heading">
-        <div className="section-heading">
-          <p className="eyebrow">SCAN TO VISIT</p>
-          <h2 id="portfolio-qr-heading">Portfolio QR code</h2>
-          <p>Scan this code to open the portfolio website.</p>
-        </div>
-        <div style={{ display: "flex", justifyContent: "center", padding: "1rem" }}>
-          <a href="/portfolio-qr.svg" target="_blank" rel="noopener noreferrer" aria-label="Open portfolio QR code">
-            <Image src="/portfolio-qr.svg" alt="QR code linking to the portfolio website" width={240} height={240} />
-          </a>
-        </div>
       </section>
     </div>
   );
