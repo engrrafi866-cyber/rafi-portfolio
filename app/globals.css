@@ -1213,3 +1213,11 @@ a:hover { color: #ffe2a0; }
 .brand-qr { width:54px; height:54px; padding:4px; overflow:hidden; border:0; border-radius:4px; background:#fff; }
 .brand-qr img { display:block; width:100%; height:100%; max-width:none; object-fit:contain; image-rendering:pixelated; }
 @media (max-width:700px) { .brand-qr { width:45px; height:45px; padding:3px; } }
+
+/* High-contrast, locally rendered QR codes */
+.brand-qr { display:inline-flex; align-items:center; justify-content:center; width:62px; height:62px; padding:4px; flex:0 0 62px; background:#fff; border:2px solid #fff; border-radius:5px; }
+.brand-qr svg { display:block; width:100%; height:100%; }
+.footer-qr { width:112px; min-height:112px; padding:6px; background:#fff; }
+.footer-qr-image { display:block; width:96px; height:96px; }
+.footer-qr span { color:#111; font-size:.62rem; font-weight:900; }
+@media (max-width:700px) { .brand-qr { width:54px; height:54px; flex-basis:54px; } .footer-qr { width:96px; min-height:96px; } .footer-qr-image { width:80px; height:80px; } }
