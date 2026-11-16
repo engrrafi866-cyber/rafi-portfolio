@@ -28,8 +28,8 @@ export default function HomePage() {
             </div>
             <p className="portrait-caption">TECHNOLOGY · DIGITAL SKILLS · CREATIVE WORK</p>
           </div>
-          <a className="hero-qr-card" href="/portfolio-qr.svg" target="_blank" rel="noopener noreferrer" aria-label="Open QR code to visit this portfolio">
-            <Image src="/portfolio-qr.svg" alt="Scan to visit portfolio" width={92} height={92} />
+          <a className="hero-qr-card" href="https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=https%3A%2F%2Frafi-portfolio-rafi-ahammed-ullas.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open QR code to visit this portfolio">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=https%3A%2F%2Frafi-portfolio-rafi-ahammed-ullas.vercel.app" alt="Scan to visit portfolio" width="92" height="92" />
             <span>SCAN ME</span>
           </a>
         </div>
