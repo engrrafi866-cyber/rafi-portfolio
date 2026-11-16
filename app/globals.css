@@ -855,3 +855,61 @@ body {
 .media-uploader-result strong { color: var(--green); }
 .media-uploader-result p { margin: 0; color: var(--muted); }
 .media-uploader-result button { width: fit-content; padding: 8px 12px; border: 1px solid rgba(75,217,159,.45); border-radius: 8px; background: #2d3533; color: #fff; cursor: pointer; font: inherit; }
+
+
+/* Subtle rotating visual themes and image-frame shapes */
+body[data-visual-theme="violet"] {
+  --green: #a99bff;
+  --gold: #ffd17a;
+  --panel: #302d3b;
+  --line: #4a435d;
+}
+body[data-visual-theme="ocean"] {
+  --green: #69c9f2;
+  --gold: #f6c56b;
+  --panel: #293640;
+  --line: #3d5664;
+}
+.portrait-frame {
+  transition:
+    border-radius 1.2s cubic-bezier(.2,.7,.2,1),
+    background 1.2s ease,
+    box-shadow 1.2s ease;
+  box-shadow: 0 18px 55px rgba(0,0,0,.2);
+}
+.portrait-frame img {
+  transition: border-radius 1.2s cubic-bezier(.2,.7,.2,1);
+}
+.portrait-frame[data-shape="soft"] { border-radius: 34% 66% 54% 46% / 48% 38% 62% 52%; }
+.portrait-frame[data-shape="tilt"] { border-radius: 28px 48% 28px 48%; }
+.portrait-frame[data-shape="circle"] { border-radius: 50%; }
+.portrait-frame[data-shape="soft"] img { border-radius: 30% 70% 50% 50% / 45% 35% 65% 55%; }
+.portrait-frame[data-shape="tilt"] img { border-radius: 20px 44% 20px 44%; }
+.portrait-frame[data-shape="circle"] img { border-radius: 50%; }
+.gallery-card {
+  transition: border-radius .9s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, transform .35s ease;
+}
+.gallery-card[data-shape="soft"] { border-radius: 26px 12px 26px 12px; }
+.gallery-card[data-shape="round"] { border-radius: 22px; }
+.gallery-card[data-shape="angled"] { border-radius: 12px 30px 12px 30px; }
+.gallery-image-link img {
+  transition: transform .75s cubic-bezier(.2,.7,.2,1), filter .75s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .overview-card, .info-card, .gallery-card {
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+  }
+  .overview-card:hover, .info-card:hover, .gallery-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--green) 35%, transparent);
+    box-shadow: 0 16px 38px rgba(0,0,0,.16);
+  }
+  .portrait-frame { animation: site-float 8s ease-in-out infinite; }
+  .portrait-caption { transition: color 1s ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait-frame, .portrait-frame img, .gallery-card, .gallery-image-link img {
+    transition: none !important;
+    animation: none !important;
+  }
+}
