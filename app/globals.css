@@ -1652,3 +1652,45 @@ p, li, h1, h2, h3, h4 { overflow-wrap: anywhere; }
   .site-notice-bar p { font-size: .78rem; line-height: 1.65; }
   .site-notice-links { font-size: .76rem; gap: 6px 9px; }
 }
+
+
+/* Keep the complete header menu on a single horizontal line */
+.header-nav-group {
+  width: 100%;
+  min-width: 0;
+}
+.main-nav {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  justify-content: space-between !important;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  gap: clamp(5px, 1.4vw, 20px) !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  padding: 8px 2px 4px;
+}
+.main-nav a {
+  flex: 0 1 auto !important;
+  min-width: 0;
+  white-space: nowrap !important;
+  font-size: clamp(.7rem, 1.05vw, 1rem) !important;
+  line-height: 1.25;
+}
+@media (max-width: 700px) {
+  .main-nav {
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    gap: clamp(4px, 1.6vw, 9px) !important;
+    padding: 7px 0 3px;
+  }
+  .main-nav a {
+    font-size: clamp(.58rem, 2.35vw, .82rem) !important;
+    letter-spacing: -.025em;
+  }
+}
+@media (max-width: 360px) {
+  .main-nav { gap: 3px !important; }
+  .main-nav a { font-size: .56rem !important; }
+}
