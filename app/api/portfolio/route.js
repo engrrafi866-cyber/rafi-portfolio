@@ -128,7 +128,7 @@ export async function GET(request) {
         visitors: Number(state.visitors) || 0,
         likes: Array.isArray(state.likes) ? state.likes.length : 0,
         shares: Number(state.shares) || 0,
-        comments: Array.isArray(state.comments) ? state.comments.length : 0
+        comments: (Number(state.commentCount) || 0) + (Array.isArray(state.comments) ? state.comments.length : 0)
       },
       liked: UUID_PATTERN.test(visitorId) && state.likes.includes(visitorId)
     });
@@ -181,22 +181,12 @@ export async function POST(request) {
     }
 
     const now = Date.now();
-    let savedComment;
+    const createdAt = new Date(now).toISOString();
     try {
       await updateState((state) => {
-        state.comments = Array.isArray(state.comments) ? state.comments : [];
         state.commentCooldowns = state.commentCooldowns && typeof state.commentCooldowns === "object" ? state.commentCooldowns : {};
         const lastSent = Number(state.commentCooldowns[visitorId]) || 0;
         if (now - lastSent < 60000) throw new Error("COMMENT_RATE_LIMIT");
-        savedComment = {
-          id: Number(state.nextCommentId) || 1,
-          display_name: name,
-          email,
-          message,
-          created_at: new Date(now).toISOString()
-        };
-        state.comments.push(savedComment);
-        state.nextCommentId = savedComment.id + 1;
         state.commentCooldowns[visitorId] = now;
         for (const [id, timestamp] of Object.entries(state.commentCooldowns)) {
           if (now - Number(timestamp) > 86400000) delete state.commentCooldowns[id];
@@ -205,15 +195,24 @@ export async function POST(request) {
       });
     } catch (error) {
       if (error?.message === "COMMENT_RATE_LIMIT") return json({ error: "Please wait one minute before sending another message." }, 429);
-      console.error("Portfolio comment save failed:", error);
-      return json({ error: "Your message could not be saved. Please try again." }, 503);
+      console.error("Portfolio comment rate-limit update failed:", error);
+      return json({ error: "Your message could not be processed. Please try again." }, 503);
     }
 
     try {
-      await sendGmailNotification({ name, email, message, createdAt: savedComment.created_at });
+      await sendGmailNotification({ name, email, message, createdAt });
     } catch (error) {
       console.error("Portfolio Gmail notification failed:", error);
-      return json({ error: "Your message was saved, but the Gmail alert could not be sent. Please try again later." }, 502);
+      return json({ error: "The Gmail alert could not be sent. Please try again later." }, 502);
+    }
+
+    try {
+      await updateState((state) => {
+        state.commentCount = Math.max(0, Number(state.commentCount) || 0) + 1;
+        return state;
+      });
+    } catch (error) {
+      console.error("Portfolio comment counter update failed:", error);
     }
 
     return json({ ok: true, message: "Your message was sent and a Gmail notification has been delivered." });
