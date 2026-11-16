@@ -112,6 +112,7 @@ export default function HomePage() {
           <div><span>Visitors</span><strong data-stat-value="visitors">—</strong></div>
           <div><span>Likes</span><strong data-stat-value="likes">—</strong></div>
           <div><span>Shares</span><strong data-stat-value="shares">—</strong></div>
+          <div><span>Comments</span><strong data-stat-value="comments">—</strong></div>
         </div>
 
         <div className="activity-actions">
@@ -126,6 +127,43 @@ export default function HomePage() {
         <p className="activity-status" data-analytics-status role="status" aria-live="polite">
           Connecting activity…
         </p>
+
+        <div className="activity-comments" aria-labelledby="comment-heading">
+          <div className="activity-comments-intro">
+            <p className="eyebrow">LEAVE A MESSAGE</p>
+            <h3 id="comment-heading">Have a thought to share?</h3>
+            <p className="activity-description">
+              Send a private message. I’ll receive an email notification and can reply to your email address.
+              Your email address will never be shown publicly.
+            </p>
+            <div className="comment-privacy-note">
+              <span aria-hidden="true">🔒</span>
+              <span>Your name, email and message are kept private and used only to respond to you.</span>
+            </div>
+          </div>
+
+          <form className="activity-comment-form" data-comment-form>
+            <label htmlFor="comment-name">Your name</label>
+            <input id="comment-name" name="name" type="text" autoComplete="name" maxLength={60} required placeholder="Enter your name" />
+
+            <label htmlFor="comment-email">Your email address</label>
+            <input id="comment-email" name="email" type="email" autoComplete="email" maxLength={254} required placeholder="you@example.com" />
+            <p className="comment-field-hint">I’ll use this only to reply to your message.</p>
+
+            <label htmlFor="comment-message">Your message</label>
+            <textarea id="comment-message" name="message" minLength={3} maxLength={1200} required placeholder="Write your message here…" />
+
+            <label className="activity-honeypot" aria-hidden="true" htmlFor="comment-website">Leave this field empty</label>
+            <input className="activity-honeypot" id="comment-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+
+            <button className="activity-button activity-submit" type="submit" data-comment-submit>
+              Send message <span aria-hidden="true">→</span>
+            </button>
+            <p className="comment-form-status" data-comment-status role="status" aria-live="polite">
+              Messages are sent privately. Please don’t include passwords or sensitive information.
+            </p>
+          </form>
+        </div>
       </section>
     </div>
   );
