@@ -1565,3 +1565,90 @@ p, li, h1, h2, h3, h4 { overflow-wrap: anywhere; }
   }
   .main-nav a { font-size: 1.02rem !important; }
 }
+
+
+/* Final responsive header layout: keep every menu item visible */
+.header-inner {
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center;
+  row-gap: 12px !important;
+}
+.header-nav-group {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+  width: 100%;
+  min-width: 0;
+}
+.main-nav {
+  display: flex;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center;
+  width: 100%;
+  overflow: visible !important;
+  white-space: normal;
+  gap: 9px clamp(14px, 2vw, 28px) !important;
+  padding: 8px 4px;
+}
+.main-nav a {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: clamp(.88rem, 1vw, 1rem) !important;
+  line-height: 1.35;
+}
+.header-clock { grid-column: 2 !important; grid-row: 1 !important; }
+@media (max-width: 1000px) {
+  .header-inner {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    row-gap: 12px !important;
+  }
+  .header-nav-group { grid-column: 1 / -1 !important; grid-row: 2 !important; }
+  .main-nav { flex-wrap: wrap !important; justify-content: center !important; }
+}
+@media (max-width: 700px) {
+  .site-header { padding: 12px 14px; }
+  .header-inner {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 11px !important;
+  }
+  .brand { grid-column: 1 !important; grid-row: 1 !important; }
+  .header-clock {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    justify-self: center !important;
+    align-items: center !important;
+  }
+  .header-nav-group { grid-column: 1 !important; grid-row: 3 !important; }
+  .main-nav {
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 10px 16px !important;
+    padding: 8px 2px 4px;
+  }
+  .main-nav a { font-size: .9rem !important; }
+}
+@media (max-width: 380px) {
+  .main-nav { column-gap: 12px !important; row-gap: 9px !important; }
+  .main-nav a { font-size: .84rem !important; }
+}
+
+/* Refined Bengali notice typography and responsive alignment */
+.site-notice-bar { align-items: flex-start; text-align: left; }
+.site-notice-content { min-width: 0; }
+.site-notice-bar p { line-height: 1.7; }
+.site-notice-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 12px;
+  margin-top: 6px;
+  font-size: .82rem;
+  font-weight: 800;
+}
+.site-notice-links a { color: #e4c16f; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 600px) {
+  .site-notice-bar { align-items: flex-start; }
+  .site-notice-content { flex: 1; }
+  .site-notice-bar p { font-size: .78rem; line-height: 1.65; }
+  .site-notice-links { font-size: .76rem; gap: 6px 9px; }
+}
