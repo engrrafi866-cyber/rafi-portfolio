@@ -10,7 +10,6 @@ function formatBytes(bytes) {
 }
 
 export default function MediaUploader() {
-  const [password, setPassword] = useState("");
   const [file, setFile] = useState(null);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState(null);
@@ -18,7 +17,7 @@ export default function MediaUploader() {
 
   async function submit(event) {
     event.preventDefault();
-    if (!file || !password || busy) return;
+    if (!file || busy) return;
     const formElement = event.currentTarget;
     setBusy(true);
     setError("");
@@ -29,8 +28,9 @@ export default function MediaUploader() {
       body.append("file", file);
       const response = await fetch("/api/media/upload", {
         method: "POST",
-        headers: { "x-admin-password": password },
-        body
+        body,
+        credentials: "same-origin",
+        cache: "no-store"
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Upload failed.");
@@ -44,18 +44,28 @@ export default function MediaUploader() {
     }
   }
 
+  async function logout() {
+    try {
+      await fetch("/api/admin/session", { method: "DELETE", credentials: "same-origin" });
+      window.location.assign("/admin/login/");
+    } catch {
+      setError("Could not end the admin session. Please close this browser tab.");
+    }
+  }
+
   return (
     <section className="media-uploader-card">
-      <p className="eyebrow">PRIVATE MEDIA TOOLS</p>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
+        <p className="eyebrow">OWNER-ONLY MEDIA TOOLS</p>
+        <button type="button" className="button button-outline" onClick={logout}>Sign out</button>
+      </div>
       <h2>Upload an image</h2>
       <p>Images are automatically resized to a maximum of 2200 × 2200 px and converted to WebP before storage.</p>
       <form onSubmit={submit} className="media-uploader-form">
-        <label htmlFor="media-admin-password">Admin password</label>
-        <input id="media-admin-password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required />
         <label htmlFor="media-file">Choose image</label>
         <input id="media-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/tiff" onChange={(event) => setFile(event.target.files?.[0] || null)} required />
         <p className="media-uploader-hint">JPG, PNG, WebP, AVIF or TIFF · up to 12 MB before compression</p>
-        <button className="button button-yellow" type="submit" disabled={!file || !password || busy}>{busy ? "Optimizing…" : "Optimize and upload"}</button>
+        <button className="button button-yellow" type="submit" disabled={!file || busy}>{busy ? "Optimizing…" : "Optimize and upload"}</button>
       </form>
       {error ? <p className="media-uploader-error" role="alert">{error}</p> : null}
       {result ? (
