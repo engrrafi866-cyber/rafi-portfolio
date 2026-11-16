@@ -34,6 +34,16 @@ export default function HomePage() {
           </a>
         </div>
       </section>
+      <div className="home-announcement">
+        <span className="announcement-label">WELCOME</span>
+        <p>Welcome to the official portfolio of Rafi Ahammed Ullas — explore education, skills, projects and professional interests.</p>
+      </div>
+      <section className="home-facts" aria-label="Portfolio highlights">
+        <div><strong>CSE</strong><span>Current field of study</span></div>
+        <div><strong>ICT</strong><span>Technology background</span></div>
+        <div><strong>Design</strong><span>Creative interests</span></div>
+        <div><strong>Projects</strong><span>Learning through practice</span></div>
+      </section>
       <div className="section-divider" />
       <section className="overview">
         <div className="section-heading">
@@ -50,6 +60,19 @@ export default function HomePage() {
               <Link href={section.href}>{section.action} <span aria-hidden="true">→</span></Link>
             </article>
           ))}
+        </div>
+      </section>
+      <section className="home-updates" aria-labelledby="home-updates-heading">
+        <div className="section-heading">
+          <p className="eyebrow">PORTFOLIO DIRECTORY</p>
+          <h2 id="home-updates-heading">Explore the portfolio</h2>
+          <p>Quick access to the main sections and information.</p>
+        </div>
+        <div className="home-updates-grid">
+          <Link href="/about/"><span>01</span><strong>Biography &amp; Education</strong><small>Background and academic journey</small></Link>
+          <Link href="/skills/"><span>02</span><strong>Skills &amp; Expertise</strong><small>Technical and creative capabilities</small></Link>
+          <Link href="/projects/"><span>03</span><strong>Projects &amp; Work</strong><small>Selected work and practice</small></Link>
+          <Link href="/cv-resume/"><span>04</span><strong>CV / Resume</strong><small>View professional information</small></Link>
         </div>
       </section>
       <section className="home-social-section" aria-labelledby="home-social-heading">
