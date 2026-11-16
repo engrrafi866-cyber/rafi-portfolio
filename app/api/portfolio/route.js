@@ -60,7 +60,7 @@ export async function POST(request) {
   }
 
   if (action === "comment") {
-    const name = String(body.name || "").trim().replace(/\\s+/g, " ");
+    const name = String(body.name || "").trim().replace(/\s+/g, " ");
     const email = String(body.email || "").trim().toLowerCase();
     const message = String(body.message || "").trim();
     const website = String(body.website || "");
@@ -107,7 +107,7 @@ export async function POST(request) {
     }
 
     const safe = (value) => value.replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[char]));
-    const textBody = `New private portfolio message\\n\\nFrom: ${name}\\nReply to: ${email}\\nDate: ${savedComment.created_at}\\n\\nMessage:\\n${message}\\n\\nReply directly to this email to respond.`;
+    const textBody = `New private portfolio message\n\nFrom: ${name}\nReply to: ${email}\nDate: ${savedComment.created_at}\n\nMessage:\n${message}\n\nReply directly to this email to respond.`;
     const htmlBody = `<h2>New private portfolio message</h2><p><b>From:</b> ${safe(name)}</p><p><b>Reply to:</b> ${safe(email)}</p><p><b>Date:</b> ${safe(savedComment.created_at)}</p><hr/><p style="white-space:pre-wrap">${safe(message)}</p><p>Reply directly to this email to respond.</p>`;
     try {
       const mailResponse = await fetch("https://api.resend.com/emails", {
