@@ -101,8 +101,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <SiteHeader />
-        <main className="site-main">{children}</main>
+        <main id="main-content" className="site-main">{children}</main>
         <SiteFooter />
         <Analytics />
         <script
