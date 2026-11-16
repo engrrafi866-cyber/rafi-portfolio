@@ -71,6 +71,9 @@
   const statusElement = dashboard.querySelector("[data-analytics-status]");
   const likeButton = dashboard.querySelector('[data-action="like"]');
   const shareButton = dashboard.querySelector('[data-action="share"]');
+  const commentForm = dashboard.querySelector("[data-comment-form]");
+  const commentStatus = dashboard.querySelector("[data-comment-status]");
+  const commentSubmit = dashboard.querySelector("[data-comment-submit]");
   let visitorId = null;
   let liked = false;
   let busy = false;
@@ -106,12 +109,12 @@
     }
   }
 
-  async function api(action) {
+  async function api(action, extra = {}) {
     const response = await fetch("/api/portfolio", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       cache: "no-store",
-      body: JSON.stringify({ action, visitorId })
+      body: JSON.stringify({ action, visitorId, ...extra })
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
@@ -145,6 +148,7 @@
     setStat("visitors", data.stats.visitors);
     setStat("likes", data.stats.likes);
     setStat("shares", data.stats.shares);
+    setStat("comments", data.stats.comments);
     setLikeState(data.liked);
   }
 
@@ -233,6 +237,45 @@
         busy = false;
         shareButton.disabled = false;
         if (likeButton) likeButton.disabled = false;
+      }
+    });
+  }
+
+  if (commentForm) {
+    commentForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!visitorId || (commentSubmit && commentSubmit.disabled)) return;
+      const formData = new FormData(commentForm);
+      const payload = {
+        name: String(formData.get("name") || ""),
+        email: String(formData.get("email") || ""),
+        message: String(formData.get("message") || ""),
+        website: String(formData.get("website") || "")
+      };
+      if (commentSubmit) {
+        commentSubmit.disabled = true;
+        commentSubmit.textContent = "Sending…";
+      }
+      if (commentStatus) {
+        commentStatus.textContent = "Sending your private message…";
+        commentStatus.classList.remove("is-error");
+      }
+      try {
+        const result = await api("comment", payload);
+        commentForm.reset();
+        if (commentStatus) commentStatus.textContent = result.message || "Your message has been sent.";
+        await refreshStats();
+        setStatus("A new private message was sent.");
+      } catch (error) {
+        if (commentStatus) {
+          commentStatus.textContent = error.message || "Could not send your message. Please try again.";
+          commentStatus.classList.add("is-error");
+        }
+      } finally {
+        if (commentSubmit) {
+          commentSubmit.disabled = false;
+          commentSubmit.innerHTML = 'Send message <span aria-hidden="true">→</span>';
+        }
       }
     });
   }
