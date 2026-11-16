@@ -1241,3 +1241,22 @@ a:hover { color: #ffe2a0; }
   margin: 0 auto !important;
 }
 .footer-inner-simple .footer-social-menu { display:flex; justify-content:center; }
+
+/* Compact header identity text so all academic lines fit */
+.brand { min-width: 0; gap: 10px; }
+.brand-copy { min-width: 0; gap: 2px; line-height: 1.2; }
+.brand-name { font-size: 1rem; line-height: 1.15; white-space: nowrap; letter-spacing: .015em; }
+.brand-copy small { display: block; font-size: .66rem; line-height: 1.2; letter-spacing: .015em; white-space: normal; }
+@media (max-width: 700px) {
+  .header-inner { gap: 8px 10px; }
+  .brand { gap: 8px; max-width: 100%; }
+  .brand-qr { width: 46px; height: 46px; flex-basis: 46px; padding: 3px; }
+  .brand-name { font-size: .82rem; letter-spacing: 0; }
+  .brand-copy small { font-size: .56rem; letter-spacing: 0; }
+}
+@media (max-width: 380px) {
+  .brand { gap: 6px; }
+  .brand-qr { width: 42px; height: 42px; flex-basis: 42px; }
+  .brand-name { font-size: .74rem; }
+  .brand-copy small { font-size: .51rem; }
+}
