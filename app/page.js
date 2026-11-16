@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import SocialLinks from "../components/SocialLinks";
 
 const sections = [
@@ -62,13 +63,15 @@ export default function HomePage() {
         </div>
         <div className="hero-visual" aria-label="Portfolio introduction">
           <div className="portrait-frame">
-            <img
+            <Image
               className="hero-profile-photo"
               src="/cv-profile-photo.jpg"
               alt="Rafi Ahammed Ullas"
-              width="520"
-              height="650"
-              fetchPriority="high"
+              width={520}
+              height={650}
+              priority
+              quality={78}
+              sizes="(max-width: 700px) 58vw, 260px"
             />
           </div>
           <p className="portrait-caption">TECHNOLOGY · DIGITAL SKILLS · CREATIVE WORK</p>
