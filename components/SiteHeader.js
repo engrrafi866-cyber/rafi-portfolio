@@ -39,6 +39,11 @@ export default function SiteHeader() {
               <Link href={link.href} key={link.href}>{link.label}</Link>
             ))}
           </nav>
+        </div>
+        <div className="header-clock" aria-label="Bangladesh date, time and Rajshahi weather">
+          <strong data-bangladesh-date>Loading…</strong>
+          <time data-bangladesh-clock>--:-- --</time>
+          <span className="header-weather" data-weather-summary aria-label="Rajshahi weather" title="Rajshahi weather">—°C</span>
           <nav className="header-socials" aria-label="Social media">
             {socialLinks.map((link) => (
               <a
@@ -47,18 +52,19 @@ export default function SiteHeader() {
                 key={link.label}
                 aria-label={link.label}
                 title={link.label}
-                target={link.href.startsWith("mailto:") ? undefined : "_blank"}
-                rel={link.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                <span aria-hidden="true">{link.mark}</span>
+                {link.label === "Facebook" ? (
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.6 1.6-1.6h1.7V3.5c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.2H7.3V13h2.8v8h3.4Z" fill="currentColor"/></svg>
+                ) : link.label === "LinkedIn" ? (
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.4a1.9 1.9 0 1 0 0-3.8 1.9 1.9 0 0 0 0 3.8ZM4.9 10h3.2v9.5H4.9V10Zm5.1 0h3.1v1.3h.1a3.4 3.4 0 0 1 3.1-1.7c3.3 0 3.9 2.1 3.9 4.8v5.1H17v-4.5c0-1.1 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v4.6H10V10Z" fill="currentColor"/></svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.1a2.8 2.8 0 0 0-2-2C17.9 4.6 12 4.6 12 4.6s-5.9 0-7.6.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.9 2.8 2.8 0 0 0 2 2c1.7.5 7.6.5 7.6.5s5.9 0 7.6-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.9ZM10 15.5v-7l6 3.5-6 3.5Z" fill="currentColor"/></svg>
+                )}
               </a>
             ))}
           </nav>
-        </div>
-        <div className="header-clock" aria-label="Bangladesh date, time and Rajshahi weather">
-          <strong data-bangladesh-date>Loading…</strong>
-          <time data-bangladesh-clock>--:-- --</time>
-          <span className="header-weather" data-weather-summary aria-label="Rajshahi weather" title="Rajshahi weather">—°C</span>
         </div>
       </div>
     </header>
