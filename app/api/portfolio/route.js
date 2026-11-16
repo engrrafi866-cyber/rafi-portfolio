@@ -34,77 +34,11 @@ async function supabaseRpc(functionName, payload = {}) {
 }
 
 async function sendGmailNotification({ name, email, message, createdAt }) {
-  const gmailUser = process.env.GMAIL_SMTP_USER;
-  const gmailPassword = process.env.GMAIL_APP_PASSWORD;
-  const recipient = process.env.PORTFOLIO_NOTIFY_EMAIL || gmailUser;
-  if (!gmailUser || !gmailPassword || !recipient) {
-    throw new Error("Gmail notification settings are missing.");
-  }
-
-  const socket = tls.connect({ host: "smtp.gmail.com", port: 465, servername: "smtp.gmail.com" });
-  let buffer = "";
-  let lines = [];
-  const pending = [];
-  const queued = [];
-  let socketError = null;
-  socket.setTimeout(15000);
-  socket.on("timeout", () => socket.destroy(new Error("Gmail SMTP connection timed out.")));
-
-  socket.on("data", (chunk) => {
-    buffer += chunk.toString("utf8");
-    let boundary;
-    while ((boundary = buffer.indexOf("\r\n")) !== -1) {
-      const line = buffer.slice(0, boundary);
-      buffer = buffer.slice(boundary + 2);
-      lines.push(line);
-      if (/^\d{3} /.test(line)) {
-        const reply = lines.join("\n");
-        lines = [];
-        const waiter = pending.shift();
-        if (waiter) waiter(reply);
-        else queued.push(reply);
-      }
-    }
-  });
-
-  socket.on("error", (error) => {
-    socketError = error;
-    while (pending.length) pending.shift()(null, error);
-  });
-
-  const readReply = () => new Promise((resolve, reject) => {
-    if (socketError) return reject(socketError);
-    if (queued.length) return resolve(queued.shift());
-    pending.push((reply, error) => error ? reject(error) : resolve(reply));
-  });
-  const expect = async (codes) => {
-    const reply = await readReply();
-    const statusCode = Number(reply?.slice(0, 3));
-    if (!codes.includes(statusCode)) {
-      throw new Error("Gmail SMTP returned status " + (Number.isFinite(statusCode) ? statusCode : "unknown") + ".");
-    }
-    return reply;
-  };
-  const command = async (value, codes) => {
-    socket.write(value + "\r\n");
-    return expect(codes);
-  };
-
-  try {
-    await new Promise((resolve, reject) => {
-      socket.once("secureConnect", resolve);
-      socket.once("error", reject);
-    });
-    await expect([220]);
-    await command("EHLO portfolio.local", [250]);
-    const auth = Buffer.from("\0" + gmailUser + "\0" + gmailPassword.replace(/\s/g, "")).toString("base64");
-    await command("AUTH PLAIN " + auth, [235]);
-    await command("MAIL FROM:<" + gmailUser + ">", [250]);
-    await command("RCPT TO:<" + recipient + ">", [250, 251]);
-    await command("DATA", [354]);
-
-    const subject = Buffer.from("Portfolio message from " + name, "utf8").toString("base64");
-    const body = [
+  const { sendGmailNotification: send } = await import("../../../../lib/gmail.js");
+  return send({
+    subject: "Portfolio message from " + name,
+    replyTo: email,
+    body: [
       "New private message received on your portfolio",
       "",
       "From: " + name,
@@ -115,29 +49,9 @@ async function sendGmailNotification({ name, email, message, createdAt }) {
       message,
       "",
       "Use Reply in Gmail to respond directly to the sender."
-    ].join("\n");
-    const encodedBody = Buffer.from(body, "utf8").toString("base64").match(/.{1,76}/g).join("\r\n");
-    const mail = [
-      'From: "Portfolio Notifications" <' + gmailUser + ">",
-      "To: " + recipient,
-      "Reply-To: " + email,
-      "Subject: =?UTF-8?B?" + subject + "?=",
-      "Date: " + new Date().toUTCString(),
-      "MIME-Version: 1.0",
-      "Content-Type: text/plain; charset=UTF-8",
-      "Content-Transfer-Encoding: base64",
-      "",
-      encodedBody
-    ].join("\r\n");
-
-    socket.write(mail + "\r\n.\r\n");
-    await expect([250]);
-    await command("QUIT", [221]);
-  } finally {
-    socket.end();
-  }
+    ].join("\n")
+  });
 }
-
 const json = (data, status = 200) =>
   NextResponse.json(data, {
     status,
@@ -199,7 +113,7 @@ export async function POST(request) {
     if (email.length > 254 || !emailPattern.test(email)) return json({ error: "Please enter a valid email address." }, 400);
     if (message.length < 3 || message.length > 1200) return json({ error: "Your message must be between 3 and 1,200 characters." }, 400);
 
-    if (!process.env.GMAIL_SMTP_USER || !process.env.GMAIL_APP_PASSWORD) {
+    if (!process.env.GMAIL_CLIENT_ID || !process.env.GMAIL_CLIENT_SECRET || !process.env.GMAIL_REFRESH_TOKEN) {
       return json({ error: "Email notifications are not configured yet. Please try again later." }, 503);
     }
 
