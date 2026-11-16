@@ -21,7 +21,8 @@ export async function GET(request) {
       stats: {
         visitors: Number(state.visitors) || 0,
         likes: Array.isArray(state.likes) ? state.likes.length : 0,
-        shares: Number(state.shares) || 0
+        shares: Number(state.shares) || 0,
+        comments: Array.isArray(state.comments) ? state.comments.length : 0
       },
       liked: UUID_PATTERN.test(visitorId) && state.likes.includes(visitorId)
     });
@@ -54,8 +55,83 @@ export async function POST(request) {
   if (!UUID_PATTERN.test(visitorId)) {
     return json({ error: "Invalid visitor ID." }, 400);
   }
-  if (!["visit", "like", "share"].includes(action)) {
+  if (!["visit", "like", "share", "comment"].includes(action)) {
     return json({ error: "Unsupported activity action." }, 400);
+  }
+
+  if (action === "comment") {
+    const name = String(body.name || "").trim().replace(/\\s+/g, " ");
+    const email = String(body.email || "").trim().toLowerCase();
+    const message = String(body.message || "").trim();
+    const website = String(body.website || "");
+    const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/;
+    if (website) return json({ ok: true, message: "Thanks for your message." });
+    if (name.length < 2 || name.length > 60) return json({ error: "Please enter a name between 2 and 60 characters." }, 400);
+    if (email.length > 254 || !emailPattern.test(email)) return json({ error: "Please enter a valid email address." }, 400);
+    if (message.length < 3 || message.length > 1200) return json({ error: "Your message must be between 3 and 1,200 characters." }, 400);
+
+    const apiKey = process.env.RESEND_API_KEY;
+    const notifyEmail = process.env.PORTFOLIO_NOTIFY_EMAIL;
+    const fromEmail = process.env.RESEND_FROM_EMAIL;
+    if (!apiKey || !notifyEmail || !fromEmail) {
+      return json({ error: "Message notifications are not configured yet. Please try again later." }, 503);
+    }
+
+    const now = Date.now();
+    let savedComment;
+    try {
+      await updateState((state) => {
+        state.comments = Array.isArray(state.comments) ? state.comments : [];
+        state.commentCooldowns = state.commentCooldowns && typeof state.commentCooldowns === "object" ? state.commentCooldowns : {};
+        const lastSent = Number(state.commentCooldowns[visitorId]) || 0;
+        if (now - lastSent < 60000) throw new Error("COMMENT_RATE_LIMIT");
+        savedComment = {
+          id: Number(state.nextCommentId) || 1,
+          display_name: name,
+          email,
+          message,
+          created_at: new Date(now).toISOString()
+        };
+        state.comments.push(savedComment);
+        state.nextCommentId = savedComment.id + 1;
+        state.commentCooldowns[visitorId] = now;
+        for (const [id, timestamp] of Object.entries(state.commentCooldowns)) {
+          if (now - Number(timestamp) > 86400000) delete state.commentCooldowns[id];
+        }
+        return state;
+      });
+    } catch (error) {
+      if (error?.message === "COMMENT_RATE_LIMIT") return json({ error: "Please wait one minute before sending another message." }, 429);
+      console.error("Portfolio comment save failed:", error);
+      return json({ error: "Your message could not be saved. Please try again." }, 503);
+    }
+
+    const safe = (value) => value.replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[char]));
+    const textBody = `New private portfolio message\\n\\nFrom: ${name}\\nReply to: ${email}\\nDate: ${savedComment.created_at}\\n\\nMessage:\\n${message}\\n\\nReply directly to this email to respond.`;
+    const htmlBody = `<h2>New private portfolio message</h2><p><b>From:</b> ${safe(name)}</p><p><b>Reply to:</b> ${safe(email)}</p><p><b>Date:</b> ${safe(savedComment.created_at)}</p><hr/><p style="white-space:pre-wrap">${safe(message)}</p><p>Reply directly to this email to respond.</p>`;
+    try {
+      const mailResponse = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: fromEmail,
+          to: [notifyEmail],
+          reply_to: email,
+          subject: `Portfolio message from ${name}`,
+          text: textBody,
+          html: htmlBody
+        })
+      });
+      if (!mailResponse.ok) {
+        const details = await mailResponse.text();
+        console.error("Portfolio email notification failed:", mailResponse.status, details.slice(0, 500));
+        return json({ error: "Your message was saved, but the email alert could not be sent. Please try again later." }, 502);
+      }
+    } catch (error) {
+      console.error("Portfolio email notification error:", error);
+      return json({ error: "Your message was saved, but the email alert could not be sent. Please try again later." }, 502);
+    }
+    return json({ ok: true, message: "Thanks! Your message was sent and an email alert has been delivered." });
   }
 
   const now = Date.now();
@@ -71,6 +147,7 @@ export async function POST(request) {
         state.shareCooldowns && typeof state.shareCooldowns === "object"
           ? state.shareCooldowns
           : {};
+      state.comments = Array.isArray(state.comments) ? state.comments : [];
 
       if (action === "visit") {
         if (!state.visitorIds.includes(visitorId)) {
