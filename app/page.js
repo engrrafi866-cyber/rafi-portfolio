@@ -15,10 +15,7 @@ export default function HomePage() {
         <div className="hero-copy">
           <p className="eyebrow">— PERSONAL PORTFOLIO</p>
           <h1 className="hero-title-one-line">Hello, I’m Rafi</h1>
-          <p className="hero-description">
-            A Computer Science & Engineering student exploring technology,
-            digital creativity, and practical problem-solving.
-          </p>
+          <p className="hero-description">A Computer Science & Engineering student exploring technology, digital creativity, and practical problem-solving.</p>
           <div className="hero-actions">
             <Link className="button button-yellow" href="/projects/">View Projects</Link>
             <Link className="button button-outline" href="/about/">About Me</Link>
@@ -56,6 +53,18 @@ export default function HomePage() {
           <p>Find my public work and profiles through these links.</p>
         </div>
         <SocialLinks className="home-social-links" />
+      </section>
+      <section className="home-social-section" aria-labelledby="portfolio-qr-heading">
+        <div className="section-heading">
+          <p className="eyebrow">SCAN TO VISIT</p>
+          <h2 id="portfolio-qr-heading">Portfolio QR code</h2>
+          <p>Scan this code to open the portfolio website.</p>
+        </div>
+        <div style={{ display: "flex", justifyContent: "center", padding: "1rem" }}>
+          <a href="/portfolio-qr.svg" target="_blank" rel="noopener noreferrer" aria-label="Open portfolio QR code">
+            <Image src="/portfolio-qr.svg" alt="QR code linking to the portfolio website" width={240} height={240} />
+          </a>
+        </div>
       </section>
     </div>
   );
