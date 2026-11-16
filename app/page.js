@@ -2,12 +2,38 @@ import Link from "next/link";
 import SocialLinks from "../components/SocialLinks";
 
 const sections = [
-  { number: "01", label: "ABOUT", title: "Who I am", description: "A curious learner interested in technology, creative work, and discovering new experiences.", href: "/about/", action: "Read about me" },
-  { number: "02", label: "EDUCATION", title: "My studies", description: "Computer Technology diploma background and current Computer Science & Engineering studies.", href: "/about/", action: "View education" },
-  { number: "03", label: "SKILLS", title: "What I do", description: "Graphic Design, Microsoft Office, Office Management, and Computer Operation.", href: "/skills/", action: "See my skills" },
-  { number: "04", label: "PROJECTS", title: "My work", description: "A growing portfolio where I’ll share real academic, personal, and creative projects.", href: "/projects/", action: "Explore projects" },
-  { number: "05", label: "CV / RESUME", title: "My profile", description: "A quick overview of my academic background, skills, and career objective.", href: "/cv-resume/", action: "View CV summary" },
-  { number: "06", label: "CONTACT", title: "Let’s connect", description: "Visit my contact page to find out how to get in touch.", href: "/contact/", action: "Contact me" }
+  {
+    number: "01",
+    label: "PROJECTS",
+    title: "Selected work",
+    description: "Explore practical, academic, and creative work as the portfolio grows.",
+    href: "/projects/",
+    action: "Explore projects"
+  },
+  {
+    number: "02",
+    label: "SKILLS",
+    title: "Tools and skills",
+    description: "A concise overview of technical, digital, and creative skills.",
+    href: "/skills/",
+    action: "View skills"
+  },
+  {
+    number: "03",
+    label: "ABOUT",
+    title: "A little about me",
+    description: "Read a short introduction and learn about my interests and learning journey.",
+    href: "/about/",
+    action: "Read more"
+  },
+  {
+    number: "04",
+    label: "CONTACT",
+    title: "Get in touch",
+    description: "Use the contact page or public professional profiles to connect.",
+    href: "/contact/",
+    action: "Contact"
+  }
 ];
 
 export default function HomePage() {
@@ -15,29 +41,25 @@ export default function HomePage() {
     <div className="home-wrap">
       <section className="hero">
         <div className="hero-copy">
-          <p className="eyebrow">— WELCOME TO MY WEBSITE</p>
-          <h1 className="hero-title-one-line">Hello, I’m Rafi Ahammed Ullas</h1>
+          <p className="eyebrow">— PERSONAL PORTFOLIO</p>
+          <h1 className="hero-title-one-line">Hello, I’m Rafi</h1>
           <p className="hero-description">
-            CSE student with a Computer Technology background, interested in design, digital skills, and new journeys.
+            A Computer Science & Engineering student exploring technology,
+            digital creativity, and practical problem-solving.
           </p>
           <div className="hero-actions">
-            <Link className="button button-yellow" href="/about/">About Me</Link>
-            <Link className="button button-outline" href="/contact/">Contact</Link>
+            <Link className="button button-yellow" href="/projects/">View Projects</Link>
+            <Link className="button button-outline" href="/contact/">Get in touch</Link>
           </div>
         </div>
-        <div className="hero-visual">
+        <div className="hero-visual" aria-label="Portfolio introduction">
           <div className="portrait-frame">
-            <img
-              className="hero-profile-photo"
-              src="/cv-profile-photo.jpg?v=20261116"
-              alt="Portrait of Rafi Ahammed Ullas"
-              width="240"
-              height="320"
-              fetchPriority="high"
-              decoding="async"
-            />
+            <div className="home-feature-panel">
+              <span className="home-feature-mark" aria-hidden="true">R.</span>
+              <span className="home-feature-caption">LEARN · CREATE · BUILD</span>
+            </div>
           </div>
-          <p className="portrait-caption">TECHNOLOGY · CREATIVE SKILLS · JOURNEYS</p>
+          <p className="portrait-caption">TECHNOLOGY · DIGITAL SKILLS · CREATIVE WORK</p>
         </div>
       </section>
 
@@ -45,9 +67,9 @@ export default function HomePage() {
 
       <section className="overview">
         <div className="section-heading">
-          <p className="eyebrow">A QUICK OVERVIEW</p>
-          <h2>Explore my profile</h2>
-          <p>A short introduction to each part of my journey—open any section to learn more.</p>
+          <p className="eyebrow">EXPLORE</p>
+          <h2>What you’ll find here</h2>
+          <p>Projects, skills, a short introduction, and ways to connect.</p>
         </div>
         <div className="overview-grid">
           {sections.map((section) => (
@@ -63,9 +85,9 @@ export default function HomePage() {
 
       <section className="home-social-section" aria-labelledby="home-social-heading">
         <div className="section-heading">
-          <p className="eyebrow">STAY CONNECTED</p>
-          <h2 id="home-social-heading">Find me online</h2>
-          <p>Follow my public profiles or contact me through the links below.</p>
+          <p className="eyebrow">ELSEWHERE ONLINE</p>
+          <h2>Professional profiles</h2>
+          <p>Find my public work and profiles through these links.</p>
         </div>
         <SocialLinks className="home-social-links" />
       </section>
@@ -78,8 +100,8 @@ export default function HomePage() {
       >
         <div className="activity-heading">
           <p className="eyebrow">PORTFOLIO ACTIVITY</p>
-          <h2 id="activity-heading">Support my portfolio</h2>
-          <p>If you find this portfolio useful, leave a like or share the website.</p>
+          <h2>Support this portfolio</h2>
+          <p>If you find the portfolio useful, leave a like or share the website.</p>
         </div>
 
         <div className="activity-stats" aria-label="Portfolio activity statistics">
