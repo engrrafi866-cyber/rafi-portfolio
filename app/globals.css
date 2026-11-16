@@ -1694,3 +1694,52 @@ p, li, h1, h2, h3, h4 { overflow-wrap: anywhere; }
   .main-nav { gap: 3px !important; }
   .main-nav a { font-size: .56rem !important; }
 }
+
+
+/* Refined navigation spacing and premium hover treatment */
+.main-nav {
+  justify-content: center !important;
+  gap: clamp(14px, 2.1vw, 30px) !important;
+}
+.main-nav a {
+  padding: 8px 2px;
+  position: relative;
+  font-weight: 800;
+  letter-spacing: .015em;
+  transition: color .2s ease, transform .2s ease;
+}
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 1px;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: #e4c16f;
+  transform: translateX(-50%);
+  transition: width .22s ease;
+}
+.main-nav a:hover {
+  color: #e4c16f;
+  transform: translateY(-2px);
+}
+.main-nav a:hover::after,
+.main-nav a:focus-visible::after {
+  width: 100%;
+}
+@media (max-width: 700px) {
+  .main-nav {
+    justify-content: space-between !important;
+    gap: clamp(7px, 2vw, 13px) !important;
+  }
+  .main-nav a {
+    padding: 8px 0;
+    font-size: clamp(.6rem, 2.45vw, .82rem) !important;
+    letter-spacing: -.02em;
+  }
+}
+@media (max-width: 360px) {
+  .main-nav { gap: 5px !important; }
+  .main-nav a { font-size: .56rem !important; }
+}
