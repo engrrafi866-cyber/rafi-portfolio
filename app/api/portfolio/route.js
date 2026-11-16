@@ -1,10 +1,36 @@
 import { NextResponse } from "next/server";
 import tls from "node:tls";
-import { getState, updateState } from "../../../lib/portfolio-store";
+
 
 export const runtime = "nodejs";
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+async function supabaseRpc(functionName, payload = {}) {
+  const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\\/$/, "");
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
+  if (!supabaseUrl || !anonKey) {
+    throw new Error("Portfolio database connection is not configured.");
+  }
+
+  const response = await fetch(supabaseUrl + "/rest/v1/rpc/" + functionName, {
+    method: "POST",
+    headers: {
+      apikey: anonKey,
+      Authorization: "Bearer " + anonKey,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(payload),
+    cache: "no-store"
+  });
+
+  const responseText = await response.text();
+  if (!response.ok) {
+    console.error("Portfolio database RPC failed:", functionName, response.status, responseText.slice(0, 300));
+    throw new Error("Portfolio database request failed.");
+  }
+  return responseText ? JSON.parse(responseText) : null;
+}
 
 async function sendGmailNotification({ name, email, message, createdAt }) {
   const gmailUser = process.env.GMAIL_SMTP_USER;
@@ -121,17 +147,12 @@ const json = (data, status = 200) =>
 
 export async function GET(request) {
   try {
-    const state = await getState();
     const visitorId = request.nextUrl.searchParams.get("visitorId") || "";
-    return json({
-      stats: {
-        visitors: Number(state.visitors) || 0,
-        likes: Array.isArray(state.likes) ? state.likes.length : 0,
-        shares: Number(state.shares) || 0,
-        comments: (Number(state.commentCount) || 0) + (Array.isArray(state.comments) ? state.comments.length : 0)
-      },
-      liked: UUID_PATTERN.test(visitorId) && state.likes.includes(visitorId)
-    });
+    const stats = await supabaseRpc("get_portfolio_stats");
+    const liked = UUID_PATTERN.test(visitorId)
+      ? await supabaseRpc("is_portfolio_liked", { p_visitor_id: visitorId })
+      : false;
+    return json({ stats, liked: Boolean(liked) });
   } catch (error) {
     console.error("Portfolio stats read failed:", error);
     return json({ error: "Portfolio statistics are temporarily unavailable." }, 503);
@@ -180,23 +201,16 @@ export async function POST(request) {
       return json({ error: "Email notifications are not configured yet. Please try again later." }, 503);
     }
 
-    const now = Date.now();
-    const createdAt = new Date(now).toISOString();
+    const createdAt = new Date().toISOString();
+    let canSend;
     try {
-      await updateState((state) => {
-        state.commentCooldowns = state.commentCooldowns && typeof state.commentCooldowns === "object" ? state.commentCooldowns : {};
-        const lastSent = Number(state.commentCooldowns[visitorId]) || 0;
-        if (now - lastSent < 60000) throw new Error("COMMENT_RATE_LIMIT");
-        state.commentCooldowns[visitorId] = now;
-        for (const [id, timestamp] of Object.entries(state.commentCooldowns)) {
-          if (now - Number(timestamp) > 86400000) delete state.commentCooldowns[id];
-        }
-        return state;
-      });
+      canSend = await supabaseRpc("claim_portfolio_message_slot", { p_visitor_id: visitorId });
     } catch (error) {
-      if (error?.message === "COMMENT_RATE_LIMIT") return json({ error: "Please wait one minute before sending another message." }, 429);
-      console.error("Portfolio comment rate-limit update failed:", error);
-      return json({ error: "Your message could not be processed. Please try again." }, 503);
+      console.error("Portfolio message cooldown failed:", error);
+      return json({ error: "Your message could not be processed. Please try again later." }, 503);
+    }
+    if (!canSend) {
+      return json({ error: "Please wait one minute before sending another message." }, 429);
     }
 
     try {
@@ -207,65 +221,28 @@ export async function POST(request) {
     }
 
     try {
-      await updateState((state) => {
-        state.commentCount = Math.max(0, Number(state.commentCount) || 0) + 1;
-        return state;
-      });
+      await supabaseRpc("record_portfolio_private_message", { p_visitor_id: visitorId });
     } catch (error) {
-      console.error("Portfolio comment counter update failed:", error);
+      // The message has already been emailed. Do not ask the visitor to resend it.
+      console.error("Portfolio private-message counter update failed:", error);
     }
 
-    return json({ ok: true, message: "Your message was sent and a Gmail notification has been delivered." });
+    return json({ ok: true, message: "Your private message was sent and a Gmail notification has been delivered." });
   }
 
-  const now = Date.now();
-  let result = { liked: null, counted: true };
-
   try {
-    await updateState((state) => {
-      state.visitorIds = Array.isArray(state.visitorIds) ? state.visitorIds : [];
-      state.likes = Array.isArray(state.likes) ? state.likes : [];
-      state.visitors = Math.max(0, Number(state.visitors) || 0);
-      state.shares = Math.max(0, Number(state.shares) || 0);
-      state.shareCooldowns =
-        state.shareCooldowns && typeof state.shareCooldowns === "object"
-          ? state.shareCooldowns
-          : {};
-      state.comments = Array.isArray(state.comments) ? state.comments : [];
+    if (action === "visit") {
+      await supabaseRpc("record_portfolio_visit", { p_visitor_id: visitorId });
+      return json({ ok: true });
+    }
 
-      if (action === "visit") {
-        if (!state.visitorIds.includes(visitorId)) {
-          state.visitorIds.push(visitorId);
-          state.visitors += 1;
-        }
-      } else if (action === "like") {
-        const index = state.likes.indexOf(visitorId);
-        if (index >= 0) {
-          state.likes.splice(index, 1);
-        } else {
-          state.likes.push(visitorId);
-        }
-        result.liked = state.likes.includes(visitorId);
-      } else if (action === "share") {
-        const lastShareAt = Number(state.shareCooldowns[visitorId]) || 0;
-        if (now - lastShareAt < 30000) {
-          result.counted = false;
-        } else {
-          state.shares += 1;
-          state.shareCooldowns[visitorId] = now;
-        }
+    if (action === "like") {
+      const liked = await supabaseRpc("toggle_portfolio_like", { p_visitor_id: visitorId });
+      return json({ ok: true, liked: Boolean(liked) });
+    }
 
-        for (const [id, timestamp] of Object.entries(state.shareCooldowns)) {
-          if (now - Number(timestamp) > 86400000) {
-            delete state.shareCooldowns[id];
-          }
-        }
-      }
-
-      return state;
-    });
-
-    return json({ ok: true, ...result });
+    const counted = await supabaseRpc("record_portfolio_share", { p_visitor_id: visitorId });
+    return json({ ok: true, counted: Boolean(counted) });
   } catch (error) {
     console.error("Portfolio activity write failed:", error);
     return json({ error: "Could not save this activity. Please try again later." }, 503);
