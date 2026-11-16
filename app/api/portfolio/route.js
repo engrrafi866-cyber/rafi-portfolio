@@ -1,9 +1,113 @@
 import { NextResponse } from "next/server";
+import tls from "node:tls";
 import { getState, updateState } from "../../../lib/portfolio-store";
 
 export const runtime = "nodejs";
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+async function sendGmailNotification({ name, email, message, createdAt }) {
+  const gmailUser = process.env.GMAIL_SMTP_USER;
+  const gmailPassword = process.env.GMAIL_APP_PASSWORD;
+  const recipient = process.env.PORTFOLIO_NOTIFY_EMAIL || gmailUser;
+  if (!gmailUser || !gmailPassword || !recipient) {
+    throw new Error("Gmail notification settings are missing.");
+  }
+
+  const socket = tls.connect({ host: "smtp.gmail.com", port: 465, servername: "smtp.gmail.com" });
+  let buffer = "";
+  let lines = [];
+  const pending = [];
+  const queued = [];
+  let socketError = null;
+
+  socket.on("data", (chunk) => {
+    buffer += chunk.toString("utf8");
+    let boundary;
+    while ((boundary = buffer.indexOf("\r\n")) !== -1) {
+      const line = buffer.slice(0, boundary);
+      buffer = buffer.slice(boundary + 2);
+      lines.push(line);
+      if (/^\d{3} /.test(line)) {
+        const reply = lines.join("\n");
+        lines = [];
+        const waiter = pending.shift();
+        if (waiter) waiter(reply);
+        else queued.push(reply);
+      }
+    }
+  });
+
+  socket.on("error", (error) => {
+    socketError = error;
+    while (pending.length) pending.shift()(null, error);
+  });
+
+  const readReply = () => new Promise((resolve, reject) => {
+    if (socketError) return reject(socketError);
+    if (queued.length) return resolve(queued.shift());
+    pending.push((reply, error) => error ? reject(error) : resolve(reply));
+  });
+  const expect = async (codes) => {
+    const reply = await readReply();
+    if (!codes.includes(Number(reply?.slice(0, 3)))) {
+      throw new Error("Gmail SMTP returned an unexpected response.");
+    }
+    return reply;
+  };
+  const command = async (value, codes) => {
+    socket.write(value + "\r\n");
+    return expect(codes);
+  };
+
+  try {
+    await new Promise((resolve, reject) => {
+      socket.once("secureConnect", resolve);
+      socket.once("error", reject);
+    });
+    await expect([220]);
+    await command("EHLO portfolio.local", [250]);
+    const auth = Buffer.from("\0" + gmailUser + "\0" + gmailPassword.replace(/\s/g, "")).toString("base64");
+    await command("AUTH PLAIN " + auth, [235]);
+    await command("MAIL FROM:<" + gmailUser + ">", [250]);
+    await command("RCPT TO:<" + recipient + ">", [250, 251]);
+    await command("DATA", [354]);
+
+    const subject = Buffer.from("Portfolio message from " + name, "utf8").toString("base64");
+    const body = [
+      "New private message received on your portfolio",
+      "",
+      "From: " + name,
+      "Reply to: " + email,
+      "Received: " + createdAt,
+      "",
+      "Message:",
+      message,
+      "",
+      "Use Reply in Gmail to respond directly to the sender."
+    ].join("\n");
+    const encodedBody = Buffer.from(body, "utf8").toString("base64").match(/.{1,76}/g).join("\r\n");
+    const mail = [
+      'From: "Portfolio Notifications" <' + gmailUser + ">",
+      "To: " + recipient,
+      "Reply-To: " + email,
+      "Subject: =?UTF-8?B?" + subject + "?=",
+      "Date: " + new Date().toUTCString(),
+      "MIME-Version: 1.0",
+      "Content-Type: text/plain; charset=UTF-8",
+      "Content-Transfer-Encoding: base64",
+      "",
+      encodedBody
+    ].join("\r\n");
+
+    socket.write(mail + "\r\n.\r\n");
+    await expect([250]);
+    await command("QUIT", [221]);
+  } finally {
+    socket.end();
+  }
+}
+
 const json = (data, status = 200) =>
   NextResponse.json(data, {
     status,
@@ -70,11 +174,8 @@ export async function POST(request) {
     if (email.length > 254 || !emailPattern.test(email)) return json({ error: "Please enter a valid email address." }, 400);
     if (message.length < 3 || message.length > 1200) return json({ error: "Your message must be between 3 and 1,200 characters." }, 400);
 
-    const apiKey = process.env.RESEND_API_KEY;
-    const notifyEmail = process.env.PORTFOLIO_NOTIFY_EMAIL;
-    const fromEmail = process.env.RESEND_FROM_EMAIL;
-    if (!apiKey || !notifyEmail || !fromEmail) {
-      return json({ error: "Message notifications are not configured yet. Please try again later." }, 503);
+    if (!process.env.GMAIL_SMTP_USER || !process.env.GMAIL_APP_PASSWORD) {
+      return json({ error: "Email notifications are not configured yet. Please try again later." }, 503);
     }
 
     const now = Date.now();
@@ -106,32 +207,13 @@ export async function POST(request) {
       return json({ error: "Your message could not be saved. Please try again." }, 503);
     }
 
-    const safe = (value) => value.replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[char]));
-    const textBody = `New private portfolio message\n\nFrom: ${name}\nReply to: ${email}\nDate: ${savedComment.created_at}\n\nMessage:\n${message}\n\nReply directly to this email to respond.`;
-    const htmlBody = `<h2>New private portfolio message</h2><p><b>From:</b> ${safe(name)}</p><p><b>Reply to:</b> ${safe(email)}</p><p><b>Date:</b> ${safe(savedComment.created_at)}</p><hr/><p style="white-space:pre-wrap">${safe(message)}</p><p>Reply directly to this email to respond.</p>`;
     try {
-      const mailResponse = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          from: fromEmail,
-          to: [notifyEmail],
-          reply_to: email,
-          subject: `Portfolio message from ${name}`,
-          text: textBody,
-          html: htmlBody
-        })
-      });
-      if (!mailResponse.ok) {
-        const details = await mailResponse.text();
-        console.error("Portfolio email notification failed:", mailResponse.status, details.slice(0, 500));
-        return json({ error: "Your message was saved, but the email alert could not be sent. Please try again later." }, 502);
-      }
+      await sendGmailNotification({ name, email, message, createdAt: savedComment.created_at });
     } catch (error) {
-      console.error("Portfolio email notification error:", error);
-      return json({ error: "Your message was saved, but the email alert could not be sent. Please try again later." }, 502);
+      console.error("Portfolio Gmail notification failed:", error);
+      return json({ error: "Your message was saved, but the Gmail alert could not be sent. Please try again later." }, 502);
     }
-    return json({ ok: true, message: "Thanks! Your message was sent and an email alert has been delivered." });
+
   }
 
   const now = Date.now();
