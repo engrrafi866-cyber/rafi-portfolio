@@ -45,7 +45,7 @@ export default function ContactPage() {
 
       <p className="privacy-note">
         For privacy, this website does not display a personal phone number.
-        The message form opens your email app and does not save messages on this website.
+        Messages submitted through this form are sent securely to the portfolio owner by email. Do not include passwords or other sensitive information.
         Please do not include passwords or other sensitive information in a message.
       </p>
     </PageLayout>
