@@ -1,5 +1,5 @@
 export default function SiteFooter() {
-  const year = 2027;
+  const year = new Date().getFullYear();
 
   return (
     <footer className="site-footer">
