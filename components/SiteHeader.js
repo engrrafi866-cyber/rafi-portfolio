@@ -31,7 +31,7 @@ export default function SiteHeader() {
       <div className="header-inner">
         <Link className="brand" href="/" aria-label="Rafi Ahammed Ullas home">
           <span className="brand-emblem brand-qr"><PortfolioQr /></span>
-          <span className="brand-copy"><span className="brand-name">Rafi Ahammed Ullas</span><small>Computer Science &amp; Engineering</small></span>
+          <span className="brand-copy"><span className="brand-name">Rafi Ahammed Ullas</span><small>BSc In Engineering</small></span>
         </Link>
         <div className="header-nav-group">
           <nav className="main-nav" aria-label="Main navigation">
