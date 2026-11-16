@@ -53,6 +53,10 @@ export const metadata = {
     "Bangladesh"
   ],
   category: "Personal Portfolio",
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    shortcut: "/favicon.svg"
+  },
   alternates: {
     canonical: "/"
   },
