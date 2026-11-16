@@ -79,8 +79,9 @@ async function sendGmailNotification({ name, email, message, createdAt }) {
   });
   const expect = async (codes) => {
     const reply = await readReply();
-    if (!codes.includes(Number(reply?.slice(0, 3)))) {
-      throw new Error("Gmail SMTP returned an unexpected response.");
+    const statusCode = Number(reply?.slice(0, 3));
+    if (!codes.includes(statusCode)) {
+      throw new Error("Gmail SMTP returned status " + (Number.isFinite(statusCode) ? statusCode : "unknown") + ".");
     }
     return reply;
   };
