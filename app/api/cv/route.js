@@ -81,12 +81,12 @@ function makePdf() {
   return Buffer.from(pdf, "ascii");
 }
 
-export async function GET() {
+export async function GET(request) {
   const pdf = makePdf();
   return new Response(pdf, {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": 'attachment; filename="Rafi-Ahammed-Ullas-CV.pdf"',
+      "Content-Disposition": `${request.nextUrl.searchParams.get("view") === "1" ? "inline" : "attachment"}; filename="Rafi-Ahammed-Ullas-CV.pdf"`,
       "Content-Length": String(pdf.length),
       "Cache-Control": "public, max-age=3600"
     }
