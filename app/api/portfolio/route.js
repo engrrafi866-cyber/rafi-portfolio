@@ -64,7 +64,7 @@ export async function POST(request) {
     const email = String(body.email || "").trim().toLowerCase();
     const message = String(body.message || "").trim();
     const website = String(body.website || "");
-    const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/;
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     if (website) return json({ ok: true, message: "Thanks for your message." });
     if (name.length < 2 || name.length > 60) return json({ error: "Please enter a name between 2 and 60 characters." }, 400);
     if (email.length > 254 || !emailPattern.test(email)) return json({ error: "Please enter a valid email address." }, 400);
