@@ -36,14 +36,15 @@ function makePdf() {
       lines.push({ text: "", heading: false });
     }
   }
-  const pages = [[], []];
-  let page = 0;
+  const pages = [[]];
   let y = 790;
   for (const line of lines) {
     const step = line.heading ? 22 : 15;
-    if (y < 55) { page += 1; y = 790; }
-    if (page > 1) pages.push([]);
-    pages[page].push({ ...line, y });
+    if (y < 55) {
+      pages.push([]);
+      y = 790;
+    }
+    pages[pages.length - 1].push({ ...line, y });
     y -= step;
   }
 
@@ -58,7 +59,7 @@ function makePdf() {
     for (const line of pageLines) {
       const size = line.heading ? 12 : 9;
       const color = line.heading ? "0.05 0.38 0.25" : "0.12 0.14 0.13";
-      stream += `/F1 ${size} Tf ${color} rg 48 ${line.y} Td (${escapePdfText(line.text)}) Tj\n0 -${line.heading ? 7 : 0} Td\n`;
+      stream += `/F1 ${size} Tf ${color} rg 1 0 0 1 48 ${line.y} Tm (${escapePdfText(line.text)}) Tj\n`;
     }
     stream += "ET";
     const streamId = add(`<< /Length ${Buffer.byteLength(stream, "ascii")} >>\nstream\n${stream}\nendstream`);
