@@ -63,7 +63,37 @@
     targets.forEach((element) => observer.observe(element));
   }
 
+
+  function initializeVisualCycle() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const themes = ["mint", "violet", "ocean"];
+    const shapes = ["circle", "soft", "tilt"];
+    const cardShapes = ["round", "soft", "angled"];
+    let index = 0;
+
+    const applyVisualState = () => {
+      const theme = themes[index % themes.length];
+      const shape = shapes[index % shapes.length];
+      const cardShape = cardShapes[index % cardShapes.length];
+
+      document.body.dataset.visualTheme = theme;
+      document.querySelectorAll(".portrait-frame").forEach((frame) => {
+        frame.dataset.shape = shape;
+      });
+      document.querySelectorAll(".gallery-card").forEach((card, cardIndex) => {
+        card.dataset.shape = cardShapes[(index + cardIndex) % cardShapes.length];
+      });
+
+      index += 1;
+    };
+
+    applyVisualState();
+    window.setInterval(applyVisualState, 10000);
+  }
+
   initializeSiteMotion();
+  initializeVisualCycle();
 
   const dashboard = document.querySelector("[data-analytics-dashboard]");
   if (!dashboard) return;
