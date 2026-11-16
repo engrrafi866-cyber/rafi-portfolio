@@ -567,3 +567,26 @@
   .cv-print-control, .cv-print-hint { display: none !important; }
   a { color: #111 !important; text-decoration: none !important; }
 }
+
+
+/* CV PDF preview and download controls */
+.cv-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.cv-view-button,
+.cv-download-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  text-decoration: none;
+}
+@media (max-width: 760px) {
+  .cv-action-buttons { width: 100%; }
+  .cv-action-buttons .button { flex: 1 1 145px; }
+}
