@@ -6,7 +6,8 @@ const links = [
   { href: "/skills/", label: "Skills" },
   { href: "/projects/", label: "Projects" },
   { href: "/cv-resume/", label: "CV / Resume" },
-  { href: "/contact/", label: "Contact" }
+  { href: "/contact/", label: "Contact" },
+  { href: "/school-management/", label: "SCCANGPS" }
 ];
 
 const socialLinks = [
