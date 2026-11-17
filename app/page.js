@@ -2,13 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 
 const sections = [
-  { number: "01", label: "ABOUT", title: "About Me", description: "My background, interests, education journey, and personal approach.", href: "/about/", action: "Explore About" },
-  { number: "02", label: "SKILLS", title: "Skills", description: "Creative, technical, computer, and office administration skills.", href: "/skills/", action: "Explore Skills" },
-  { number: "03", label: "PROJECTS", title: "Projects", description: "Academic, personal, and creative work with details as projects grow.", href: "/projects/", action: "Explore Projects" },
-  { number: "04", label: "GALLERY", title: "Gallery", description: "Travel photographs, places, and personal memories.", href: "/gallery/", action: "View Gallery" },
-  { number: "05", label: "CV / RESUME", title: "CV & Resume", description: "Academic background, qualifications, and professional profile.", href: "/cv-resume/", action: "View CV" },
-  { number: "06", label: "CONTACT", title: "Contact", description: "Public professional and social profiles.", href: "/contact/", action: "Get in Touch" },
-  { number: "07", label: "SCHOOL SYSTEM", title: "School Management System", description: "A planned platform for students, teachers, attendance, fees, exams, and administration.", href: "/school-management/", action: "View Plan" }
+  { number: "01", label: "PROJECTS", title: "Selected work", description: "Explore practical, academic, and creative work as the portfolio grows.", href: "/projects/", action: "Explore projects" },
+  { number: "02", label: "SKILLS", title: "Tools and skills", description: "A concise overview of technical, digital, and creative skills.", href: "/skills/", action: "View skills" },
+  { number: "03", label: "ABOUT", title: "A little about me", description: "Read a short introduction and learn about my interests and learning journey.", href: "/about/", action: "Read more" }
 ];
 
 export default function HomePage() {
@@ -16,12 +12,12 @@ export default function HomePage() {
     <div className="home-wrap">
       <section className="hero">
         <div className="hero-copy">
-          <p className="eyebrow">— OFFICIAL PORTFOLIO & DIGITAL PROJECTS</p>
-          <h1 className="hero-title-one-line">Rafi Ahammed Ullas</h1>
-          <p className="hero-description">Computer Science & Engineering student exploring technology, digital creativity, and practical problem-solving.</p>
+          <p className="eyebrow">— PERSONAL PORTFOLIO</p>
+          <h1 className="hero-title-one-line">Hello, I’m Rafi</h1>
+          <p className="hero-description">A Computer Science & Engineering student exploring technology, digital creativity, and practical problem-solving.</p>
           <div className="hero-actions">
-            <Link className="button button-yellow" href="#site-sections">Explore Website</Link>
-            <Link className="button button-outline" href="/contact/">Contact</Link>
+            <Link className="button button-yellow" href="/projects/">View Projects</Link>
+            <Link className="button button-outline" href="/about/">About Me</Link>
           </div>
         </div>
         <div className="hero-visual" aria-label="Portfolio introduction">
@@ -33,11 +29,11 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <section className="overview" id="site-sections">
+      <section className="overview">
         <div className="section-heading">
-          <p className="eyebrow">RAFI AHAMMED ULLAS</p>
-          <h2>Website Menu</h2>
-          <p>আমার ওয়েবসাইটের সব প্রধান বিভাগ এক জায়গায় সাজানো হয়েছে। উপরের নামযুক্ত মেনু থেকেও যেকোনো পেজে যেতে পারবেন।</p>
+          <p className="eyebrow">EXPLORE</p>
+          <h2>What you’ll find here</h2>
+          <p>Projects, skills, and a short introduction.</p>
         </div>
         <div className="overview-grid">
           {sections.map((section) => (
