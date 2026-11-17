@@ -1,6 +1,7 @@
 import "./globals.css";
 import "./header-weather.css";
 import SiteHeader from "../components/SiteHeader";
+import SiteDirectoryMenu from "../components/SiteDirectoryMenu";
 import NoticeBar from "../components/NoticeBar";
 import SiteFooter from "../components/SiteFooter";
 import { Analytics } from "@vercel/analytics/next";
@@ -104,6 +105,7 @@ export default function RootLayout({ children }) {
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>
         <SiteHeader />
+        <SiteDirectoryMenu />
         <NoticeBar />
         <main id="main-content" className="site-main">{children}</main>
         <SiteFooter />
