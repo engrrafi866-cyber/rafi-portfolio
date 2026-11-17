@@ -2,7 +2,7 @@ import PageLayout from "../../components/PageLayout";
 import Link from "next/link";
 
 export const metadata = {
-  title: "School Management System",
+  title: "SCCANGPS | School Management System",
   description: "A planned school administration platform by Rafi Ahammed Ullas."
 };
 
@@ -21,7 +21,7 @@ export default function SchoolManagementPage() {
   return (
     <PageLayout
       eyebrow="PLANNED PLATFORM"
-      title="School Management System"
+      title="SCCANGPS — School Management System"
       intro="এই অংশটি ভবিষ্যতে একটি পূর্ণাঙ্গ School Management System হিসেবে তৈরি করা হবে। বর্তমানে এটি পরিকল্পনা পর্যায়ে—এখানে এখনো কোনো শিক্ষার্থী, শিক্ষক, ফি বা ফলাফলের কার্যকর ডেটাবেস নেই।"
     >
       <section className="info-card project-guidelines">
