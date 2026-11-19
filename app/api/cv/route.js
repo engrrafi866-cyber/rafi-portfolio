@@ -2,7 +2,11 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 function escapePdfText(value) {
-  return String(value).replace(/[^\x20-\x7E]/g, "-").replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+  return String(value)
+    .replace(/[^\x20-\x7E]/g, "-")
+    .replace(/\\/g, "\\\\")
+    .replace(/\(/g, "\\(")
+    .replace(/\)/g, "\\)");
 }
 
 function wrap(text, limit = 88) {
@@ -22,8 +26,11 @@ function wrap(text, limit = 88) {
 }
 
 function jpegDimensions(buffer) {
+  if (buffer[0] !== 0xff || buffer[1] !== 0xd8) {
+    throw new Error("CV profile photo is not a JPEG image");
+  }
   let offset = 2;
-  while (offset < buffer.length) {
+  while (offset + 9 < buffer.length) {
     if (buffer[offset] !== 0xff) { offset += 1; continue; }
     const marker = buffer[offset + 1];
     const length = buffer.readUInt16BE(offset + 2);
@@ -33,6 +40,7 @@ function jpegDimensions(buffer) {
         height: buffer.readUInt16BE(offset + 5)
       };
     }
+    if (length < 2) break;
     offset += 2 + length;
   }
   throw new Error("Could not read CV photo dimensions");
@@ -51,7 +59,6 @@ async function makePdf() {
 
   const photo = await readFile(join(process.cwd(), "public", "cv-profile-photo.jpg"));
   const { width: photoWidth, height: photoHeight } = jpegDimensions(photo);
-  const photoHex = photo.toString("hex").toUpperCase();
 
   const lines = [];
   for (let sectionIndex = 0; sectionIndex < sections.length; sectionIndex++) {
@@ -78,15 +85,21 @@ async function makePdf() {
 
   const objects = [];
   const add = (value) => { objects.push(value); return objects.length; };
-  const catalogId = add("");
-  const pagesId = add("");
-  const fontId = add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
-  const imageId = add(`<< /Type /XObject /Subtype /Image /Width ${photoWidth} /Height ${photoHeight} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter [/ASCIIHexDecode /DCTDecode] /Length ${photoHex.length + 1} >>\nstream\n${photoHex}>\nendstream`);
+  const catalogId = add(Buffer.from("<< /Type /Catalog /Pages 2 0 R >>", "ascii"));
+  const pagesId = add(Buffer.alloc(0));
+  const fontId = add(Buffer.from("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>", "ascii"));
+  const imagePrefix = Buffer.from(
+    `<< /Type /XObject /Subtype /Image /Width ${photoWidth} /Height ${photoHeight} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${photo.length} >>\nstream\n`,
+    "ascii"
+  );
+  const imageId = add(Buffer.concat([imagePrefix, photo, Buffer.from("\nendstream", "ascii")]));
   const pageIds = [];
 
   for (let pageIndex = 0; pageIndex < pages.length; pageIndex++) {
     const pageLines = pages[pageIndex];
-    let stream = pageIndex === 0 ? "q\n76 0 0 96 470 718 cm\n/Im1 Do\nQ\n" : "";
+    let stream = pageIndex === 0
+      ? "q\n76 0 0 96 470 718 cm\n/Im1 Do\nQ\n"
+      : "";
     stream += "BT\n";
     for (const line of pageLines) {
       const size = line.heading ? 12 : 9;
@@ -94,26 +107,44 @@ async function makePdf() {
       stream += `/F1 ${size} Tf ${color} rg 1 0 0 1 48 ${line.y} Tm (${escapePdfText(line.text)}) Tj\n`;
     }
     stream += "ET";
-    const streamId = add(`<< /Length ${Buffer.byteLength(stream, "ascii")} >>\nstream\n${stream}\nendstream`);
+    const streamBytes = Buffer.from(stream, "ascii");
+    const streamId = add(Buffer.concat([
+      Buffer.from(`<< /Length ${streamBytes.length} >>\nstream\n`, "ascii"),
+      streamBytes,
+      Buffer.from("\nendstream", "ascii")
+    ]));
     const xObjects = pageIndex === 0 ? ` /XObject << /Im1 ${imageId} 0 R >>` : "";
-    const pageId = add(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${fontId} 0 R >>${xObjects} >> /Contents ${streamId} 0 R >>`);
+    const pageId = add(Buffer.from(
+      `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${fontId} 0 R >>${xObjects} >> /Contents ${streamId} 0 R >>`,
+      "ascii"
+    ));
     pageIds.push(pageId);
   }
 
-  objects[catalogId - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
-  objects[pagesId - 1] = `<< /Type /Pages /Kids [${pageIds.map(id => id + " 0 R").join(" ")}] /Count ${pageIds.length} >>`;
+  objects[pagesId - 1] = Buffer.from(
+    `<< /Type /Pages /Kids [${pageIds.map(id => id + " 0 R").join(" ")}] /Count ${pageIds.length} >>`,
+    "ascii"
+  );
 
-  let pdf = "%PDF-1.4\n";
+  const chunks = [Buffer.from("%PDF-1.4\n", "ascii")];
   const offsets = [0];
-  objects.forEach((obj, index) => {
-    offsets.push(Buffer.byteLength(pdf, "ascii"));
-    pdf += `${index + 1} 0 obj\n${obj}\nendobj\n`;
-  });
-  const xref = Buffer.byteLength(pdf, "ascii");
-  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
-  for (const offset of offsets.slice(1)) pdf += `${String(offset).padStart(10, "0")} 00000 n \n`;
-  pdf += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xref}\n%%EOF`;
-  return Buffer.from(pdf, "ascii");
+  let byteOffset = chunks[0].length;
+  for (let index = 0; index < objects.length; index++) {
+    const head = Buffer.from(`${index + 1} 0 obj\n`, "ascii");
+    const tail = Buffer.from("\nendobj\n", "ascii");
+    offsets.push(byteOffset);
+    chunks.push(head, objects[index], tail);
+    byteOffset += head.length + objects[index].length + tail.length;
+  }
+
+  const xrefOffset = byteOffset;
+  let xref = `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+  for (const offset of offsets.slice(1)) {
+    xref += `${String(offset).padStart(10, "0")} 00000 n \n`;
+  }
+  xref += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+  chunks.push(Buffer.from(xref, "ascii"));
+  return Buffer.concat(chunks);
 }
 
 export async function GET(request) {
