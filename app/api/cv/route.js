@@ -1,5 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { deflateSync } from "node:zlib";
+import sharp from "sharp";
 
 function escapePdfText(value) {
   return String(value)
@@ -58,7 +60,8 @@ async function makePdf() {
   ];
 
   const photo = await readFile(join(process.cwd(), "public", "cv-profile-photo.jpg"));
-  const { width: photoWidth, height: photoHeight } = jpegDimensions(photo);
+  const { data: photoPixels, info: photoInfo } = await sharp(photo).rotate().removeAlpha().toColourspace("srgb").raw().toBuffer({ resolveWithObject: true });
+  const compressedPhoto = deflateSync(photoPixels);
 
   const lines = [];
   for (let sectionIndex = 0; sectionIndex < sections.length; sectionIndex++) {
@@ -89,10 +92,10 @@ async function makePdf() {
   const pagesId = add(Buffer.alloc(0));
   const fontId = add(Buffer.from("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>", "ascii"));
   const imagePrefix = Buffer.from(
-    `<< /Type /XObject /Subtype /Image /Width ${photoWidth} /Height ${photoHeight} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${photo.length} >>\nstream\n`,
+    `<< /Type /XObject /Subtype /Image /Width ${photoInfo.width} /Height ${photoInfo.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /Length ${compressedPhoto.length} >>\\nstream\\n`,
     "ascii"
   );
-  const imageId = add(Buffer.concat([imagePrefix, photo, Buffer.from("\nendstream", "ascii")]));
+  const imageId = add(Buffer.concat([imagePrefix, compressedPhoto, Buffer.from("\\nendstream", "ascii")]));
   const pageIds = [];
 
   for (let pageIndex = 0; pageIndex < pages.length; pageIndex++) {
