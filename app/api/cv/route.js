@@ -2,11 +2,11 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 function escapePdfText(value) {
-  return String(value).replace(/[^\\x20-\\x7E]/g, "-").replace(/\\\\/g, "\\\\\\").replace(/\\(/g, "\\\\(").replace(/\\)/g, "\\\\)");
+  return String(value).replace(/[^\x20-\x7E]/g, "-").replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
 }
 
 function wrap(text, limit = 88) {
-  const words = text.split(/\\s+/);
+  const words = text.split(/\s+/);
   const lines = [];
   let line = "";
   for (const word of words) {
@@ -81,20 +81,20 @@ async function makePdf() {
   const catalogId = add("");
   const pagesId = add("");
   const fontId = add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
-  const imageId = add(`<< /Type /XObject /Subtype /Image /Width ${photoWidth} /Height ${photoHeight} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter [/ASCIIHexDecode /DCTDecode] /Length ${photoHex.length + 1} >>\\nstream\\n${photoHex}>\\nendstream`);
+  const imageId = add(`<< /Type /XObject /Subtype /Image /Width ${photoWidth} /Height ${photoHeight} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter [/ASCIIHexDecode /DCTDecode] /Length ${photoHex.length + 1} >>\nstream\n${photoHex}>\nendstream`);
   const pageIds = [];
 
   for (let pageIndex = 0; pageIndex < pages.length; pageIndex++) {
     const pageLines = pages[pageIndex];
-    let stream = pageIndex === 0 ? "q\\n76 0 0 96 470 718 cm\\n/Im1 Do\\nQ\\n" : "";
-    stream += "BT\\n";
+    let stream = pageIndex === 0 ? "q\n76 0 0 96 470 718 cm\n/Im1 Do\nQ\n" : "";
+    stream += "BT\n";
     for (const line of pageLines) {
       const size = line.heading ? 12 : 9;
       const color = line.heading ? "0.05 0.38 0.25" : "0.12 0.14 0.13";
-      stream += `/F1 ${size} Tf ${color} rg 1 0 0 1 48 ${line.y} Tm (${escapePdfText(line.text)}) Tj\\n`;
+      stream += `/F1 ${size} Tf ${color} rg 1 0 0 1 48 ${line.y} Tm (${escapePdfText(line.text)}) Tj\n`;
     }
     stream += "ET";
-    const streamId = add(`<< /Length ${Buffer.byteLength(stream, "ascii")} >>\\nstream\\n${stream}\\nendstream`);
+    const streamId = add(`<< /Length ${Buffer.byteLength(stream, "ascii")} >>\nstream\n${stream}\nendstream`);
     const xObjects = pageIndex === 0 ? ` /XObject << /Im1 ${imageId} 0 R >>` : "";
     const pageId = add(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${fontId} 0 R >>${xObjects} >> /Contents ${streamId} 0 R >>`);
     pageIds.push(pageId);
@@ -103,16 +103,16 @@ async function makePdf() {
   objects[catalogId - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
   objects[pagesId - 1] = `<< /Type /Pages /Kids [${pageIds.map(id => id + " 0 R").join(" ")}] /Count ${pageIds.length} >>`;
 
-  let pdf = "%PDF-1.4\\n";
+  let pdf = "%PDF-1.4\n";
   const offsets = [0];
   objects.forEach((obj, index) => {
     offsets.push(Buffer.byteLength(pdf, "ascii"));
-    pdf += `${index + 1} 0 obj\\n${obj}\\nendobj\\n`;
+    pdf += `${index + 1} 0 obj\n${obj}\nendobj\n`;
   });
   const xref = Buffer.byteLength(pdf, "ascii");
-  pdf += `xref\\n0 ${objects.length + 1}\\n0000000000 65535 f \\n`;
-  for (const offset of offsets.slice(1)) pdf += `${String(offset).padStart(10, "0")} 00000 n \\n`;
-  pdf += `trailer\\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\\nstartxref\\n${xref}\\n%%EOF`;
+  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+  for (const offset of offsets.slice(1)) pdf += `${String(offset).padStart(10, "0")} 00000 n \n`;
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xref}\n%%EOF`;
   return Buffer.from(pdf, "ascii");
 }
 
