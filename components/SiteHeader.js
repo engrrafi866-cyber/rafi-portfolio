@@ -1,7 +1,9 @@
 import Link from "next/link";
 import SocialLinks from "./SocialLinks";
 
-const noticeText = "Explore my education, skills, projects, and CV.";
+const noticeText = "NBIU Spring 2027 admission is open · Undergraduates may receive up to 100% tuition fee waiver for two semesters based on SSC & HSC results.";
+const admissionHref = "https://www.nbiu.edu.bd/prospectivestudents/admission-form.html";
+const contactHref = "mailto:engrrafi866@gmail.com?subject=NBIU%20admission%20inquiry";
 
 const links = [
   { href: "/", label: "Home" },
@@ -48,10 +50,18 @@ export default function SiteHeader() {
         <div className="notice-window">
           <div className="notice-track">
             {Array.from({ length: 8 }, (_, index) => (
-              <span aria-hidden={index !== 0} key={index}>{noticeText}</span>
+              <a
+                aria-hidden={index !== 0}
+                href={admissionHref}
+                key={index}
+                rel="noreferrer"
+                tabIndex={index === 0 ? undefined : -1}
+                target="_blank"
+              >{noticeText}</a>
             ))}
           </div>
         </div>
+        <a className="header-notice-contact" href={contactHref}>Contact me</a>
       </div>
     </header>
   );
