@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SocialLinks from "./SocialLinks";
 
 const links = [
   { href: "/", label: "Home" },
@@ -28,6 +29,12 @@ export default function SiteHeader() {
           <nav className="mobile-nav" aria-label="Mobile navigation">
             {links.map((link) => <Link href={link.href} key={link.href}>{link.label}</Link>)}
           </nav>
+        </details>
+        <details className="social-menu">
+          <summary>Social</summary>
+          <div className="social-popover">
+            <SocialLinks className="header-social-links" />
+          </div>
         </details>
         <div className="header-clock">
           <span>Bangladesh date &amp; time</span>
