@@ -426,7 +426,12 @@ button { font: inherit; }
   text-decoration: none;
 }
 .social-link:hover { border-color: var(--accent); color: var(--accent); }
-.social-icon { display: inline-grid; width: 22px; height: 22px; place-items: center; border-radius: 50%; background: var(--soft); color: var(--mint); font-size: 11px; font-weight: 800; }
+.social-icon { display: inline-grid; width: 22px; height: 22px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: var(--soft); color: var(--mint); }
+.social-icon svg { display: block; }
+.social-icon-facebook { border-radius: 6px; background: #1877f2; color: #fff; }
+.social-icon-linkedin { border-radius: 5px; background: #0a66c2; color: #fff; }
+.social-icon-email { background: var(--soft); color: var(--mint); }
+.social-icon-youtube { width: 24px; height: 20px; border-radius: 0; background: transparent; color: #ff0033; }
 .privacy-note { margin: 0; color: var(--muted); font-size: 13px; }
 
 .site-footer { border-top: 1px solid var(--line); background: #09131a; }
