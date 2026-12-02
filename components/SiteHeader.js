@@ -1,6 +1,8 @@
 import Link from "next/link";
 import SocialLinks from "./SocialLinks";
 
+const noticeText = "Explore my education, skills, projects, and CV.";
+
 const links = [
   { href: "/", label: "Home" },
   { href: "/about/", label: "About" },
@@ -39,6 +41,16 @@ export default function SiteHeader() {
         <div className="header-clock">
           <span>Bangladesh date &amp; time</span>
           <time data-live-clock dateTime="" aria-label="Current date and time in Bangladesh">--:--:--</time>
+        </div>
+      </div>
+      <div className="header-notice" role="region" aria-label="Portfolio notice">
+        <span className="header-notice-label">Notice</span>
+        <div className="notice-window">
+          <div className="notice-track">
+            {Array.from({ length: 8 }, (_, index) => (
+              <span aria-hidden={index !== 0} key={index}>{noticeText}</span>
+            ))}
+          </div>
         </div>
       </div>
     </header>
