@@ -3,7 +3,7 @@ import SocialLinks from "./SocialLinks";
 
 const noticeText = "NBIU Spring 2027 admission is open · Undergraduates may receive up to 100% tuition fee waiver for two semesters based on SSC & HSC results.";
 const admissionHref = "https://www.nbiu.edu.bd/prospectivestudents/admission-form.html";
-const contactHref = "mailto:engrrafi866@gmail.com?subject=NBIU%20admission%20inquiry";
+const contactHref = "https://wa.me/8801708341448";
 
 const links = [
   { href: "/", label: "Home" },
@@ -61,7 +61,7 @@ export default function SiteHeader() {
             ))}
           </div>
         </div>
-        <a className="header-notice-contact" href={contactHref}>Contact me</a>
+        <a className="header-notice-contact" href={contactHref} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Rafi at 01708341448">WhatsApp · 01708341448</a>
       </div>
     </header>
   );
