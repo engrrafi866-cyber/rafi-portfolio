@@ -20,13 +20,19 @@ export default function SiteHeader() {
             <small>Portfolio · Rajshahi, Bangladesh</small>
           </span>
         </Link>
-        <details className="site-menu">
+        <nav className="main-nav desktop-nav" aria-label="Main navigation">
+          {links.map((link) => <Link href={link.href} key={link.href}>{link.label}</Link>)}
+        </nav>
+        <details className="mobile-site-menu" data-mobile-menu>
           <summary>Menu</summary>
-          <nav className="main-nav" aria-label="Main navigation">
+          <nav className="mobile-nav" aria-label="Mobile navigation">
             {links.map((link) => <Link href={link.href} key={link.href}>{link.label}</Link>)}
           </nav>
         </details>
-        <a className="header-cta" href="mailto:engrrafi866@gmail.com">Get in touch</a>
+        <div className="header-clock">
+          <span>Bangladesh time</span>
+          <time data-live-clock dateTime="" aria-label="Current local time in Bangladesh">--:--:--</time>
+        </div>
       </div>
     </header>
   );

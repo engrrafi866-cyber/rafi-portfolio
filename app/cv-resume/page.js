@@ -120,13 +120,13 @@ export default function CvResumePage() {
           <h2>References</h2>
           <div className="cv-entry">
             <h3>Abdur Rashid</h3>
-            <p className="cv-meta">Chief Instructor, Rajshahi Mohila Polytechnic Institute</p>
-            <p>Phone: +8801552498515</p>
+            <p className="cv-meta">Ex- Chief Instructor, Rajshahi Polytechnic Institute</p>
+            <p>Phone: <a href="tel:+8801552498515">+8801552498515</a></p>
           </div>
           <div className="cv-entry">
             <h3>Fazlul Huq</h3>
             <p className="cv-meta">Instructor, Rajshahi Polytechnic Institute</p>
-            <p>Phone: +8801913540578</p>
+            <p>Phone: <a href="tel:+8801913540578">+8801913540578</a></p>
           </div>
         </section>
         <footer className="cv-document-footer">Rafi Ahammed Ullas · Curriculum Vitae · 2026</footer>
