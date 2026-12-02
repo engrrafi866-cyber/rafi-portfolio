@@ -69,10 +69,7 @@ export default function HomePage() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
           <p className="eyebrow">Personal portfolio · Rajshahi, Bangladesh</p>
-          <h1 id="hero-title">
-            <span className="hero-name-line">Rafi Ahammed</span>
-            <span className="hero-name-line">Ullas</span>
-          </h1>
+          <h1 id="hero-title">Rafi Ahammed Ullas</h1>
           <p className="hero-role">Computer Operator <span>·</span> CSE Student</p>
           <p className="hero-description">
             Detail-oriented Computer Operator with a Diploma in Computer Technology, currently pursuing a B.Sc. in Computer Science and Engineering. My work and studies bring together practical computer operations, office tools, technical support, and digital design.
@@ -99,7 +96,6 @@ export default function HomePage() {
               quality={88}
             />
           </div>
-          <figcaption>RAFI AHAMMED ULLAS · RAJSHAHI, BANGLADESH</figcaption>
         </figure>
       </section>
 
