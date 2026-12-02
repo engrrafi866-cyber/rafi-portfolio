@@ -1,36 +1,51 @@
 import PageLayout from "../../components/PageLayout";
 import Link from "next/link";
 
-export const metadata = { title: "Projects" };
+export const metadata = {
+  title: "Projects",
+  description: "Selected academic, training, and personal work by Rafi Ahammed Ullas."
+};
+
+const projects = [
+  {
+    type: "Industrial attachment · 2026",
+    title: "AI Language in Google Colab",
+    organization: "BDSET · Hi-Tech Park, Rajshahi",
+    description: "Worked on industry-oriented AI language workflows in Google Colab during a three-month attachment."
+  },
+  {
+    type: "Personal project",
+    title: "Portfolio website",
+    organization: "Design, content, and front-end development",
+    description: "Developed a responsive personal website to present my education, skills, projects, and professional information."
+  }
+];
 
 export default function ProjectsPage() {
   return (
     <PageLayout
-      eyebrow="SELECTED WORK"
+      eyebrow="Selected work"
       title="Projects"
-      intro="A growing collection of academic, personal, and creative work."
+      intro="A small collection of academic, personal, and creative work. I add projects with context about what I did and learned."
     >
-      <p className="lead-paragraph">I want this page to show real work and what I learn from it. As I complete projects, I’ll add a clear explanation of the goal, my contribution, the tools used, and the outcome.</p>
-
-      <section className="info-card project-guidelines">
-        <h2>What each project will include</h2>
-        <ul className="value-list">
-          <li><strong>Purpose:</strong> the problem, idea, or learning goal.</li>
-          <li><strong>My contribution:</strong> the work I personally completed.</li>
-          <li><strong>Tools:</strong> software, technologies, and methods used.</li>
-          <li><strong>Outcome:</strong> what was created and what I learned.</li>
-        </ul>
-      </section>
-
+      <div className="project-grid">
+        {projects.map((project) => (
+          <article className="project-card" key={project.title}>
+            <p className="project-meta">{project.type}</p>
+            <h2>{project.title}</h2>
+            <p className="project-organization">{project.organization}</p>
+            <p>{project.description}</p>
+          </article>
+        ))}
+      </div>
       <section className="prose-section">
-        <h2>More to come</h2>
-        <p>This portfolio is being built carefully. I’ll add projects when I can describe my role and results accurately, rather than listing sample or unverified work.</p>
+        <h2>How I describe my work</h2>
+        <p>I aim to explain the purpose, my contribution, the tools used, and the outcome accurately. I’ll add more work as I complete projects I can describe clearly.</p>
       </section>
-
       <p className="inline-links">
-        <Link href="/skills/">Explore my skills →</Link>
+        <Link href="/skills/">Explore my skills</Link>
         <span>·</span>
-        <Link href="/cv-resume/">View my CV / Resume →</Link>
+        <Link href="/cv-resume/">View my CV / Resume</Link>
       </p>
     </PageLayout>
   );

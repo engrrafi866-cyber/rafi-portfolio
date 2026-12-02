@@ -1,22 +1,22 @@
+"use client";
+
 export default function PrintCvButton() {
   return (
     <div className="cv-print-control">
-      <div className="cv-action-buttons">
-        <a
-          className="button button-yellow cv-download-button"
-          href="/api/cv"
-          aria-label="Download CV as PDF"
-          download="Rafi-Ahammed-Ullas-CV.pdf"
-        >
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M12 3v12" />
-            <path d="m7 10 5 5 5-5" />
-            <path d="M5 20h14" />
-          </svg>
-          <span>Download PDF</span>
-        </a>
-      </div>
-      <p className="cv-print-hint">Download a copy of my CV as a PDF.</p>
+      <button
+        className="button button-primary cv-download-button"
+        type="button"
+        onClick={() => window.print()}
+        aria-label="Print or save CV as PDF"
+      >
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M6 9V3h12v6" />
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+          <path d="M6 14h12v7H6z" />
+        </svg>
+        <span>Print / save as PDF</span>
+      </button>
+      <p className="cv-print-hint">Use your browser’s print dialog to print or save a PDF copy.</p>
     </div>
   );
 }

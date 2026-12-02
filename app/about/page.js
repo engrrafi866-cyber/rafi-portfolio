@@ -1,52 +1,44 @@
 import PageLayout from "../../components/PageLayout";
 import Link from "next/link";
 
-export const metadata = { title: "About" };
+export const metadata = {
+  title: "About",
+  description: "Learn about Rafi Ahammed Ullas, his computer technology background, CSE studies, and interests."
+};
 
 export default function AboutPage() {
   return (
     <PageLayout
-      eyebrow="GET TO KNOW ME"
-      title="About"
-      intro="I’m Rafi Ahammed Ullas. I’m interested in technology, creative skills, continuous learning, and journeys that introduce new places and experiences."
+      eyebrow="About"
+      title="A little about me"
+      intro="I’m Rafi Ahammed Ullas, a Computer Operator and Computer Science & Engineering student interested in technology, creative skills, continuous learning, and discovering new places."
     >
       <section className="prose-section">
         <h2>My background</h2>
-        <p>My academic background includes a Diploma in Computer Technology from Rajshahi Polytechnic Institute and Computer Science &amp; Engineering studies at North Bengal International University. These experiences have helped shape my interest in computers and practical digital skills.</p>
+        <p>I completed a Diploma in Computer Technology at Rajshahi Polytechnic Institute and am now pursuing a B.Sc. in Computer Science &amp; Engineering at North Bengal International University. These experiences have shaped my interest in computers and practical digital skills.</p>
       </section>
 
       <section className="prose-section">
         <h2>What I enjoy</h2>
-        <p>I enjoy journeys, discovering new places, and experiencing things that offer a fresh perspective. I’m also interested in creative digital work and continuing to learn about technology.</p>
+        <p>I enjoy journeys, discovering new places, and experiences that offer a fresh perspective. I’m also interested in creative digital work and learning more about technology.</p>
       </section>
 
       <section className="prose-section">
-        <h2>Skills I’m developing</h2>
-        <p>My CV lists graphic design, Microsoft Office, office management, and computer operation. I want to keep developing these abilities through study, practice, and real projects.</p>
+        <h2>How I work</h2>
+        <p>I try to understand a task, break it into manageable steps, learn what I need, and reflect on what can be improved. I value curiosity, responsibility, steady learning, and honest descriptions of my work.</p>
       </section>
 
       <section className="prose-section">
-        <h2>What matters to me</h2>
-        <ul className="value-list">
-          <li><strong>Curiosity</strong> — staying open to new ideas and experiences.</li>
-          <li><strong>Learning</strong> — improving step by step.</li>
-          <li><strong>Creativity</strong> — exploring different ways to express ideas.</li>
-          <li><strong>Responsibility</strong> — being thoughtful and honest about my work.</li>
-          <li><strong>Growth</strong> — learning from experience and feedback.</li>
-        </ul>
-      </section>
-
-      <section className="prose-section">
-        <h2>My approach</h2>
-        <p>I try to understand a task, break it into manageable steps, learn what I need, and reflect on what can be improved. This approach helps me grow in both personal and professional areas.</p>
+        <h2>What I’m developing</h2>
+        <p>My current skills include computer operation, Microsoft Office, bilingual typing, graphic design, and IT support. I want to keep improving these abilities through study, practice, and real projects.</p>
       </section>
 
       <p className="inline-links">
-        <Link href="/skills/">Explore my skills →</Link>
+        <Link href="/skills/">Explore my skills</Link>
         <span>·</span>
-        <Link href="/projects/">See my projects →</Link>
+        <Link href="/projects/">See my projects</Link>
         <span>·</span>
-        <Link href="/cv-resume/">View my CV / Resume →</Link>
+        <Link href="/cv-resume/">View my CV / Resume</Link>
       </p>
     </PageLayout>
   );

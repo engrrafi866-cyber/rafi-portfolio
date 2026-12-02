@@ -1,9 +1,6 @@
 import "./globals.css";
-import "./header-weather.css";
 import SiteHeader from "../components/SiteHeader";
-import NoticeBar from "../components/NoticeBar";
 import SiteFooter from "../components/SiteFooter";
-import { Analytics } from "@vercel/analytics/next";
 
 const siteUrl = "https://rafi-portfolio-blush.vercel.app";
 const profileImage = "/cv-profile-photo.jpg";
@@ -14,16 +11,15 @@ const personSchema = {
   name: "Rafi Ahammed Ullas",
   url: siteUrl,
   image: new URL(profileImage, siteUrl).toString(),
-  description:
-    "Rafi Ahammed Ullas is a Computer Science and Engineering student with a Computer Technology diploma background and interests in graphic design, Microsoft Office, office management, and computer operation.",
-  jobTitle: "Computer Science and Engineering Student",
+  description: "Computer Operator and Computer Science and Engineering student in Rajshahi, Bangladesh.",
+  jobTitle: "Computer Operator",
   knowsAbout: [
+    "Computer Operation",
     "Computer Science and Engineering",
     "Computer Technology",
-    "Graphic Design",
     "Microsoft Office",
-    "Office Management",
-    "Computer Operation"
+    "Graphic Design",
+    "IT Support"
   ],
   mainEntityOfPage: siteUrl
 };
@@ -31,27 +27,23 @@ const personSchema = {
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Rafi Ahammed Ullas | Official Portfolio",
+    default: "Rafi Ahammed Ullas | Portfolio",
     template: "%s | Rafi Ahammed Ullas"
   },
-  description:
-    "Official portfolio of Rafi Ahammed Ullas. Explore his biography, education, Computer Science and Engineering studies, computer technology background, graphic design skills, projects, CV, and contact information.",
+  description: "Portfolio of Rafi Ahammed Ullas, a Computer Operator and CSE student in Rajshahi, Bangladesh. Explore education, practical skills, projects, CV, and contact details.",
   applicationName: "Rafi Ahammed Ullas Portfolio",
   authors: [{ name: "Rafi Ahammed Ullas", url: siteUrl }],
   creator: "Rafi Ahammed Ullas",
   publisher: "Rafi Ahammed Ullas",
   keywords: [
     "Rafi Ahammed Ullas",
-    "Rafi Ahammed Ullas portfolio",
-    "Rafi Ullas",
-    "Rafi Ahammed",
+    "Rafi Ullas portfolio",
+    "Computer Operator",
     "Computer Science and Engineering student",
     "Computer Technology",
     "Graphic Design",
     "Microsoft Office",
-    "Office Management",
-    "Computer Operation",
-    "Bangladesh"
+    "Rajshahi Bangladesh"
   ],
   category: "Personal Portfolio",
   icons: {
@@ -76,24 +68,15 @@ export const metadata = {
     type: "profile",
     locale: "en_BD",
     url: "/",
-    siteName: "Rafi Ahammed Ullas | Official Portfolio",
-    title: "Rafi Ahammed Ullas | Official Portfolio",
-    description:
-      "Visit the official portfolio of Rafi Ahammed Ullas to explore his education, skills, projects, CV, and contact information.",
-    images: [
-      {
-        url: profileImage,
-        width: 240,
-        height: 320,
-        alt: "Rafi Ahammed Ullas"
-      }
-    ]
+    siteName: "Rafi Ahammed Ullas | Portfolio",
+    title: "Rafi Ahammed Ullas | Portfolio",
+    description: "Explore the education, skills, projects, CV, and professional profiles of Rafi Ahammed Ullas.",
+    images: [{ url: profileImage, width: 520, height: 650, alt: "Rafi Ahammed Ullas" }]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rafi Ahammed Ullas | Official Portfolio",
-    description:
-      "Explore the official portfolio, education, skills, projects, and CV of Rafi Ahammed Ullas.",
+    title: "Rafi Ahammed Ullas | Portfolio",
+    description: "Education, skills, projects, and CV of Rafi Ahammed Ullas.",
     images: [profileImage]
   }
 };
@@ -104,16 +87,13 @@ export default function RootLayout({ children }) {
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>
         <SiteHeader />
-        <NoticeBar />
         <main id="main-content" className="site-main">{children}</main>
         <SiteFooter />
-        <Analytics />
+        <script src="/site-features.js" defer></script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
-        <script src="/site-features.js" defer></script>
-        <script src="/weather.js" defer></script>
       </body>
     </html>
   );
