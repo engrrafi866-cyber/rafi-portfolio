@@ -188,12 +188,12 @@ button { font: inherit; }
 .hero h1 {
   max-width: 700px;
   margin: 0;
-  font-size: clamp(2.9rem, 6vw, 5.4rem);
+  font-size: clamp(1.65rem, 4.5vw, 3.8rem);
+  white-space: nowrap;
   font-weight: 780;
   letter-spacing: -.065em;
   line-height: .98;
 }
-.hero-name-line { display: block; }
 .hero-role {
   margin: 23px 0 0;
   color: var(--dark-raised);
@@ -502,7 +502,7 @@ button { font: inherit; }
   .brand-mark { width: 40px; height: 40px; }
   .brand-name { font-size: 13px; }
   .brand-copy small { font-size: 11px; }
-  .hero h1 { font-size: clamp(2.45rem, 12vw, 3.7rem); }
+  .hero h1 { font-size: clamp(1.65rem, 4.5vw, 3rem); white-space: nowrap; }
   .hero-description { font-size: 16px; }
   .hero-highlights { display: grid; gap: 8px; }
   .section-block { padding: 54px 0 61px; }
