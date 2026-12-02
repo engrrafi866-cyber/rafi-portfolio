@@ -4,11 +4,11 @@ A responsive personal portfolio built with Next.js and exported as static files.
 
 ## Local development
 
-- Install dependencies with \`npm ci\`
-- Start the development server with \`npm run dev\`
-- Create a production build with \`npm run build\`
+- Install dependencies with `npm ci`
+- Start the development server with `npm run dev`
+- Create a production build with `npm run build`
 
-The production build is written to \`out/\`. The site does not need a database, file storage, weather endpoint, analytics integration, or server functions to serve its portfolio pages. Contact links open the visitor’s email app.
+The production build is written to `out/`. The site does not need a database, file storage, weather endpoint, analytics integration, or server functions to serve its portfolio pages. Contact links open the visitor’s email app.
 
 ## Hosting
 

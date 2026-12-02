@@ -2,7 +2,7 @@ import "./cv-resume.css";
 import PrintCvButton from "../../components/PrintCvButton";
 
 export const metadata = {
-  title: "CV / Resume — Rafi Ahammed Ullas",
+  title: "CV / Resume",
   description: "Curriculum Vitae of Rafi Ahammed Ullas."
 };
 

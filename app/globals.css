@@ -276,7 +276,7 @@ button { font: inherit; }
   letter-spacing: .12em;
   text-transform: uppercase;
 }
-.education-card h3, .project-card h3, .capability-card h3 {
+.education-card h3, .project-card h3, .project-card h2, .capability-card h3 {
   margin: 0;
   font-size: 19px;
   font-weight: 750;
@@ -306,6 +306,7 @@ button { font: inherit; }
 .project-card { position: relative; padding-top: 28px; }
 .project-card::before { position: absolute; top: 0; left: 23px; width: 52px; height: 3px; background: var(--accent); content: ""; }
 .project-card .project-meta { margin-top: 8px; color: var(--accent); font-size: 12px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+.project-card .project-organization { margin-top: 8px; color: var(--ink); font-size: 13px; font-weight: 720; }
 .contact-band {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
