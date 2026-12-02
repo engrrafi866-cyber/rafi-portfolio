@@ -100,7 +100,7 @@ button { font: inherit; }
 }
 .header-notice:hover .notice-track,
 .header-notice:focus-within .notice-track { animation-play-state: paused; }
-@keyframes notice-marquee { to { transform: translateX(-12.5%); } }
+@keyframes notice-marquee { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
 .brand {
   display: inline-flex;
   flex: 0 0 auto;
