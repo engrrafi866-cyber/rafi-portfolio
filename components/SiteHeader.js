@@ -31,7 +31,7 @@ export default function SiteHeader() {
         </details>
         <div className="header-clock">
           <span>Bangladesh date &amp; time</span>
-          <time data-live-clock dateTime="" aria-label="Current local time in Bangladesh">--:--:--</time>
+          <time data-live-clock dateTime="" aria-label="Current date and time in Bangladesh">--:--:--</time>
         </div>
       </div>
     </header>
