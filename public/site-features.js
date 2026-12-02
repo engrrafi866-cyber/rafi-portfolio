@@ -11,6 +11,9 @@
     try {
       formatter = new Intl.DateTimeFormat("en-GB", {
         timeZone: "Asia/Dhaka",
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
         hour: "2-digit",
         minute: "2-digit",
         second: "2-digit",
@@ -28,8 +31,9 @@
         const dhakaTime = new Date(now.getTime() + 6 * 60 * 60 * 1000);
         const hours = dhakaTime.getUTCHours();
         const hour = hours % 12 || 12;
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
         const pad = (value) => String(value).padStart(2, "0");
-        clock.textContent = `${pad(hour)}:${pad(dhakaTime.getUTCMinutes())}:${pad(dhakaTime.getUTCSeconds())} ${hours >= 12 ? "PM" : "AM"}`;
+        clock.textContent = `${pad(dhakaTime.getUTCDate())} ${months[dhakaTime.getUTCMonth()]} ${dhakaTime.getUTCFullYear()}, ${pad(hour)}:${pad(dhakaTime.getUTCMinutes())}:${pad(dhakaTime.getUTCSeconds())} ${hours >= 12 ? "PM" : "AM"}`;
       }
     };
     updateClock();

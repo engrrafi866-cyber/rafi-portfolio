@@ -30,7 +30,7 @@ export default function SiteHeader() {
           </nav>
         </details>
         <div className="header-clock">
-          <span>Bangladesh time</span>
+          <span>Bangladesh date &amp; time</span>
           <time data-live-clock dateTime="" aria-label="Current local time in Bangladesh">--:--:--</time>
         </div>
       </div>
