@@ -314,7 +314,7 @@ button { font: inherit; }
 .hero-highlights li::before { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); content: ""; }
 .hero-portrait {
   position: relative;
-  width: min(100%, 340px);
+  width: min(100%, 260px);
   justify-self: end;
   margin: 0;
   padding: 13px;
@@ -655,7 +655,7 @@ button { font: inherit; }
 }
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; gap: 40px; padding: 55px 0 70px; }
-  .hero-portrait { width: min(300px, 82%); justify-self: center; }
+  .hero-portrait { width: min(220px, 74%); justify-self: center; }
   .section-heading { display: block; }
   .section-heading > .text-link { display: inline-block; margin-top: 16px; }
   .contact-band { grid-template-columns: 1fr; }
