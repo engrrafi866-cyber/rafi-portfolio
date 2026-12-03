@@ -117,12 +117,3 @@
     });
   }
 })();
-  if (mobileMenu) {
-    const mobileLinks = mobileMenu.querySelectorAll(".mobile-nav a");
-    mobileLinks.forEach((link) => {
-      link.addEventListener("click", () => {
-        mobileMenu.open = false;
-      });
-    });
-  }
-})();
