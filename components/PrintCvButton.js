@@ -4,7 +4,7 @@ export default function PrintCvButton() {
   return (
     <div className="cv-print-control">
       <button
-        className="button button-primary cv-download-button"
+        className="button button-secondary cv-download-button"
         type="button"
         onClick={() => window.print()}
         aria-label="Print or save CV as PDF"
