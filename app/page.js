@@ -94,7 +94,7 @@ export default function HomePage() {
             Detail-oriented Computer Operator with a Diploma in Computer Technology, currently pursuing a B.Sc. in Computer Science and Engineering. My work and studies bring together practical computer operations, office tools, technical support, and digital design.
           </p>
           <div className="hero-actions">
-            <Link className="button button-primary" href="/cv-resume/">View my CV</Link>
+            <Link className="button button-secondary" href="/cv-resume/">View my CV</Link>
             <a className="button button-secondary" href="mailto:engrrafi866@gmail.com">Email me</a>
           </div>
           <ul className="hero-highlights" aria-label="Profile highlights">
@@ -202,7 +202,7 @@ export default function HomePage() {
         <div className="category-grid category-grid-two">
           <Category icon="cv" label="CV / Resume" title="A concise professional overview" teaser="Education, experience, skills, and references">
             <p className="category-paragraph">Open the full CV for professional experience, education, references, and a print-ready copy.</p>
-            <Link className="button button-primary" href="/cv-resume/">View my CV</Link>
+            <Link className="button button-secondary" href="/cv-resume/">View my CV</Link>
           </Category>
 
           <Category icon="contact" label="Contact" title="Start a conversation" teaser="Email and professional contact options">
