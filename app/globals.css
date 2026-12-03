@@ -439,15 +439,6 @@ button { font: inherit; }
 .category-grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .category-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); transition: border-color .18s ease, box-shadow .18s ease; }
 .category-card:hover { border-color: rgba(241, 91, 36, .68); }
-.category-grid-primary .category-card:first-child:not([open]) {
-  border-color: var(--mint);
-  background: var(--mint);
-}
-.category-grid-primary .category-card:first-child:not([open]) .category-kicker,
-.category-grid-primary .category-card:first-child:not([open]) .category-title { color: var(--dark); }
-.category-grid-primary .category-card:first-child:not([open]) .category-teaser { color: rgba(20, 19, 20, .72); }
-.category-grid-primary .category-card:first-child:not([open]) .category-icon { color: var(--dark); }
-.category-grid-primary .category-card:first-child:not([open]) summary::after { border-color: rgba(20, 19, 20, .32); color: var(--dark); }
 .category-card summary { position: relative; display: flex; min-height: 230px; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 74px 62px 27px 24px; cursor: pointer; list-style: none; }
 .category-card summary::-webkit-details-marker { display: none; }
 .category-card summary::after { position: absolute; top: 22px; right: 22px; display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--mint); content: "+"; font-size: 22px; line-height: 1; }
