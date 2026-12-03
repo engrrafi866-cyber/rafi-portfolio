@@ -583,3 +583,110 @@ button { font: inherit; }
   .notice-track { animation: none; }
   .notice-track a:not(:first-child) { display: none; }
 }
+
+
+/* Site-wide motion */
+.site-header { animation: site-header-enter .58s ease-out both; }
+.header-notice { animation: site-notice-enter .72s ease-out .08s both; }
+@keyframes site-header-enter { from { opacity: 0; } to { opacity: 1; } }
+@keyframes site-notice-enter { from { opacity: 0; } to { opacity: 1; } }
+@keyframes menu-enter {
+  from { opacity: 0; transform: translateY(-7px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes content-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes accent-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-6px, 7px, 0); }
+}
+.social-menu[open] .social-popover,
+.mobile-site-menu[open] .mobile-nav { animation: menu-enter .22s cubic-bezier(.2,.8,.2,1) both; }
+.category-card[open] .category-content { animation: content-enter .38s cubic-bezier(.2,.8,.2,1) both; }
+.hero-portrait::before { animation: accent-drift 8s ease-in-out infinite alternate; }
+
+html.motion-ready [data-site-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) scale(.99);
+  transition:
+    opacity .62s ease,
+    transform .72s cubic-bezier(.2,.8,.2,1);
+  transition-delay: var(--site-reveal-delay, 0ms);
+}
+html.motion-ready [data-site-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.main-nav a,
+.mobile-nav a,
+.social-menu summary,
+.header-notice-contact,
+.social-link,
+.button,
+.text-link {
+  transition:
+    color .2s ease,
+    background-color .2s ease,
+    border-color .2s ease,
+    box-shadow .22s ease,
+    transform .22s ease;
+}
+.category-card,
+.education-card,
+.project-card,
+.info-card,
+.prose-section,
+.cv-card {
+  transition:
+    border-color .24s ease,
+    box-shadow .26s ease,
+    transform .26s cubic-bezier(.2,.8,.2,1);
+}
+.hero-profile-photo,
+.cv-profile-photo { transition: transform .68s cubic-bezier(.2,.8,.2,1); }
+.social-icon { transition: transform .22s ease; }
+
+@media (hover: hover) {
+  .main-nav a:hover,
+  .social-menu summary:hover,
+  .header-notice-contact:hover,
+  .social-link:hover,
+  .button:hover { transform: translateY(-2px); }
+  .mobile-nav a:hover { transform: translateX(3px); }
+  .text-link:hover { transform: translateX(3px); }
+  .category-card:not([open]):hover,
+  .education-card:hover,
+  .project-card:hover,
+  .info-card:hover,
+  .prose-section:hover,
+  .cv-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .22);
+  }
+  .hero-portrait:hover .hero-profile-photo,
+  .cv-profile-photo:hover { transform: scale(1.025); }
+  .social-link:hover .social-icon { transform: scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .header-notice,
+  .hero-portrait::before,
+  .social-menu[open] .social-popover,
+  .mobile-site-menu[open] .mobile-nav,
+  .category-card[open] .category-content {
+    animation: none !important;
+  }
+  html.motion-ready [data-site-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .hero-profile-photo,
+  .cv-profile-photo,
+  .social-icon { transition: none !important; }
+  .notice-track { animation: none !important; }
+}
