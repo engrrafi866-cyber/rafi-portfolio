@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import SocialLinks from "../components/SocialLinks";
+import HoverDetails from "../components/HoverDetails";
 
 export const metadata = {
   title: "Rafi Ahammed Ullas | Portfolio",
@@ -78,7 +79,7 @@ function CategoryIcon({ icon }) {
 
 function Category({ icon, label, title, teaser, children }) {
   return (
-    <details className="category-card" name="home-category">
+    <HoverDetails className="category-card" name="home-category">
       <summary>
         <span className="category-icon" aria-hidden="true"><CategoryIcon icon={icon} /></span>
         <span className="category-kicker">{label}</span>
@@ -86,7 +87,7 @@ function Category({ icon, label, title, teaser, children }) {
         <span className="category-teaser">{teaser}</span>
       </summary>
       <div className="category-content">{children}</div>
-    </details>
+    </HoverDetails>
   );
 }
 
