@@ -11,6 +11,7 @@ const projects = [
     type: "Creative work",
     title: "Graphic Design",
     organization: "Adobe Photoshop & Illustrator",
+    href: "https://www.behance.net/rafi66",
     description: "Worked on graphic design using Adobe Photoshop and Illustrator and achieved good results."
   },
   {
@@ -41,6 +42,7 @@ export default function ProjectsPage() {
             <h2>{project.title}</h2>
             <p className="project-organization">{project.organization}</p>
             <p>{project.description}</p>
+            {project.href ? <a className="text-link" href={project.href} target="_blank" rel="noopener noreferrer">View work on Behance</a> : null}
           </article>
         ))}
       </div>

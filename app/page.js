@@ -34,7 +34,7 @@ const skills = [
   "Bangla & English typing · 30 WPM",
   "Adobe Photoshop & Illustrator",
   "IT Support",
-  "C Language",
+  "Python & C",
   "AI-assisted workflows"
 ];
 
@@ -42,6 +42,7 @@ const projects = [
   {
     type: "Creative work",
     title: "Graphic Design",
+    href: "https://www.behance.net/rafi66",
     description: "Worked on graphic design using Adobe Photoshop and Illustrator and achieved good results."
   },
   {
@@ -190,6 +191,7 @@ export default function HomePage() {
               <p className="project-meta">{project.type}</p>
               <h3>{project.title}</h3>
               <p>{project.description}</p>
+              {project.href ? <a className="text-link" href={project.href} target="_blank" rel="noopener noreferrer">View work on Behance</a> : null}
             </article>
           ))}
         </div>

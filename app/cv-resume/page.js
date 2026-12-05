@@ -9,7 +9,7 @@ export const metadata = {
 const skillGroups = [
   { title: "Office & Computer Operations", items: "Computer Operation, Office Management, MS Word, MS Excel, MS PowerPoint" },
   { title: "Typing & Language Proficiency", items: "English Typing (30 WPM), Bangla Typing (30 WPM), Bangla & English" },
-  { title: "Graphic Design & Technical Skills", items: "Adobe Photoshop, Adobe Illustrator, IT Support, C Language, AI-Assisted Web Development" }
+  { title: "Graphic Design & Programming", items: "Adobe Photoshop, Adobe Illustrator, Python, C Language, Google Colab (AI Coding), IT Support" }
 ];
 
 
@@ -20,6 +20,7 @@ function CvIcon({ name }) {
   if (name === "linkedin") return <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="currentColor" /><path d="M7 10v7M7 7.2v.1M11 17v-7m0 3a3 3 0 0 1 6 0v4" fill="none" stroke="#10251d" strokeWidth="2" strokeLinecap="round" /></svg>;
   if (name === "website") return <svg {...common}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" /></svg>;
   if (name === "facebook") return <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M13.6 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.4v3h2.8v8z" /></svg>;
+  if (name === "behance") return <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><text x="1" y="17.5" fill="currentColor" fontFamily="Arial, sans-serif" fontSize="15" fontWeight="800">Bē</text></svg>;
   if (name === "youtube") return <svg viewBox="0 0 24 24" width="22" height="19" aria-hidden="true"><path fill="#e62117" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12s0 3.8.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12s0-3.8-.5-5.8Z" /><path fill="#fff" d="m9.6 15.5 6.2-3.5-6.2-3.5z" /></svg>;
   return null;
 }
@@ -40,6 +41,7 @@ export default function CvResumePage() {
               </div>
               <nav className="cv-social-links" aria-label="Profile links">
                 <a className="cv-social-item" href="https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/" target="_blank" rel="noopener noreferrer"><CvIcon name="linkedin" /><span>LinkedIn</span></a>
+                <a className="cv-social-item" href="https://www.behance.net/rafi66" target="_blank" rel="noopener noreferrer"><CvIcon name="behance" /><span>Behance</span></a>
                 <a className="cv-social-item" href="/" aria-label="Portfolio website"><CvIcon name="website" /><span>Portfolio</span></a>
                 <a className="cv-social-item" href="https://www.facebook.com/rafiahammed66" target="_blank" rel="noopener noreferrer"><CvIcon name="facebook" /><span>Facebook</span></a>
                 <a className="cv-social-item" href="https://www.youtube.com/@rs-866" target="_blank" rel="noopener noreferrer"><CvIcon name="youtube" /><span>YouTube</span></a>
@@ -51,7 +53,7 @@ export default function CvResumePage() {
 
         <section className="cv-card">
           <h2>Professional Summary</h2>
-          <p>Detail-oriented Computer Operator holding a Diploma in Computer Technology and pursuing a B.Sc. in Computer Science and Engineering (CSE). Skilled in bilingual typing (30 WPM in English and Bangla), MS Office (Word, Excel, PowerPoint), Adobe Photoshop, Illustrator, IT support, and AI-assisted workflows. Seeking a Computer Operator role to ensure accurate documentation and efficient daily operations.</p>
+          <p>Detail-oriented Computer Operator holding a Diploma in Computer Technology and pursuing a B.Sc. in Computer Science and Engineering (CSE). Skilled in bilingual typing (30 WPM in English and Bangla), MS Office (Word, Excel, PowerPoint), Adobe Photoshop and Illustrator, Python, C Language, Google Colab AI coding, and IT support. Seeking a Computer Operator role to ensure accurate documentation and efficient daily operations.</p>
         </section>
 
         <section className="cv-card">
@@ -88,8 +90,12 @@ export default function CvResumePage() {
         <section className="cv-card">
           <h2>Projects</h2>
           <div className="cv-entry">
-            <h3>AI Language in Colab</h3>
-            <p>Built and tested an AI language project in Google Colab to process and evaluate language-based workflows.</p>
+            <h3>Graphic Design</h3>
+            <p>Selected graphic design work is available in my Behance portfolio: <a href="https://www.behance.net/rafi66" target="_blank" rel="noopener noreferrer">View work on Behance</a>.</p>
+          </div>
+          <div className="cv-entry">
+            <h3>AI Coding in Google Colab</h3>
+            <p>Worked on AI coding in Google Colab during a three-month attachment at BDSET, Hi-Tech Park, Rajshahi, and achieved good results.</p>
           </div>
           <div className="cv-entry">
             <h3>Personal Portfolio Website</h3>

@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Skills",
-  description: "Computer operation, office, typing, design, and technical skills of Rafi Ahammed Ullas."
+  description: "Computer operation, office, typing, design, Python, C, and AI coding skills of Rafi Ahammed Ullas."
 };
 
 export default function SkillsPage() {
@@ -35,8 +35,8 @@ export default function SkillsPage() {
             <p>Adobe Photoshop and Illustrator, with a focus on visual design and print-ready layout.</p>
           </div>
           <div className="skill-item">
-            <h3>Technical learning</h3>
-            <p>IT support, C Language, and AI-assisted workflows developed through study and training.</p>
+            <h3>Programming &amp; AI tools</h3>
+            <p>Python and C programming, plus AI coding in Google Colab and practical IT support.</p>
           </div>
         </section>
       </div>
