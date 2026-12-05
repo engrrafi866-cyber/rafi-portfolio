@@ -1359,3 +1359,117 @@ html.motion-ready [data-site-reveal] {
     column-gap: 0;
   }
 }
+
+
+/* Keep the mobile header and short portfolio labels on single lines */
+.clock-compact { display: none; }
+
+@media (max-width: 1040px) {
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    column-gap: clamp(5px, 1.2vw, 10px);
+    row-gap: 0;
+    min-height: 0;
+    flex-wrap: nowrap;
+    padding-block: 8px;
+  }
+
+  .brand {
+    min-width: 0;
+    margin: 0;
+    gap: 5px;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  .brand-copy {
+    display: block;
+    min-width: 0;
+  }
+
+  .brand-name {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    font-size: clamp(9px, 2.8vw, 11px);
+    letter-spacing: -.025em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .brand-copy small { display: none; }
+
+  .mobile-site-menu,
+  .social-menu {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .mobile-site-menu summary,
+  .social-menu summary {
+    min-height: 32px;
+    gap: 4px;
+    padding-inline: 7px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .mobile-site-menu summary::after,
+  .social-menu summary::after {
+    width: 6px;
+    height: 6px;
+  }
+
+  .header-clock {
+    width: auto;
+    min-width: 0;
+    justify-content: flex-end;
+    gap: 0;
+    margin: 0;
+  }
+
+  .header-clock > span { display: none; }
+  .header-clock time { font-size: clamp(8px, 2.4vw, 10px); letter-spacing: 0; }
+  .clock-full { display: none; }
+  .clock-compact { display: inline; }
+}
+
+@media (max-width: 580px) {
+  .eyebrow {
+    display: flex;
+    width: max-content;
+    max-width: 100%;
+    align-items: center;
+    gap: 6px;
+    font-size: clamp(8px, 2.55vw, 9.5px);
+    letter-spacing: .055em;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .eyebrow::before {
+    width: 5px;
+    height: 5px;
+    flex: 0 0 5px;
+  }
+}
+
+@media (max-width: 370px) {
+  .header-inner { column-gap: 4px; }
+  .brand { gap: 4px; }
+  .brand-mark { width: 25px; height: 25px; }
+  .brand-name { font-size: 9px; }
+  .mobile-site-menu summary,
+  .social-menu summary {
+    min-height: 30px;
+    gap: 3px;
+    padding-inline: 5px;
+    font-size: 9px;
+  }
+  .header-clock time { font-size: 8px; }
+}
