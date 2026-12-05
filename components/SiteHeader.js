@@ -64,7 +64,7 @@ export default function SiteHeader() {
             ))}
           </div>
         </div>
-        <a className="header-notice-contact" href={contactHref} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Rafi at 01708341448">WhatsApp · 01708341448</a>
+        <a className="header-notice-contact" href={contactHref} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Rafi at 01708341448">WhatsApp</a>
       </div>
     </header>
   );
