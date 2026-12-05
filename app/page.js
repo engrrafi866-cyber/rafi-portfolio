@@ -72,9 +72,9 @@ function CategoryIcon({ icon }) {
   return <svg {...common}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>;
 }
 
-function Category({ icon, label, title, teaser, children }) {
+function Category({ icon, label, title, teaser, children, className = "" }) {
   return (
-    <HoverDetails className="category-card" name="home-category">
+    <HoverDetails className={"category-card " + className} name="home-category">
       <summary>
         <span className="category-icon" aria-hidden="true"><CategoryIcon icon={icon} /></span>
         <span className="category-title">{label}</span>
@@ -120,7 +120,7 @@ export default function HomePage() {
 
       <section className="section-block portfolio-explorer" aria-label="Portfolio categories">
         <div className="category-grid category-grid-primary">
-          <Category icon="about" label="About" title="The person behind the portfolio" teaser="Background, interests, and working style">
+          <Category className="category-about" icon="about" label="About" title="The person behind the portfolio" teaser="Background, interests, and working style">
             <p className="category-paragraph">I’m Rafi Ahammed Ullas, a Computer Operator and CSE student interested in technology, creative skills, continuous learning, and discovering new places.</p>
             <p className="category-paragraph">Detail-oriented Computer Operator with a Diploma in Computer Technology, currently pursuing a B.Sc. in Computer Science and Engineering. My work and studies bring together practical computer operations, office tools, technical support, and digital design.</p>
             <ul className="category-highlights" aria-label="Profile highlights">
