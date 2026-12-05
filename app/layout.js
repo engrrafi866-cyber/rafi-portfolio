@@ -47,8 +47,9 @@ export const metadata = {
   ],
   category: "Personal Portfolio",
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
-    shortcut: "/favicon.svg"
+    icon: [{ url: "/cv-profile-photo.jpg", type: "image/jpeg" }],
+    shortcut: "/cv-profile-photo.jpg",
+    apple: "/cv-profile-photo.jpg"
   },
   alternates: {
     canonical: "/"
