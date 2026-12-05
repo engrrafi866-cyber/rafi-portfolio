@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import SocialLinks from "./SocialLinks";
 import BangladeshClock from "./BangladeshClock";
+import HoverDetails from "./HoverDetails";
 
 const noticeText = "NBIU Spring 2027 admission is open · Undergraduates may receive up to 100% tuition fee waiver for two semesters based on SSC & HSC results.";
 const admissionHref = "https://www.nbiu.edu.bd/prospectivestudents/admission-form.html";
@@ -30,18 +31,18 @@ export default function SiteHeader() {
         <nav className="main-nav desktop-nav" aria-label="Main navigation">
           {links.map((link) => <Link href={link.href} key={link.href}>{link.label}</Link>)}
         </nav>
-        <details className="mobile-site-menu" data-mobile-menu>
+        <HoverDetails className="mobile-site-menu" data-mobile-menu>
           <summary>Menu</summary>
           <nav className="mobile-nav" aria-label="Mobile navigation">
             {links.map((link) => <Link href={link.href} key={link.href}>{link.label}</Link>)}
           </nav>
         </details>
-        <details className="social-menu">
+        <HoverDetails className="social-menu">
           <summary>Social</summary>
           <div className="social-popover">
             <SocialLinks className="header-social-links" />
           </div>
-        </details>
+        </HoverDetails>
         <div className="header-clock">
           <span>Bangladesh date &amp; time</span>
           <BangladeshClock />
