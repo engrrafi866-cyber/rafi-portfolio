@@ -36,7 +36,7 @@ export default function SiteHeader() {
           <nav className="mobile-nav" aria-label="Mobile navigation">
             {links.map((link) => <Link href={link.href} key={link.href}>{link.label}</Link>)}
           </nav>
-        </details>
+        </HoverDetails>
         <HoverDetails className="social-menu">
           <summary>Social</summary>
           <div className="social-popover">
