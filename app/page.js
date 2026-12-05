@@ -104,7 +104,7 @@ export default function HomePage() {
             Detail-oriented Computer Operator with a Diploma in Computer Technology, currently pursuing a B.Sc. in Computer Science and Engineering. My work and studies bring together practical computer operations, office tools, technical support, and digital design.
           </p>
           <div className="hero-actions">
-            <Link className="button button-secondary" href="/cv-resume/">View my CV</Link>
+            <Link className="button button-primary" href="/cv-resume/">View my CV</Link>
             <a className="button button-secondary" href="mailto:engrrafi866@gmail.com">Email me</a>
           </div>
           <ul className="hero-highlights" aria-label="Profile highlights">

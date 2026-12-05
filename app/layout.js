@@ -19,7 +19,16 @@ const personSchema = {
     "Computer Technology",
     "Microsoft Office",
     "Graphic Design",
-    "IT Support"
+    "IT Support",
+    "Python (Beginner)",
+    "C Language (Beginner)",
+    "Google Colab AI coding"
+  ],
+  sameAs: [
+    "https://www.facebook.com/rafiahammed66",
+    "https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/",
+    "https://www.behance.net/rafi66",
+    "https://www.youtube.com/@rs-866"
   ],
   mainEntityOfPage: siteUrl
 };
@@ -80,6 +89,13 @@ export const metadata = {
     description: "Education, skills, projects, and CV of Rafi Ahammed Ullas.",
     images: [profileImage]
   }
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#1a191a",
+  colorScheme: "dark"
 };
 
 export default function RootLayout({ children }) {
