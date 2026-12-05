@@ -36,7 +36,7 @@ export default function SkillsPage() {
           </div>
           <div className="skill-item">
             <h3>Programming &amp; AI tools</h3>
-            <p>Python and C programming, plus AI coding in Google Colab and practical IT support.</p>
+            <p>Python: Beginner. C: Beginner. AI coding in Google Colab and practical IT support.</p>
           </div>
         </section>
       </div>

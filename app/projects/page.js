@@ -12,12 +12,15 @@ const projects = [
     title: "Graphic Design",
     organization: "Adobe Photoshop & Illustrator",
     href: "https://www.behance.net/rafi66",
+    linkLabel: "View work on Behance",
     description: "Worked on graphic design using Adobe Photoshop and Illustrator and achieved good results."
   },
   {
     type: "Industrial attachment · 2026",
     title: "AI Coding in Google Colab",
     organization: "BDSET · Hi-Tech Park, Rajshahi",
+    href: "https://github.com/engrrafi866-cyber/Project",
+    linkLabel: "View project on GitHub",
     description: "Worked on AI coding in Google Colab during a three-month attachment and achieved good results."
   },
   {
@@ -42,7 +45,7 @@ export default function ProjectsPage() {
             <h2>{project.title}</h2>
             <p className="project-organization">{project.organization}</p>
             <p>{project.description}</p>
-            {project.href ? <a className="text-link" href={project.href} target="_blank" rel="noopener noreferrer">View work on Behance</a> : null}
+            {project.href ? <a className="text-link" href={project.href} target="_blank" rel="noopener noreferrer">{project.linkLabel}</a> : null}
           </article>
         ))}
       </div>

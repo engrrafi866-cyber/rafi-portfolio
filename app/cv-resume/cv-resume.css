@@ -1,5 +1,5 @@
 .cv-resume-page { width: min(900px, calc(100% - 48px)); margin: 0 auto; padding: 46px 0 92px; }
-.cv-actions { display: flex; align-items: center; justify-content: flex-end; margin-bottom: 18px; }
+.cv-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; margin-bottom: 18px; }
 .cv-print-control { display: flex; align-items: center; gap: 15px; }
 .cv-print-hint { margin: 0; color: var(--muted); font-size: 12px; }
 .cv-download-button svg { flex: 0 0 auto; }

@@ -9,7 +9,7 @@ export const metadata = {
 const skillGroups = [
   { title: "Office & Computer Operations", items: "Computer Operation, Office Management, MS Word, MS Excel, MS PowerPoint" },
   { title: "Typing & Language Proficiency", items: "English Typing (30 WPM), Bangla Typing (30 WPM), Bangla & English" },
-  { title: "Graphic Design & Programming", items: "Adobe Photoshop, Adobe Illustrator, Python, C Language, Google Colab (AI Coding), IT Support" }
+  { title: "Graphic Design & Programming", items: "Adobe Photoshop, Adobe Illustrator, Python (Beginner), C Language (Beginner), Google Colab (AI Coding), IT Support" }
 ];
 
 
@@ -28,7 +28,10 @@ function CvIcon({ name }) {
 export default function CvResumePage() {
   return (
     <main className="content-wrap cv-resume-page">
-      <div className="cv-actions"><PrintCvButton /></div>
+      <div className="cv-actions">
+        <PrintCvButton />
+        <a className="button button-primary cv-pdf-download" href="/rafi-ahammed-ullas-cv.pdf" download="Rafi-Ahammed-Ullas-CV.pdf">Download CV as PDF</a>
+      </div>
       <article className="cv-resume-document">
         <header className="cv-resume-header">
           <div className="cv-header-layout">
@@ -53,7 +56,7 @@ export default function CvResumePage() {
 
         <section className="cv-card">
           <h2>Professional Summary</h2>
-          <p>Detail-oriented Computer Operator holding a Diploma in Computer Technology and pursuing a B.Sc. in Computer Science and Engineering (CSE). Skilled in bilingual typing (30 WPM in English and Bangla), MS Office (Word, Excel, PowerPoint), Adobe Photoshop and Illustrator, Python, C Language, Google Colab AI coding, and IT support. Seeking a Computer Operator role to ensure accurate documentation and efficient daily operations.</p>
+          <p>Detail-oriented Computer Operator holding a Diploma in Computer Technology and pursuing a B.Sc. in Computer Science and Engineering (CSE). Skilled in bilingual typing (30 WPM in English and Bangla), MS Office (Word, Excel, PowerPoint), Adobe Photoshop and Illustrator, Python (Beginner), C Language (Beginner), Google Colab AI coding, and IT support. Seeking a Computer Operator role to ensure accurate documentation and efficient daily operations.</p>
         </section>
 
         <section className="cv-card">
@@ -73,7 +76,7 @@ export default function CvResumePage() {
           <div className="cv-entry">
             <h3>Industrial Attachment — AI Project (Google Colab)</h3>
             <p className="cv-meta">2026 · 3 Months · BDSET, Hi-Tech Park, Rajshahi</p>
-            <p>Worked on industry-oriented AI language workflows in Google Colab.</p>
+            <p>Worked on AI coding in Google Colab and achieved good results.</p>
           </div>
           <div className="cv-entry">
             <h3>Professional Training — Graphic Design</h3>
@@ -95,7 +98,7 @@ export default function CvResumePage() {
           </div>
           <div className="cv-entry">
             <h3>AI Coding in Google Colab</h3>
-            <p>Worked on AI coding in Google Colab during a three-month attachment at BDSET, Hi-Tech Park, Rajshahi, and achieved good results.</p>
+            <p>Worked on AI coding in Google Colab during a three-month attachment at BDSET, Hi-Tech Park, Rajshahi, and achieved good results. <a href="https://github.com/engrrafi866-cyber/Project" target="_blank" rel="noopener noreferrer">View project on GitHub</a>.</p>
           </div>
           <div className="cv-entry">
             <h3>Personal Portfolio Website</h3>
