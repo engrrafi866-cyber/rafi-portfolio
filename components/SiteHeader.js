@@ -1,5 +1,6 @@
 import Link from "next/link";
 import SocialLinks from "./SocialLinks";
+import BangladeshClock from "./BangladeshClock";
 
 const noticeText = "NBIU Spring 2027 admission is open · Undergraduates may receive up to 100% tuition fee waiver for two semesters based on SSC & HSC results.";
 const admissionHref = "https://www.nbiu.edu.bd/prospectivestudents/admission-form.html";
@@ -42,7 +43,7 @@ export default function SiteHeader() {
         </details>
         <div className="header-clock">
           <span>Bangladesh date &amp; time</span>
-          <time data-live-clock dateTime="" aria-label="Current date and time in Bangladesh">--:--:--</time>
+          <BangladeshClock />
         </div>
       </div>
       <div className="header-notice" role="region" aria-label="Portfolio notice">

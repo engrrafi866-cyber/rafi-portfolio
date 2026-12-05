@@ -3,7 +3,7 @@ import SocialLinks from "../../components/SocialLinks";
 
 export const metadata = {
   title: "Contact",
-  description: "Contact Rafi Ahammed Ullas by email or through his public profiles."
+  description: "Contact Rafi Ahammed Ullas by WhatsApp, email, or through his public profiles."
 };
 
 export default function ContactPage() {
@@ -17,7 +17,10 @@ export default function ContactPage() {
         <p className="card-label">Email contact</p>
         <h2>Send me a message</h2>
         <p>The quickest way to reach me is by email. This link opens your email app; messages are not stored on this website.</p>
-        <a className="button button-primary" href="mailto:engrrafi866@gmail.com">engrrafi866@gmail.com</a>
+        <div className="contact-actions">
+          <a className="button button-primary" href="https://wa.me/8801708341448" target="_blank" rel="noopener noreferrer" aria-label="Chat with Rafi on WhatsApp at 01708341448">Chat on WhatsApp · 01708341448</a>
+          <a className="button button-secondary" href="mailto:engrrafi866@gmail.com">Email me</a>
+        </div>
       </section>
 
       <section className="info-card">

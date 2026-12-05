@@ -40,9 +40,14 @@ const skills = [
 
 const projects = [
   {
+    type: "Creative work",
+    title: "Graphic Design",
+    description: "Worked on graphic design using Adobe Photoshop and Illustrator and achieved good results."
+  },
+  {
     type: "Training project · 2026",
-    title: "AI Language in Google Colab",
-    description: "Worked on industry-oriented language workflows during a three-month attachment with BDSET at Hi-Tech Park, Rajshahi."
+    title: "AI Coding in Google Colab",
+    description: "Worked on AI coding in Google Colab during a three-month attachment at BDSET, Hi-Tech Park, Rajshahi, and achieved good results."
   },
   {
     type: "Personal project",

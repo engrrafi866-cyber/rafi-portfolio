@@ -8,10 +8,16 @@ export const metadata = {
 
 const projects = [
   {
+    type: "Creative work",
+    title: "Graphic Design",
+    organization: "Adobe Photoshop & Illustrator",
+    description: "Worked on graphic design using Adobe Photoshop and Illustrator and achieved good results."
+  },
+  {
     type: "Industrial attachment · 2026",
-    title: "AI Language in Google Colab",
+    title: "AI Coding in Google Colab",
     organization: "BDSET · Hi-Tech Park, Rajshahi",
-    description: "Worked on industry-oriented AI language workflows in Google Colab during a three-month attachment."
+    description: "Worked on AI coding in Google Colab during a three-month attachment and achieved good results."
   },
   {
     type: "Personal project",
