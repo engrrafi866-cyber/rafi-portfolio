@@ -1575,3 +1575,30 @@ html.motion-ready [data-site-reveal] {
   .hero-actions { gap: 4px; }
   .hero-actions .button { padding-inline: 7px; }
 }
+
+
+/* Seamless, readable admission notice marquee */
+.notice-track {
+  width: max-content;
+  animation: notice-marquee 34s linear infinite;
+}
+
+.notice-track a {
+  padding-right: clamp(44px, 7vw, 96px);
+}
+
+@keyframes notice-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice-track {
+    animation: notice-marquee 38s linear infinite !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .notice-track a:not(:first-child) {
+    display: inline-block !important;
+  }
+}
