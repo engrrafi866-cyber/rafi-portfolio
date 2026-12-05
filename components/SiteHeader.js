@@ -52,7 +52,7 @@ export default function SiteHeader() {
         <span className="header-notice-label">Notice</span>
         <div className="notice-window">
           <div className="notice-track">
-            {Array.from({ length: 8 }, (_, index) => (
+            {Array.from({ length: 2 }, (_, index) => (
               <a
                 aria-hidden={index !== 0}
                 href={admissionHref}
