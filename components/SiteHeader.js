@@ -4,6 +4,8 @@ import SocialLinks from "./SocialLinks";
 import BangladeshClock from "./BangladeshClock";
 import HoverDetails from "./HoverDetails";
 
+const assetPrefix = process.env.GITHUB_PAGES === "true" ? "/rafi-portfolio" : "";
+
 const noticeText = "NBIU Spring 2027 admission is open · Undergraduates may receive up to 100% tuition fee waiver for two semesters based on SSC & HSC results.";
 const admissionHref = "https://www.nbiu.edu.bd/prospectivestudents/admission-form.html";
 const contactHref = "https://wa.me/8801708341448";
@@ -22,7 +24,7 @@ export default function SiteHeader() {
     <header className="site-header">
       <div className="header-inner">
         <Link className="brand" href="/" aria-label="Rafi Ahammed Ullas home">
-          <span className="brand-mark" aria-hidden="true"><Image src="/cv-profile-photo.jpg" alt="" width={44} height={44} sizes="44px" priority /></span>
+          <span className="brand-mark" aria-hidden="true"><Image src={`${assetPrefix}/cv-profile-photo.jpg`} alt="" width={44} height={44} sizes="44px" priority /></span>
           <span className="brand-copy">
             <span className="brand-name">Rafi Ahammed Ullas</span>
             <small>Portfolio · Rajshahi, Bangladesh</small>

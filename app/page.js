@@ -8,6 +8,8 @@ export const metadata = {
   description: "Meet Rafi Ahammed Ullas, a Computer Operator and Computer Science and Engineering student in Rajshahi, Bangladesh."
 };
 
+const assetPrefix = process.env.GITHUB_PAGES === "true" ? "/rafi-portfolio" : "";
+
 const education = [
   {
     label: "2024 — Present",
@@ -106,7 +108,7 @@ export default function HomePage() {
           <div className="hero-portrait-frame">
             <Image
               className="hero-profile-photo"
-              src="/cv-profile-photo.jpg"
+              src={`${assetPrefix}/cv-profile-photo.jpg`}
               alt="Rafi Ahammed Ullas"
               width={520}
               height={650}
@@ -169,7 +171,7 @@ export default function HomePage() {
             <p className="category-paragraph">Open the full CV for professional experience, education, references, and a print-ready copy.</p>
             <div className="category-actions">
               <Link className="button button-primary" href="/cv-resume/">View my CV</Link>
-              <a className="button button-secondary" href="/rafi-ahammed-ullas-cv.pdf" download="Rafi-Ahammed-Ullas-CV.pdf">Download CV PDF</a>
+              <a className="button button-secondary" href={`${assetPrefix}/rafi-ahammed-ullas-cv.pdf`} download="Rafi-Ahammed-Ullas-CV.pdf">Download CV PDF</a>
             </div>
           </Category>
 

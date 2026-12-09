@@ -6,6 +6,8 @@ export const metadata = {
   description: "Curriculum Vitae of Rafi Ahammed Ullas."
 };
 
+const assetPrefix = process.env.GITHUB_PAGES === "true" ? "/rafi-portfolio" : "";
+
 const skillGroups = [
   { title: "Office & Computer Operations", items: "Computer Operation, Office Management, MS Word, MS Excel, MS PowerPoint" },
   { title: "Typing & Language Proficiency", items: "English Typing (30 WPM), Bangla Typing (30 WPM), Bangla & English" },
@@ -30,7 +32,7 @@ export default function CvResumePage() {
     <main className="content-wrap cv-resume-page">
       <div className="cv-actions">
         <PrintCvButton />
-        <a className="button button-primary cv-pdf-download" href="/rafi-ahammed-ullas-cv.pdf" download="Rafi-Ahammed-Ullas-CV.pdf">Download CV as PDF</a>
+        <a className="button button-primary cv-pdf-download" href={`${assetPrefix}/rafi-ahammed-ullas-cv.pdf`} download="Rafi-Ahammed-Ullas-CV.pdf">Download CV as PDF</a>
       </div>
       <article className="cv-resume-document">
         <header className="cv-resume-header">
@@ -45,12 +47,12 @@ export default function CvResumePage() {
               <nav className="cv-social-links" aria-label="Profile links">
                 <a className="cv-social-item" href="https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/" target="_blank" rel="noopener noreferrer"><CvIcon name="linkedin" /><span>LinkedIn</span></a>
                 <a className="cv-social-item" href="https://www.behance.net/rafi66" target="_blank" rel="noopener noreferrer"><CvIcon name="behance" /><span>Behance</span></a>
-                <a className="cv-social-item" href="/" aria-label="Portfolio website"><CvIcon name="website" /><span>Portfolio</span></a>
+                <a className="cv-social-item" href={`${assetPrefix}/`} aria-label="Portfolio website"><CvIcon name="website" /><span>Portfolio</span></a>
                 <a className="cv-social-item" href="https://www.facebook.com/rafiahammed66" target="_blank" rel="noopener noreferrer"><CvIcon name="facebook" /><span>Facebook</span></a>
                 <a className="cv-social-item" href="https://www.youtube.com/@rs-866" target="_blank" rel="noopener noreferrer"><CvIcon name="youtube" /><span>YouTube</span></a>
               </nav>
             </div>
-            <img className="cv-profile-photo" src="/cv-profile-photo.jpg" alt="Rafi Ahammed Ullas — profile photograph" />
+            <img className="cv-profile-photo" src={`${assetPrefix}/cv-profile-photo.jpg`} alt="Rafi Ahammed Ullas — profile photograph" />
           </div>
         </header>
 

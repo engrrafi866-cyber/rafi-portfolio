@@ -2,8 +2,11 @@ import "./globals.css";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 
-const siteUrl = "https://rafi-portfolio-blush.vercel.app";
-const profileImage = "/cv-profile-photo.jpg";
+const isGitHubPages = process.env.GITHUB_PAGES === "true";
+const assetPrefix = isGitHubPages ? "/rafi-portfolio" : "";
+const siteOrigin = isGitHubPages ? "https://engrrafi866-cyber.github.io" : "https://rafi-portfolio-blush.vercel.app";
+const siteUrl = `${siteOrigin}${assetPrefix}`;
+const profileImage = `${assetPrefix}/cv-profile-photo.jpg`;
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -34,7 +37,7 @@ const personSchema = {
 };
 
 export const metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(siteOrigin),
   title: {
     default: "Rafi Ahammed Ullas | Portfolio",
     template: "%s | Rafi Ahammed Ullas"
@@ -56,12 +59,12 @@ export const metadata = {
   ],
   category: "Personal Portfolio",
   icons: {
-    icon: [{ url: "/cv-profile-photo.jpg", type: "image/jpeg" }],
-    shortcut: "/cv-profile-photo.jpg",
-    apple: "/cv-profile-photo.jpg"
+    icon: [{ url: profileImage, type: "image/jpeg" }],
+    shortcut: profileImage,
+    apple: profileImage
   },
   alternates: {
-    canonical: "/"
+    canonical: `${assetPrefix}/`
   },
   robots: {
     index: true,
@@ -77,7 +80,7 @@ export const metadata = {
   openGraph: {
     type: "profile",
     locale: "en_BD",
-    url: "/",
+    url: `${assetPrefix}/`,
     siteName: "Rafi Ahammed Ullas | Portfolio",
     title: "Rafi Ahammed Ullas | Portfolio",
     description: "Explore the education, skills, projects, CV, and professional profiles of Rafi Ahammed Ullas.",
@@ -106,7 +109,7 @@ export default function RootLayout({ children }) {
         <SiteHeader />
         <main id="main-content" className="site-main">{children}</main>
         <SiteFooter />
-        <script src="/site-features.js" defer></script>
+        <script src={`${assetPrefix}/site-features.js`} defer></script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
