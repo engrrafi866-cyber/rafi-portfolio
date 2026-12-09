@@ -1,0 +1,49 @@
+name: Publish static portfolio mirror
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: static-portfolio-mirror
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      HAS_MIRROR_KEY: ${{ secrets.PAGES_MIRROR_DEPLOY_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+        env:
+          GITHUB_PAGES: "true"
+          PAGES_BASE_PATH: /rafi-portfolio-pages
+      - name: Publish generated site
+        if: env.HAS_MIRROR_KEY == 'true'
+        env:
+          MIRROR_KEY: ${{ secrets.PAGES_MIRROR_DEPLOY_KEY }}
+        shell: bash
+        run: |
+          umask 077
+          key="$(mktemp)"
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$MIRROR_KEY" > "$key"
+          export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          git clone --depth 1 git@github.com:engrrafi866-cyber/rafi-portfolio-pages.git "$RUNNER_TEMP/portfolio-mirror"
+          cd "$RUNNER_TEMP/portfolio-mirror"
+          rsync -a --delete --exclude=/.git/ --exclude='*.map' "$GITHUB_WORKSPACE/out/" ./
+          touch .nojekyll
+          git config user.name "Portfolio Publisher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish portfolio static export"
+            git push origin HEAD:main
+          fi
