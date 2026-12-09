@@ -80,6 +80,7 @@ function Category({ icon, label, title, teaser, children, className = "" }) {
       <summary>
         <span className="category-icon" aria-hidden="true"><CategoryIcon icon={icon} /></span>
         <span className="category-title">{label}</span>
+        <span className="category-teaser">{teaser}</span>
       </summary>
       <div className="category-content">
         <h3 className="category-detail-title">{title}</h3>
