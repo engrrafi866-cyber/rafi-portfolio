@@ -58,7 +58,7 @@ export default function CvResumePage() {
 
         <section className="cv-card">
           <h2>Professional Summary</h2>
-          <p>Detail-oriented Computer Operator holding a Diploma in Computer Technology and pursuing a B.Sc. in Computer Science and Engineering (CSE). Skilled in bilingual typing (30 WPM in English and Bangla), MS Office (Word, Excel, PowerPoint), Adobe Photoshop and Illustrator, Python (Beginner), C Language (Beginner), Google Colab AI coding, and IT support. Seeking a Computer Operator role to ensure accurate documentation and efficient daily operations.</p>
+          <p>Computer Operator with a Diploma in Computer Technology (CGPA 3.32/4.00), currently pursuing a B.Sc. in Computer Science and Engineering (CSE). Skilled in English and Bangla typing at 30 WPM, Microsoft Office (Word, Excel, and PowerPoint), graphic design using Adobe Photoshop and Illustrator, and basic hardware and software troubleshooting. Possesses beginner-level programming knowledge in Python and C, along with practical experience in AI-assisted coding with Google Colab. Seeking a Computer Operator or IT Support Specialist position to apply strong administrative, technical support, and problem-solving skills.</p>
         </section>
 
         <section className="cv-card">
