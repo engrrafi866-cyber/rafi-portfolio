@@ -6,7 +6,7 @@ export const metadata = {
   description: "Curriculum Vitae of Rafi Ahammed Ullas."
 };
 
-const assetPrefix = process.env.GITHUB_PAGES === "true" ? "/rafi-portfolio" : "";
+const assetPrefix = process.env.GITHUB_PAGES === "true" ? (process.env.PAGES_BASE_PATH || "/rafi-portfolio") : "";
 
 const skillGroups = [
   { title: "Office & Computer Operations", items: "Computer Operation, Office Management, MS Word, MS Excel, MS PowerPoint" },

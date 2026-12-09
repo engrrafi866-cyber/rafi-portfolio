@@ -4,7 +4,7 @@ import SocialLinks from "./SocialLinks";
 import BangladeshClock from "./BangladeshClock";
 import HoverDetails from "./HoverDetails";
 
-const assetPrefix = process.env.GITHUB_PAGES === "true" ? "/rafi-portfolio" : "";
+const assetPrefix = process.env.GITHUB_PAGES === "true" ? (process.env.PAGES_BASE_PATH || "/rafi-portfolio") : "";
 
 const noticeText = "NBIU Spring 2027 admission is open · Undergraduates may receive up to 100% tuition fee waiver for two semesters based on SSC & HSC results.";
 const admissionHref = "https://www.nbiu.edu.bd/prospectivestudents/admission-form.html";

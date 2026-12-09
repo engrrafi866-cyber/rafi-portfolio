@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const isGitHubPages = process.env.GITHUB_PAGES === "true";
-const basePath = isGitHubPages ? "/rafi-portfolio" : undefined;
+const basePath = isGitHubPages ? (process.env.PAGES_BASE_PATH || "/rafi-portfolio") : undefined;
 
 const nextConfig = {
   output: "export",

@@ -3,7 +3,7 @@ import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 
 const isGitHubPages = process.env.GITHUB_PAGES === "true";
-const assetPrefix = isGitHubPages ? "/rafi-portfolio" : "";
+const assetPrefix = isGitHubPages ? (process.env.PAGES_BASE_PATH || "/rafi-portfolio") : "";
 const siteOrigin = isGitHubPages ? "https://engrrafi866-cyber.github.io" : "https://rafi-portfolio-blush.vercel.app";
 const siteUrl = `${siteOrigin}${assetPrefix}`;
 const profileImage = `${assetPrefix}/cv-profile-photo.jpg`;

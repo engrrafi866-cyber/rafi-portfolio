@@ -8,7 +8,7 @@ export const metadata = {
   description: "Meet Rafi Ahammed Ullas, a Computer Operator and Computer Science and Engineering student in Rajshahi, Bangladesh."
 };
 
-const assetPrefix = process.env.GITHUB_PAGES === "true" ? "/rafi-portfolio" : "";
+const assetPrefix = process.env.GITHUB_PAGES === "true" ? (process.env.PAGES_BASE_PATH || "/rafi-portfolio") : "";
 
 const education = [
   {
