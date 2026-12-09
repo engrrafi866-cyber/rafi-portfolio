@@ -12,7 +12,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     env:
-      HAS_MIRROR_KEY: ${{ secrets.PAGES_MIRROR_DEPLOY_KEY != '' }}
+      HAS_MIRROR_TOKEN: ${{ secrets.PAGES_MIRROR_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,17 +26,15 @@ jobs:
           GITHUB_PAGES: "true"
           PAGES_BASE_PATH: /rafi-portfolio-pages
       - name: Publish generated site
-        if: env.HAS_MIRROR_KEY == 'true'
+        if: env.HAS_MIRROR_TOKEN == 'true'
         env:
-          MIRROR_KEY: ${{ secrets.PAGES_MIRROR_DEPLOY_KEY }}
+          MIRROR_TOKEN: ${{ secrets.PAGES_MIRROR_TOKEN }}
         shell: bash
         run: |
-          umask 077
-          key="$(mktemp)"
-          trap 'rm -f "$key"' EXIT
-          printf '%s\n' "$MIRROR_KEY" > "$key"
-          export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
-          git clone --depth 1 git@github.com:engrrafi866-cyber/rafi-portfolio-pages.git "$RUNNER_TEMP/portfolio-mirror"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$MIRROR_TOKEN" | base64 -w0)"
+          git clone --depth 1 https://github.com/engrrafi866-cyber/rafi-portfolio-pages.git "$RUNNER_TEMP/portfolio-mirror"
           cd "$RUNNER_TEMP/portfolio-mirror"
           rsync -a --delete --exclude=/.git/ --exclude='*.map' "$GITHUB_WORKSPACE/out/" ./
           touch .nojekyll
