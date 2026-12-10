@@ -1,8 +1,8 @@
 function SocialIcon({ name }) {
   const common = {
     viewBox: "0 0 24 24",
-    width: 16,
-    height: 16,
+    width: 17,
+    height: 17,
     fill: "none",
     focusable: "false",
     "aria-hidden": true
@@ -13,11 +13,11 @@ function SocialIcon({ name }) {
   }
 
   if (name === "linkedin") {
-    return <svg {...common}><path fill="currentColor" d="M4.8 9.4h3.1V20H4.8zM6.35 4a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6M10.5 9.4h3v1.45c.55-.9 1.45-1.75 3.25-1.75 3.08 0 3.66 2.03 3.66 4.67V20h-3.13v-5.52c0-1.32-.03-3.01-1.83-3.01-1.83 0-2.11 1.43-2.11 2.92V20H10.5z" /></svg>;
+    return <svg {...common}><path fill="currentColor" d="M5.1 8.8h3.2V20H5.1zM6.7 4a1.9 1.9 0 1 0 0 3.8A1.9 1.9 0 0 0 6.7 4M10.6 8.8h3.1v1.5c.6-1 1.6-1.8 3.4-1.8 3.2 0 3.8 2.1 3.8 4.9V20h-3.2v-6.1c0-1.4 0-3.2-1.9-3.2s-2.2 1.5-2.2 3.1V20h-3.1z" /></svg>;
   }
 
   if (name === "behance") {
-    return <svg {...common}><text x="1" y="17.5" fill="currentColor" fontFamily="Arial, sans-serif" fontSize="15" fontWeight="800">Bē</text></svg>;
+    return <svg {...common}><text x="1.5" y="16.8" fill="currentColor" fontFamily="Arial, sans-serif" fontSize="14" fontWeight="800" letterSpacing="-1">Bē</text></svg>;
   }
 
   if (name === "email") {
@@ -25,7 +25,11 @@ function SocialIcon({ name }) {
   }
 
   if (name === "youtube") {
-    return <svg viewBox="0 0 24 24" width="21" height="16" fill="none" focusable="false" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" /><path d="m10 8.5 6 3.5-6 3.5z" fill="white" /></svg>;
+    return <svg {...common} width="19" height="17"><path fill="currentColor" d="M21.6 7.1a2.8 2.8 0 0 0-2-2C17.9 4.6 12 4.6 12 4.6s-5.9 0-7.6.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.9 2.8 2.8 0 0 0 2 2c1.7.5 7.6.5 7.6.5s5.9 0 7.6-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.9Z" /><path fill="white" d="m10 9 5.2 3-5.2 3z" /></svg>;
+  }
+
+  if (name === "whatsapp") {
+    return <svg {...common}><path fill="currentColor" d="M20.5 3.5A11.9 11.9 0 0 0 12 0 11.8 11.8 0 0 0 1.8 17.9L0 24l6.3-1.8A11.9 11.9 0 1 0 20.5 3.5Zm-8.5 17.8a9.4 9.4 0 0 1-4.8-1.3l-.3-.2-3.7 1.1 1.1-3.6-.2-.4a9.5 9.5 0 1 1 7.9 4.4Z" /><path fill="currentColor" d="M8.9 6.8c.2-.4.4-.5.8-.5h.7c.3 0 .5.2.6.5l.7 1.8c.1.3 0 .6-.2.8l-.7.7c.8 1.3 1.8 2.3 3.1 3.1l.7-.7c.2-.2.5-.3.8-.2l1.8.7c.3.1.5.3.5.6v.7c0 .4-.2.7-.6.9-1.1.5-2.7.2-4.9-.9-2.1-1.1-3.8-2.8-4.9-4.9-1.1-2.2-1.4-3.8-.9-4.9.1-.3.4-.6.8-.6Z" /></svg>;
   }
 
   return null;
@@ -36,7 +40,8 @@ const links = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/", icon: "linkedin", external: true },
   { label: "Behance", href: "https://www.behance.net/rafi66", icon: "behance", external: true },
   { label: "Email", href: "mailto:engrrafi866@gmail.com", icon: "email", external: false },
-  { label: "YouTube", href: "https://www.youtube.com/@rs-866", icon: "youtube", external: true }
+  { label: "YouTube", href: "https://www.youtube.com/@rs-866", icon: "youtube", external: true },
+  { label: "WhatsApp", href: "https://wa.me/8801708341448", icon: "whatsapp", external: true }
 ];
 
 export default function SocialLinks({ className = "" }) {
