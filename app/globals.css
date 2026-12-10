@@ -1608,3 +1608,65 @@ html.motion-ready [data-site-reveal] {
     display: inline-block !important;
   }
 }
+
+
+/* Consistent social icon treatment */
+.social-icon-behance {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #1769ff;
+  color: #fff;
+}
+.social-icon-whatsapp {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: #25d366;
+  color: #073b20;
+}
+.social-icon-behance svg,
+.social-icon-whatsapp svg {
+  width: 17px;
+  height: 17px;
+}
+.social-icon-youtube {
+  width: 22px;
+  height: 20px;
+  border-radius: 5px;
+  background: #ff0033;
+  color: #fff;
+}
+.social-icon-youtube svg {
+  width: 19px;
+  height: 17px;
+}
+.header-social-links .social-icon-behance,
+.header-social-links .social-icon-whatsapp,
+.header-social-links .social-icon-youtube {
+  flex: 0 0 auto;
+}
+.hero-socials .social-icon,
+.hero-socials .social-icon-facebook,
+.hero-socials .social-icon-linkedin,
+.hero-socials .social-icon-behance,
+.hero-socials .social-icon-email,
+.hero-socials .social-icon-youtube,
+.hero-socials .social-icon-whatsapp {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+}
+.hero-socials .social-icon svg {
+  width: 17px;
+  height: 17px;
+}
+.hero-socials .social-icon-youtube svg {
+  width: 19px;
+  height: 17px;
+}
+.contact-socials {
+  gap: 10px;
+}
