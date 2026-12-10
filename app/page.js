@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import SocialLinks from "../components/SocialLinks";
 import HoverDetails from "../components/HoverDetails";
+import WhatsAppIcon from "../components/WhatsAppIcon";
 
 export const metadata = {
   title: "Rafi Ahammed Ullas | Portfolio",
@@ -179,7 +180,7 @@ export default function HomePage() {
           <Category icon="contact" label="Contact" title="Start a conversation" teaser="WhatsApp, email, and professional contact options">
             <p className="category-paragraph">For work opportunities, creative projects, or a friendly connection, reach out from Rajshahi, Bangladesh.</p>
             <div className="category-actions">
-              <a className="button button-primary" href="https://wa.me/8801708341448" target="_blank" rel="noopener noreferrer">WhatsApp · 01708341448</a>
+              <a className="button button-primary" href="https://wa.me/8801708341448" target="_blank" rel="noopener noreferrer"><WhatsAppIcon /><span>WhatsApp · 01708341448</span></a>
               <a className="button button-secondary" href="mailto:engrrafi866@gmail.com">Email me</a>
               <Link className="button button-secondary" href="/contact/">Contact details</Link>
             </div>
