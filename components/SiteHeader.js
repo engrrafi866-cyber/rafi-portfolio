@@ -3,6 +3,7 @@ import Image from "next/image";
 import SocialLinks from "./SocialLinks";
 import BangladeshClock from "./BangladeshClock";
 import HoverDetails from "./HoverDetails";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 const assetPrefix = process.env.GITHUB_PAGES === "true" ? (process.env.PAGES_BASE_PATH || "/rafi-portfolio") : "";
 
@@ -66,7 +67,7 @@ export default function SiteHeader() {
             ))}
           </div>
         </div>
-        <a className="header-notice-contact" href={contactHref} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Rafi at 01708341448">WhatsApp</a>
+        <a className="header-notice-contact" href={contactHref} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Rafi at 01708341448"><WhatsAppIcon size={15} /><span>WhatsApp</span></a>
       </div>
     </header>
   );
