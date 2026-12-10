@@ -1670,3 +1670,14 @@ html.motion-ready [data-site-reveal] {
 .contact-socials {
   gap: 10px;
 }
+
+
+/* Inline action icon alignment */
+.button svg,
+.header-notice-contact svg {
+  display: block;
+  flex: 0 0 auto;
+}
+.header-notice-contact {
+  gap: 7px;
+}
