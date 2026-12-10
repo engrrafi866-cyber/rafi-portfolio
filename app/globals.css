@@ -1681,3 +1681,62 @@ html.motion-ready [data-site-reveal] {
 .header-notice-contact {
   gap: 7px;
 }
+
+
+/* Refined text and box palette */
+:root {
+  --ink: #fbf9f8;
+  --muted: #c4bec0;
+  --soft: #302c30;
+  --line: #433d42;
+  --paper: #181719;
+  --white: #252326;
+  --dark: #121113;
+  --dark-raised: #ff6a32;
+  --accent: #ff6a32;
+  --accent-soft: #4b2a21;
+  --mint: #ff6a32;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+.category-card,
+.education-card,
+.project-card,
+.capability-card,
+.prose-section,
+.info-card {
+  background: var(--white);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.category-card[open] {
+  background: #29272a;
+  border-color: rgba(255, 106, 50, .68);
+}
+.category-title,
+.category-content h2,
+.category-content h3,
+.education-card h3,
+.project-card h2,
+.project-card h3,
+.capability-card h3,
+.info-card h2,
+.prose-section h2 {
+  color: var(--ink);
+}
+.category-content p,
+.education-card p,
+.project-card p,
+.capability-card p,
+.info-card p,
+.prose-section p,
+.page-intro {
+  color: var(--muted);
+}
+.skill-chip {
+  background: #2b282c;
+  border-color: var(--line);
+  color: #ff936b;
+}
