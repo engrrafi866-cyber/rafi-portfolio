@@ -1839,3 +1839,58 @@ body {
   border: 1px solid var(--line);
   background: transparent;
 }
+
+
+/* Prevent mobile viewport overflow */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+@media (max-width: 600px) {
+  .content-wrap,
+  .home-wrap,
+  .header-inner,
+  .footer-inner,
+  .page-content,
+  .cv-resume-page,
+  .cv-resume-document {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .mobile-nav,
+  .social-popover {
+    right: 0;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100svh - 92px);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .mobile-nav a,
+  .header-social-links .social-link {
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  .header-notice {
+    max-width: 100vw;
+  }
+
+  .notice-window,
+  .notice-track {
+    min-width: 0;
+  }
+
+  .button,
+  .text-link {
+    max-width: 100%;
+  }
+}
