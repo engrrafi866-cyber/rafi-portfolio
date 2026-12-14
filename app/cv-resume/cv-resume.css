@@ -141,3 +141,38 @@
     padding-inline: 18px;
   }
 }
+
+
+/* Compact CV boxes without changing text sizes */
+.cv-resume-header {
+  padding: clamp(22px, 3vw, 34px);
+}
+.cv-header-layout {
+  grid-template-columns: minmax(0, 1fr) 130px;
+  gap: 20px;
+}
+.cv-profile-photo {
+  width: 130px;
+  height: 160px;
+}
+.cv-card {
+  padding: 20px clamp(18px, 3vw, 30px);
+}
+.cv-document-footer {
+  padding: 15px clamp(18px, 3vw, 30px);
+}
+@media (max-width: 600px) {
+  .cv-resume-header {
+    padding: 19px 16px;
+  }
+  .cv-profile-photo {
+    width: 104px;
+    height: 128px;
+  }
+  .cv-card {
+    padding: 17px 16px;
+  }
+  .cv-document-footer {
+    padding: 13px 16px;
+  }
+}
