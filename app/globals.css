@@ -1894,3 +1894,20 @@ canvas {
     max-width: 100%;
   }
 }
+
+
+/* Keep mobile dropdowns readable and inside the viewport */
+@media (max-width: 600px) {
+  .mobile-nav,
+  .social-popover {
+    width: min(230px, calc(100vw - 24px));
+    background: #101011;
+    box-shadow: 0 18px 34px rgba(0, 0, 0, .5);
+  }
+
+  .mobile-nav a,
+  .header-social-links .social-link {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
