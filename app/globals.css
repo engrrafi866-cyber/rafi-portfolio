@@ -1911,3 +1911,69 @@ canvas {
     text-overflow: ellipsis;
   }
 }
+
+
+/* Compact box sizing while preserving text sizes */
+.category-card summary {
+  min-height: 112px;
+  padding: 38px 14px 14px;
+}
+.category-card[open] summary {
+  min-height: 124px;
+  padding: 46px 14px 15px;
+}
+.category-content {
+  padding: 18px clamp(16px, 2.6vw, 24px);
+}
+.education-card,
+.project-card,
+.capability-card {
+  padding: 18px;
+}
+.prose-section,
+.info-card,
+.cv-card {
+  padding: 21px;
+}
+.portfolio-stats {
+  padding: 20px 12px;
+}
+.social-link {
+  min-height: 38px;
+  padding-inline: 11px;
+}
+.button {
+  min-height: 42px;
+  padding-inline: 16px;
+}
+.contact-band {
+  padding: 28px;
+}
+
+@media (max-width: 600px) {
+  .category-card summary {
+    min-height: 104px;
+    padding: 38px 38px 13px 15px;
+  }
+  .category-card[open] summary {
+    min-height: 112px;
+    padding: 40px 38px 13px 15px;
+  }
+  .category-content {
+    padding: 14px;
+  }
+  .education-card,
+  .project-card,
+  .capability-card,
+  .prose-section,
+  .info-card,
+  .cv-card {
+    padding: 17px;
+  }
+  .portfolio-stats {
+    padding: 16px 8px;
+  }
+  .contact-band {
+    padding: 22px 17px;
+  }
+}
