@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 
 const postUrl = "https://www.facebook.com/photo/?fbid=122124782727322653&set=a.122097944673322653";
-const embedUrl = `https://www.facebook.com/plugins/post.php?href=${encodeURIComponent(postUrl)}&show_text=true&width=500`;
 
 export default function FacebookPostPopup() {
   const [open, setOpen] = useState(false);
@@ -61,13 +60,6 @@ export default function FacebookPostPopup() {
               View post
             </a>
           </div>
-          <iframe
-            src={embedUrl}
-            title="Facebook post by Rafi Ahammed Ullas"
-            loading="eager"
-            scrolling="no"
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-          />
         </div>
 
         <a
