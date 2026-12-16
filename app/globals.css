@@ -2227,3 +2227,21 @@ canvas {
     margin: 0 12px 11px;
   }
 }
+
+
+.facebook-post-embed {
+  display: none;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.facebook-post-embed.is-loaded {
+  display: block;
+}
+.facebook-post-embed iframe {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 0 !important;
+  border: 0;
+}
