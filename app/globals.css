@@ -2335,3 +2335,11 @@ canvas {
     margin-left: 0;
   }
 }
+
+
+/* Keep the site visible behind the profile popup */
+.facebook-post-popup {
+  background: rgba(0, 0, 0, .32);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
