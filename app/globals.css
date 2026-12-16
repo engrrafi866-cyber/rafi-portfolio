@@ -2172,3 +2172,58 @@ canvas {
     margin-left: 41px;
   }
 }
+
+
+/* Compact Facebook popup without a blank embed area */
+.facebook-post-popup {
+  padding: 12px;
+}
+.facebook-post-popup-panel {
+  width: min(420px, 100%);
+  max-height: none;
+  overflow: hidden;
+  border-radius: 15px;
+}
+.facebook-post-popup-header {
+  padding: 12px 14px 9px;
+}
+.facebook-post-popup-header h2 {
+  font-size: 16px;
+}
+.facebook-post-popup-frame {
+  padding: 10px;
+}
+.facebook-post-fallback {
+  margin-bottom: 0;
+  padding: 10px;
+}
+.facebook-post-fallback p {
+  font-size: 10px;
+}
+.facebook-post-fallback-button {
+  min-height: 28px;
+  padding-inline: 9px;
+  font-size: 10px;
+}
+.facebook-post-popup-link {
+  margin: 0 14px 13px;
+  font-size: 12px;
+}
+@media (max-width: 600px) {
+  .facebook-post-popup {
+    padding: 10px;
+  }
+  .facebook-post-popup-panel {
+    width: min(390px, 100%);
+    max-height: none;
+  }
+  .facebook-post-popup-header {
+    padding: 11px 12px 8px;
+  }
+  .facebook-post-popup-frame {
+    padding: 8px;
+  }
+  .facebook-post-popup-link {
+    margin: 0 12px 11px;
+  }
+}
