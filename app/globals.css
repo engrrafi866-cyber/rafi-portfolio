@@ -2466,3 +2466,17 @@ canvas {
     width: min(300px, calc(100vw - 24px));
   }
 }
+
+
+/* Keep mobile menu dropdown inside the viewport */
+@media (max-width: 1040px) {
+  .mobile-site-menu {
+    position: static;
+  }
+  .mobile-site-menu .mobile-nav {
+    left: auto;
+    right: 0;
+    max-width: calc(100vw - 24px);
+    box-sizing: border-box;
+  }
+}
