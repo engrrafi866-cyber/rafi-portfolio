@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const postUrl = "https://www.facebook.com/photo/?fbid=122124782727322653&set=a.122097944673322653";
 
 export default function FacebookPostPopup() {
   const [open, setOpen] = useState(false);
+  const [embedLoaded, setEmbedLoaded] = useState(false);
+  const embedRef = useRef(null);
 
   useEffect(() => {
     setOpen(true);
@@ -15,6 +17,32 @@ export default function FacebookPostPopup() {
     };
 
     window.addEventListener("keydown", handleKeyDown);
+
+    const parseFacebookPost = () => {
+      if (window.FB && embedRef.current) {
+        window.FB.XFBML.parse(embedRef.current);
+        window.setTimeout(() => {
+          if (embedRef.current?.querySelector("iframe")) setEmbedLoaded(true);
+        }, 1800);
+      }
+    };
+
+    const existingScript = document.querySelector("script[data-facebook-sdk]");
+    if (window.FB) {
+      parseFacebookPost();
+    } else if (existingScript) {
+      existingScript.addEventListener("load", parseFacebookPost, { once: true });
+    } else {
+      const script = document.createElement("script");
+      script.src = "https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v18.0";
+      script.async = true;
+      script.defer = true;
+      script.crossOrigin = "anonymous";
+      script.dataset.facebookSdk = "true";
+      script.addEventListener("load", parseFacebookPost, { once: true });
+      document.body.appendChild(script);
+    }
+
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
@@ -45,7 +73,7 @@ export default function FacebookPostPopup() {
         </div>
 
         <div className="facebook-post-popup-frame">
-          <div className="facebook-post-fallback">
+          {!embedLoaded && <div className="facebook-post-fallback">
             <span className="facebook-post-fallback-icon" aria-hidden="true">f</span>
             <div>
               <strong>Facebook photo post</strong>
@@ -59,6 +87,19 @@ export default function FacebookPostPopup() {
             >
               View post
             </a>
+          </div>}
+
+          <div
+            ref={embedRef}
+            className={`facebook-post-embed${embedLoaded ? " is-loaded" : ""}`}
+            aria-hidden={!embedLoaded}
+          >
+            <div
+              className="fb-post"
+              data-href={postUrl}
+              data-width="500"
+              data-show-text="true"
+            />
           </div>
         </div>
 
