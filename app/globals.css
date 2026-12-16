@@ -2416,3 +2416,22 @@ canvas {
 @media (max-width: 1040px) {
   .main-menu { display: none; }
 }
+
+
+/* Two-column desktop menu dropdown */
+.main-menu .menu-popover {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  width: min(300px, calc(100vw - 32px));
+}
+.main-menu .menu-popover a {
+  min-width: 0;
+  justify-content: center;
+  padding-inline: 9px;
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .main-menu .menu-popover {
+    width: min(260px, calc(100vw - 24px));
+  }
+}
