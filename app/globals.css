@@ -2111,3 +2111,64 @@ canvas {
     margin: 0 14px 14px;
   }
 }
+
+
+.facebook-post-fallback {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #171719;
+}
+.facebook-post-fallback-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 8px;
+  background: #1877f2;
+  color: #fff;
+  font: 800 22px/1 Arial, sans-serif;
+}
+.facebook-post-fallback strong {
+  display: block;
+  color: var(--ink);
+  font-size: 13px;
+}
+.facebook-post-fallback p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+.facebook-post-fallback-button {
+  display: inline-flex;
+  min-height: 30px;
+  flex: 0 0 auto;
+  align-items: center;
+  margin-left: auto;
+  padding: 0 10px;
+  border: 1px solid #1877f2;
+  border-radius: 999px;
+  color: #6eabff;
+  font-size: 11px;
+  font-weight: 750;
+  text-decoration: none;
+}
+.facebook-post-fallback-button:hover {
+  background: #1877f2;
+  color: #fff;
+}
+@media (max-width: 600px) {
+  .facebook-post-fallback {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .facebook-post-fallback-button {
+    margin-left: 41px;
+  }
+}
