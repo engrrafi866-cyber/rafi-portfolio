@@ -2343,3 +2343,76 @@ canvas {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
+
+
+/* Desktop menu dropdown styled like Social */
+.main-menu {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+}
+.main-menu summary {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  list-style: none;
+}
+.main-menu summary::-webkit-details-marker { display: none; }
+.main-menu summary::after {
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  content: "";
+  transform: rotate(45deg) translateY(-2px);
+}
+.main-menu[open] summary {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.main-menu[open] summary::after {
+  transform: rotate(225deg) translate(-1px, -1px);
+}
+.main-menu .menu-popover {
+  position: absolute;
+  z-index: 35;
+  top: calc(100% + 9px);
+  right: 0;
+  display: none;
+  width: min(230px, calc(100vw - 32px));
+  gap: 3px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+.main-menu[open] .menu-popover { display: grid; }
+.main-menu .menu-popover a {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.main-menu .menu-popover a:hover {
+  background: var(--soft);
+  color: var(--accent);
+}
+@media (max-width: 1040px) {
+  .main-menu { display: none; }
+}
