@@ -2005,3 +2005,109 @@ canvas {
     width: min(246px, calc(100vw - 24px));
   }
 }
+
+
+/* Facebook post popup */
+.facebook-post-popup {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, .8);
+  backdrop-filter: blur(5px);
+}
+.facebook-post-popup-panel {
+  width: min(560px, 100%);
+  max-height: min(90svh, 760px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #101011;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .62);
+}
+.facebook-post-popup-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.facebook-post-popup-kicker {
+  margin: 0 0 3px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.facebook-post-popup-header h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.25;
+}
+.facebook-post-popup-close {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 25px;
+  line-height: 1;
+}
+.facebook-post-popup-close:hover,
+.facebook-post-popup-close:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.facebook-post-popup-frame {
+  padding: 12px;
+}
+.facebook-post-popup-frame iframe {
+  display: block;
+  width: 100%;
+  min-height: 430px;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+}
+.facebook-post-popup-link {
+  display: inline-flex;
+  margin: 0 18px 18px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+}
+.facebook-post-popup-link:hover {
+  color: var(--ink);
+}
+@media (max-width: 600px) {
+  .facebook-post-popup {
+    padding: 10px;
+  }
+  .facebook-post-popup-panel {
+    max-height: 88svh;
+    border-radius: 15px;
+  }
+  .facebook-post-popup-header {
+    padding: 13px 14px 10px;
+  }
+  .facebook-post-popup-frame {
+    padding: 8px;
+  }
+  .facebook-post-popup-frame iframe {
+    min-height: 360px;
+  }
+  .facebook-post-popup-link {
+    margin: 0 14px 14px;
+  }
+}
