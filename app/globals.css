@@ -2435,3 +2435,34 @@ canvas {
     width: min(260px, calc(100vw - 24px));
   }
 }
+
+
+/* Two-column mobile menu dropdown */
+@media (max-width: 1040px) {
+  .mobile-nav {
+    display: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(320px, calc(100vw - 24px));
+    gap: 6px;
+    padding: 8px;
+  }
+  .mobile-site-menu[open] .mobile-nav {
+    display: grid;
+  }
+  .mobile-nav a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 7px;
+    border-radius: 10px;
+    font-size: 13px;
+    text-align: center;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 600px) {
+  .mobile-nav {
+    width: min(300px, calc(100vw - 24px));
+  }
+}
