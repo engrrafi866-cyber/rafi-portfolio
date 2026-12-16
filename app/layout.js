@@ -1,6 +1,7 @@
 import "./globals.css";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
+import FacebookPostPopup from "../components/FacebookPostPopup";
 
 const isGitHubPages = process.env.GITHUB_PAGES === "true";
 const assetPrefix = isGitHubPages ? (process.env.PAGES_BASE_PATH || "/rafi-portfolio") : "";
@@ -107,6 +108,7 @@ export default function RootLayout({ children }) {
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>
         <SiteHeader />
+        <FacebookPostPopup />
         <main id="main-content" className="site-main">{children}</main>
         <SiteFooter />
         <script src={`${assetPrefix}/site-features.js`} defer></script>
