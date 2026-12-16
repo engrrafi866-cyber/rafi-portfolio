@@ -46,6 +46,21 @@ export default function FacebookPostPopup() {
         </div>
 
         <div className="facebook-post-popup-frame">
+          <div className="facebook-post-fallback">
+            <span className="facebook-post-fallback-icon" aria-hidden="true">f</span>
+            <div>
+              <strong>Facebook photo post</strong>
+              <p>এই পোস্টটি Facebook-এ দেখতে নিচের বাটনে চাপুন।</p>
+            </div>
+            <a
+              className="facebook-post-fallback-button"
+              href={postUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View post
+            </a>
+          </div>
           <iframe
             src={embedUrl}
             title="Facebook post by Rafi Ahammed Ullas"
