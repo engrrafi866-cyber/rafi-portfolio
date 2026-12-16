@@ -1977,3 +1977,31 @@ canvas {
     padding: 22px 17px;
   }
 }
+
+
+/* Two-column social media menu */
+.social-popover {
+  width: min(260px, calc(100vw - 24px));
+}
+.header-social-links {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.header-social-links .social-link {
+  min-width: 0;
+  justify-content: flex-start;
+  gap: 7px;
+  padding-inline: 8px;
+  white-space: nowrap;
+}
+.header-social-links .social-link > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .social-popover {
+    width: min(246px, calc(100vw - 24px));
+  }
+}
