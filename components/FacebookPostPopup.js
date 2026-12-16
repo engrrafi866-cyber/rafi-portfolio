@@ -1,15 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
-const postUrl = "https://www.facebook.com/photo/?fbid=122124782727322653&set=a.122097944673322653";
-const oembedUrl = `https://graph.facebook.com/v27.0/oembed_post?url=${encodeURIComponent(postUrl)}&maxwidth=500&omitscript=true`;
+const profileUrl = "https://www.facebook.com/rafiahammed66";
 
 export default function FacebookPostPopup() {
   const [open, setOpen] = useState(false);
-  const [embedSrc, setEmbedSrc] = useState("");
-  const [embedLoaded, setEmbedLoaded] = useState(false);
-  const embedRef = useRef(null);
 
   useEffect(() => {
     setOpen(true);
@@ -19,63 +15,7 @@ export default function FacebookPostPopup() {
     };
 
     window.addEventListener("keydown", handleKeyDown);
-
-    let cancelled = false;
-
-    const parseFacebookPost = () => {
-      if (window.FB && embedRef.current) {
-        window.FB.XFBML.parse(embedRef.current);
-        window.setTimeout(() => {
-          if (!cancelled && embedRef.current?.querySelector("iframe")) setEmbedLoaded(true);
-        }, 1800);
-      }
-    };
-
-    const loadSdkFallback = () => {
-      const existingScript = document.querySelector("script[data-facebook-sdk]");
-      if (window.FB) {
-        parseFacebookPost();
-      } else if (existingScript) {
-        existingScript.addEventListener("load", parseFacebookPost, { once: true });
-      } else {
-        const script = document.createElement("script");
-        script.src = "https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v18.0";
-        script.async = true;
-        script.defer = true;
-        script.crossOrigin = "anonymous";
-        script.dataset.facebookSdk = "true";
-        script.addEventListener("load", parseFacebookPost, { once: true });
-        document.body.appendChild(script);
-      }
-    };
-
-    const loadOembed = async () => {
-      try {
-        const response = await fetch(oembedUrl, { headers: { Accept: "application/json" } });
-        if (!response.ok) return false;
-        const data = await response.json();
-        const html = String(data?.html || "");
-        const match = html.match(/<iframe[^>]+src=["']([^"']+)/i);
-        const src = match?.[1]?.replace(/&amp;/g, "&");
-        if (src && !cancelled) {
-          setEmbedSrc(src);
-          setEmbedLoaded(true);
-          return true;
-        }
-      } catch {
-        // Facebook may block oEmbed requests; the direct link remains available.
-      }
-      return false;
-    };
-
-    loadOembed().then((loaded) => {
-      if (!loaded && !cancelled) loadSdkFallback();
-    });
-
-    return () => {
-      cancelled = true;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
   if (!open) return null;
@@ -91,13 +31,13 @@ export default function FacebookPostPopup() {
       <div className="facebook-post-popup-panel" onMouseDown={(event) => event.stopPropagation()}>
         <div className="facebook-post-popup-header">
           <div>
-            <p className="facebook-post-popup-kicker">Latest Facebook post</p>
+            <p className="facebook-post-popup-kicker">Facebook profile</p>
             <h2 id="facebook-post-popup-title">Rafi Ahammed Ullas</h2>
           </div>
           <button
             className="facebook-post-popup-close"
             type="button"
-            aria-label="Close Facebook post popup"
+            aria-label="Close Facebook profile popup"
             onClick={() => setOpen(false)}
           >
             ×
@@ -105,55 +45,30 @@ export default function FacebookPostPopup() {
         </div>
 
         <div className="facebook-post-popup-frame">
-          {!embedLoaded && (
-            <div className="facebook-post-fallback">
-              <span className="facebook-post-fallback-icon" aria-hidden="true">f</span>
-              <div>
-                <strong>Facebook photo post</strong>
-                <p>এই পোস্টটি Facebook-এ দেখতে নিচের বাটনে চাপুন।</p>
-              </div>
-              <a
-                className="facebook-post-fallback-button"
-                href={postUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View post
-              </a>
+          <div className="facebook-profile-preview">
+            <span className="facebook-profile-avatar" aria-hidden="true">f</span>
+            <div className="facebook-profile-copy">
+              <strong>Rafi Ahammed Ullas</strong>
+              <span>Public Facebook profile</span>
             </div>
-          )}
-
-          <div
-            ref={embedRef}
-            className={`facebook-post-embed${embedLoaded ? " is-loaded" : ""}`}
-            aria-hidden={!embedLoaded}
-          >
-            {embedSrc ? (
-              <iframe
-                src={embedSrc}
-                title="Facebook post by Rafi Ahammed Ullas"
-                loading="eager"
-                scrolling="no"
-                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-              />
-            ) : (
-              <div
-                className="fb-post"
-                data-href={postUrl}
-                data-width="500"
-                data-show-text="true"
-              />
-            )}
+            <a
+              className="facebook-post-fallback-button"
+              href={profileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View profile
+            </a>
           </div>
         </div>
 
         <a
           className="facebook-post-popup-link"
-          href={postUrl}
+          href={profileUrl}
           target="_blank"
           rel="noopener noreferrer"
         >
-          Open post on Facebook ↗
+          Open Facebook profile ↗
         </a>
       </div>
     </div>
