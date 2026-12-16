@@ -2245,3 +2245,19 @@ canvas {
   min-height: 0 !important;
   border: 0;
 }
+
+
+.facebook-post-embed.is-loaded iframe {
+  display: block;
+  width: 100% !important;
+  height: 360px;
+  min-height: 300px !important;
+  border: 0;
+  border-radius: 10px;
+}
+@media (max-width: 600px) {
+  .facebook-post-embed.is-loaded iframe {
+    height: 300px;
+    min-height: 250px !important;
+  }
+}
