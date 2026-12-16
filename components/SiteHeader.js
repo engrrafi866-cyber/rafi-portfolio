@@ -31,9 +31,12 @@ export default function SiteHeader() {
             <small>Portfolio · Rajshahi, Bangladesh</small>
           </span>
         </Link>
-        <nav className="main-nav desktop-nav" aria-label="Main navigation">
-          {links.map((link) => <Link href={link.href} key={link.href}>{link.label}</Link>)}
-        </nav>
+        <HoverDetails className="main-menu" name="header-menu">
+          <summary>Menu</summary>
+          <nav className="menu-popover" aria-label="Main navigation">
+            {links.map((link) => <Link href={link.href} key={link.href}>{link.label}</Link>)}
+          </nav>
+        </HoverDetails>
         <HoverDetails className="mobile-site-menu" data-mobile-menu>
           <summary>Menu</summary>
           <nav className="mobile-nav" aria-label="Mobile navigation">
