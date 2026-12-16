@@ -6,9 +6,13 @@ const profileUrl = "https://www.facebook.com/rafiahammed66";
 
 export default function FacebookPostPopup() {
   const [open, setOpen] = useState(false);
+  const [profileImage, setProfileImage] = useState("/cv-profile-photo.jpg");
 
   useEffect(() => {
     setOpen(true);
+    if (window.location.hostname.endsWith("github.io")) {
+      setProfileImage("/rafi-portfolio/cv-profile-photo.jpg");
+    }
 
     const handleKeyDown = (event) => {
       if (event.key === "Escape") setOpen(false);
@@ -46,7 +50,12 @@ export default function FacebookPostPopup() {
 
         <div className="facebook-post-popup-frame">
           <div className="facebook-profile-preview">
-            <span className="facebook-profile-avatar" aria-hidden="true">f</span>
+            <img
+              className="facebook-profile-photo"
+              src={profileImage}
+              alt="Rafi Ahammed Ullas"
+              loading="eager"
+            />
             <div className="facebook-profile-copy">
               <strong>Rafi Ahammed Ullas</strong>
               <span>Public Facebook profile</span>
