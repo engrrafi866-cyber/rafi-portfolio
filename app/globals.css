@@ -3711,3 +3711,50 @@ body {
     font-size: 11px;
   }
 }
+
+
+/* Compact hero area and smaller background photo */
+.hero-with-background {
+  min-height: clamp(360px, 44vw, 500px);
+  padding: clamp(34px, 6vw, 70px) clamp(24px, 6vw, 82px);
+}
+.hero-background-image {
+  transform: scale(.84);
+}
+.hero-background-image.is-active {
+  transform: scale(.9);
+}
+.hero-with-background .hero-copy {
+  padding-top: 100px;
+}
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 28px;
+  text-align: center;
+}
+.footer-bottom span {
+  display: inline-block;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .hero-with-background {
+    min-height: 410px;
+    padding: 32px 20px 46px;
+  }
+  .hero-background-image {
+    transform: scale(.82);
+  }
+  .hero-background-image.is-active {
+    transform: scale(.88);
+  }
+  .hero-with-background .hero-copy {
+    padding-top: 124px;
+    padding-bottom: 20px;
+  }
+  .footer-bottom {
+    gap: 4px 16px;
+  }
+}

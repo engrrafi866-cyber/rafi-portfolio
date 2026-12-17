@@ -98,7 +98,6 @@ export default function HomePage() {
     <div className="home-wrap">
       <HeroBackground>
         <div className="hero-copy">
-          <p className="eyebrow">Personal portfolio · Rajshahi, Bangladesh</p>
           <h1 id="hero-title">Rafi Ahammed Ullas</h1>
           <p className="hero-role">Computer Operator <span>·</span> CSE Student</p>
           <SocialLinks className="hero-socials" />
