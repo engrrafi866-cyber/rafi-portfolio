@@ -3,8 +3,7 @@ export default function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-inner">
         <div className="footer-bottom">
-          <p>© 2027 <a href="https://www.facebook.com/rafiahammed66" style={{ color: "inherit", textDecoration: "none", fontWeight: 700 }}>Rafi Ahammed Ullas</a></p>
-          <p>Made in Rajshahi, Bangladesh</p>
+          <p>© 2027 All rights reserved. Developed by <a href="https://www.facebook.com/rafiahammed66" rel="noopener noreferrer">Rafi Ahammed Ullas</a></p>
         </div>
       </div>
     </footer>
