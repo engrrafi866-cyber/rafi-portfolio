@@ -3557,3 +3557,45 @@ body {
     transform: scale(1);
   }
 }
+
+
+/* Keep the background photo clear and restore the owner's profile photo */
+.hero-background-image {
+  filter: none;
+}
+.hero-background-shade {
+  background:
+    linear-gradient(90deg, rgba(16, 16, 17, .62) 0%, rgba(16, 16, 17, .36) 52%, rgba(16, 16, 17, .16) 100%),
+    linear-gradient(0deg, rgba(16, 16, 17, .26), transparent 48%, rgba(16, 16, 17, .16));
+}
+.hero-with-background .hero-copy {
+  max-width: min(65%, 760px);
+}
+.hero-with-background .hero-portrait {
+  position: absolute;
+  z-index: 2;
+  right: clamp(28px, 7vw, 90px);
+  bottom: clamp(28px, 5vw, 58px);
+  width: min(210px, 22vw);
+  margin: 0;
+}
+.hero-with-background .hero-portrait::before {
+  top: -12px;
+  right: -12px;
+}
+@media (max-width: 760px) {
+  .hero-background-shade {
+    background:
+      linear-gradient(180deg, rgba(16, 16, 17, .48) 0%, rgba(16, 16, 17, .58) 58%, rgba(16, 16, 17, .76) 100%);
+  }
+  .hero-with-background .hero-copy {
+    max-width: none;
+    padding-bottom: 152px;
+  }
+  .hero-with-background .hero-portrait {
+    right: 50%;
+    bottom: 24px;
+    width: 142px;
+    transform: translateX(50%);
+  }
+}

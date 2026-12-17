@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import SocialLinks from "../components/SocialLinks";
 import HoverDetails from "../components/HoverDetails";
 import WhatsAppIcon from "../components/WhatsAppIcon";
@@ -107,6 +108,19 @@ export default function HomePage() {
             <a className="button button-secondary" href="mailto:engrrafi866@gmail.com">Email me</a>
           </div>
         </div>
+        <figure className="hero-portrait">
+          <div className="hero-portrait-frame">
+            <Image
+              className="hero-profile-photo"
+              src={`${assetPrefix}/cv-profile-photo.jpg`}
+              alt="Rafi Ahammed Ullas"
+              width={520}
+              height={650}
+              priority
+              quality={88}
+            />
+          </div>
+        </figure>
       </HeroBackground>
 
 
