@@ -6,6 +6,7 @@ const assetPrefix = process.env.GITHUB_PAGES === "true" ? (process.env.PAGES_BAS
 const fallbackSlide = { file: "cv-profile-photo.jpg", title: "Rafi Ahammed Ullas", alt: "Rafi Ahammed Ullas" };
 
 function imagePath(slide) {
+  if (slide.src) return slide.src;
   if (slide.file === fallbackSlide.file) return assetPrefix + "/" + slide.file;
   return assetPrefix + "/gallery/" + encodeURIComponent(slide.file);
 }

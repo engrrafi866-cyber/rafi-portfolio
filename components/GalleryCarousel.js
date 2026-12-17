@@ -64,7 +64,7 @@ export default function GalleryCarousel() {
       ) : (
         <div className="home-gallery-window" aria-live="polite">
           <figure className="home-gallery-slide" key={current.file}>
-            <img src={assetPrefix + "/gallery/" + encodeURIComponent(current.file)} alt={current.alt || current.title} />
+            <img src={current.src || (assetPrefix + "/gallery/" + encodeURIComponent(current.file))} alt={current.alt || current.title} />
             <figcaption>
               <span>{current.title}</span>
               <small>{active + 1} / {slides.length}</small>

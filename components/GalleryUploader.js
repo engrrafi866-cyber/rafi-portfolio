@@ -35,7 +35,7 @@ export default function GalleryUploader() {
         <div className="gallery-grid">
           {images.map((image) => (
             <article className="gallery-item" key={image.file}>
-              <img src={assetPrefix + "/gallery/" + encodeURIComponent(image.file)} alt={image.alt || image.title} loading="lazy" />
+              <img src={image.src || (assetPrefix + "/gallery/" + encodeURIComponent(image.file))} alt={image.alt || image.title} loading="lazy" />
               <div className="gallery-item-body">
                 <h2>{image.title}</h2>
                 <p>Optimized WebP · {image.width} × {image.height}</p>
