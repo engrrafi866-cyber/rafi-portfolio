@@ -16,6 +16,7 @@ const links = [
   { href: "/about/", label: "About" },
   { href: "/skills/", label: "Skills" },
   { href: "/projects/", label: "Projects" },
+  { href: "/gallery/", label: "Gallery" },
   { href: "/cv-resume/", label: "CV / Resume" },
   { href: "/contact/", label: "Contact" }
 ];
