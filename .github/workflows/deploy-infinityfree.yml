@@ -48,35 +48,66 @@ jobs:
             echo "::notice::Add INFINITYFREE_FTP_USERNAME and INFINITYFREE_FTP_PASSWORD in repository Actions secrets to enable the InfinityFree upload."
           fi
 
-      - name: Upload static export over FTPS
+      - name: Install lftp
+        if: steps.ftp-secrets.outputs.configured == 'true'
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y lftp
+
+      - name: Upload static export over FTPS with retries
         id: ftps-upload
         if: steps.ftp-secrets.outputs.configured == 'true'
         continue-on-error: true
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
-        with:
-          server: ftpupload.net
-          port: 21
-          protocol: ftps
-          security: loose
-          timeout: 120000
-          username: ${{ secrets.INFINITYFREE_FTP_USERNAME }}
-          password: ${{ secrets.INFINITYFREE_FTP_PASSWORD }}
-          local-dir: ./out/
-          server-dir: /htdocs/
+        env:
+          FTP_USERNAME: ${{ secrets.INFINITYFREE_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.INFINITYFREE_FTP_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            echo "FTPS upload attempt $attempt of 3"
+            if lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "ftps://ftpupload.net" -e '
+              set ftp:passive-mode true
+              set ftp:ssl-force true
+              set ftp:ssl-protect-data true
+              set ssl:verify-certificate no
+              set net:timeout 120
+              set net:max-retries 5
+              set net:reconnect-interval-base 5
+              mirror --reverse --continue --verbose --no-perms --parallel=1 ./out /htdocs
+              bye
+            '; then
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
 
-      - name: Upload static export over FTP fallback
+      - name: Upload static export over FTP fallback with retries
         id: ftp-upload
         if: steps.ftp-secrets.outputs.configured == 'true' && steps.ftps-upload.outcome == 'failure'
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
-        with:
-          server: ftpupload.net
-          port: 21
-          protocol: ftp
-          timeout: 120000
-          username: ${{ secrets.INFINITYFREE_FTP_USERNAME }}
-          password: ${{ secrets.INFINITYFREE_FTP_PASSWORD }}
-          local-dir: ./out/
-          server-dir: /htdocs/
+        continue-on-error: true
+        env:
+          FTP_USERNAME: ${{ secrets.INFINITYFREE_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.INFINITYFREE_FTP_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            echo "FTP fallback upload attempt $attempt of 3"
+            if lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "ftp://ftpupload.net" -e '
+              set ftp:passive-mode true
+              set net:timeout 120
+              set net:max-retries 5
+              set net:reconnect-interval-base 5
+              mirror --reverse --continue --verbose --no-perms --parallel=1 ./out /htdocs
+              bye
+            '; then
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
 
       - name: Fail if both upload methods failed
         if: steps.ftp-secrets.outputs.configured == 'true' && steps.ftps-upload.outcome == 'failure' && steps.ftp-upload.outcome == 'failure'
