@@ -98,6 +98,19 @@ export default function HomePage() {
     <div className="home-wrap">
       <HeroBackground>
         <div className="hero-copy">
+          <figure className="hero-portrait">
+            <div className="hero-portrait-frame">
+              <Image
+                className="hero-profile-photo"
+                src={`${assetPrefix}/cv-profile-photo.jpg`}
+                alt="Rafi Ahammed Ullas"
+                width={520}
+                height={650}
+                priority
+                quality={88}
+              />
+            </div>
+          </figure>
           <h1 id="hero-title">Rafi Ahammed Ullas</h1>
           <p className="hero-role">Computer Operator <span>·</span> CSE Student</p>
           <SocialLinks className="hero-socials" />
@@ -106,19 +119,6 @@ export default function HomePage() {
             <a className="button button-secondary" href="mailto:engrrafi866@gmail.com">Email me</a>
           </div>
         </div>
-        <figure className="hero-portrait">
-          <div className="hero-portrait-frame">
-            <Image
-              className="hero-profile-photo"
-              src={`${assetPrefix}/cv-profile-photo.jpg`}
-              alt="Rafi Ahammed Ullas"
-              width={520}
-              height={650}
-              priority
-              quality={88}
-            />
-          </div>
-        </figure>
       </HeroBackground>
 
 

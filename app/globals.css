@@ -3769,3 +3769,51 @@ body {
     linear-gradient(90deg, rgba(16, 16, 17, .62) 0%, rgba(16, 16, 17, .34) 52%, rgba(16, 16, 17, .14) 100%),
     linear-gradient(0deg, rgba(16, 16, 17, .78) 0%, rgba(16, 16, 17, .28) 22%, rgba(16, 16, 17, .06) 54%, rgba(16, 16, 17, .14) 100%);
 }
+
+
+/* Center the profile photo directly above the name */
+.hero-with-background .hero-copy {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-top: 0;
+  align-items: center;
+  text-align: center;
+}
+.hero-with-background .hero-portrait {
+  position: relative;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  width: min(142px, 22vw);
+  margin: 0 auto 17px;
+  padding: 8px;
+  transform: none;
+}
+.hero-with-background .hero-portrait::before {
+  top: -9px;
+  right: -10px;
+}
+.hero-with-background .hero-role {
+  margin-top: 17px;
+}
+.hero-with-background .hero-socials,
+.hero-with-background .hero-actions {
+  justify-content: center;
+}
+.home-wrap .category-icon {
+  color: var(--accent) !important;
+}
+.home-wrap .category-icon svg {
+  color: var(--accent);
+}
+@media (max-width: 760px) {
+  .hero-with-background .hero-copy {
+    padding-top: 0;
+    padding-bottom: 20px;
+  }
+  .hero-with-background .hero-portrait {
+    width: 116px;
+    margin-bottom: 14px;
+  }
+}
