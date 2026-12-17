@@ -2832,3 +2832,12 @@ canvas {
     height: 34px;
   }
 }
+
+
+/* Gallery owner-only access note */
+.gallery-count {
+  flex: 0 0 auto;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 750;
+}

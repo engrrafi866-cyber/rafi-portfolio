@@ -1,60 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
-const DB_NAME = "rafi-portfolio-gallery";
-const STORE_NAME = "images";
-
-function openGalleryDb() {
-  if (typeof window === "undefined" || !window.indexedDB) {
-    return Promise.reject(new Error("Browser storage is not available."));
-  }
-
-  return new Promise((resolve, reject) => {
-    const request = window.indexedDB.open(DB_NAME, 1);
-    request.onupgradeneeded = () => {
-      const database = request.result;
-      if (!database.objectStoreNames.contains(STORE_NAME)) {
-        database.createObjectStore(STORE_NAME, { keyPath: "id" });
-      }
-    };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error || new Error("Could not open gallery storage."));
-  });
-}
-
-function getGalleryRecords() {
-  return openGalleryDb().then((database) => new Promise((resolve, reject) => {
-    const request = database.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME).getAll();
-    request.onsuccess = () => {
-      database.close();
-      resolve(request.result.sort((a, b) => b.createdAt - a.createdAt));
-    };
-    request.onerror = () => {
-      database.close();
-      reject(request.error || new Error("Could not read gallery photos."));
-    };
-  }));
-}
+const assetPrefix = process.env.GITHUB_PAGES === "true" ? (process.env.PAGES_BASE_PATH || "/rafi-portfolio") : "";
+const manifestPath = assetPrefix + "/gallery/gallery-manifest.json";
 
 export default function GalleryCarousel() {
   const [slides, setSlides] = useState([]);
   const [active, setActive] = useState(0);
   const [ready, setReady] = useState(false);
-  const objectUrls = useRef(new Set());
 
   useEffect(() => {
     let mounted = true;
-
-    getGalleryRecords()
+    fetch(manifestPath)
+      .then((response) => response.ok ? response.json() : [])
       .then((records) => {
         if (!mounted) return;
-        setSlides(records.map((record) => {
-          const src = URL.createObjectURL(record.blob);
-          objectUrls.current.add(src);
-          return { ...record, src };
-        }));
+        setSlides(records);
         setReady(true);
       })
       .catch(() => {
@@ -63,8 +26,6 @@ export default function GalleryCarousel() {
 
     return () => {
       mounted = false;
-      objectUrls.current.forEach((source) => URL.revokeObjectURL(source));
-      objectUrls.current.clear();
     };
   }, []);
 
@@ -88,7 +49,7 @@ export default function GalleryCarousel() {
         <div>
           <p className="eyebrow">Gallery</p>
           <h2 id="home-gallery-title">Photos, one by one</h2>
-          <p>Uploaded gallery photos appear here in a smooth automatic slideshow.</p>
+          <p>Selected photos appear here in a smooth automatic slideshow.</p>
         </div>
         <Link className="text-link" href="/gallery/">Open Gallery</Link>
       </div>
@@ -97,16 +58,15 @@ export default function GalleryCarousel() {
         <div className="home-gallery-empty">Loading gallery photos…</div>
       ) : !current ? (
         <div className="home-gallery-empty">
-          <strong>Add photos to start the slideshow</strong>
-          <span>Open Gallery and choose one or more photos.</span>
-          <Link className="button button-secondary" href="/gallery/">Add photos</Link>
+          <strong>Gallery photos are being prepared</strong>
+          <span>Check back soon for the next photo set.</span>
         </div>
       ) : (
         <div className="home-gallery-window" aria-live="polite">
-          <figure className="home-gallery-slide" key={current.id}>
-            <img src={current.src} alt={current.name} />
+          <figure className="home-gallery-slide" key={current.file}>
+            <img src={assetPrefix + "/gallery/" + encodeURIComponent(current.file)} alt={current.alt || current.title} />
             <figcaption>
-              <span>{current.name}</span>
+              <span>{current.title}</span>
               <small>{active + 1} / {slides.length}</small>
             </figcaption>
           </figure>
@@ -119,7 +79,7 @@ export default function GalleryCarousel() {
                   <button
                     className={index === active ? "is-active" : ""}
                     type="button"
-                    key={slide.id}
+                    key={slide.file}
                     onClick={() => setActive(index)}
                     aria-label={"Show photo " + (index + 1)}
                     aria-current={index === active ? "true" : undefined}

@@ -11,7 +11,7 @@ export default function GalleryPage() {
     <PageLayout
       eyebrow="Gallery"
       title="Photo gallery"
-      intro="Add your photos here. Each image is resized and compressed with high quality so the file stays small while the picture remains clear."
+      intro="This owner-managed gallery shows selected photos. Public visitors cannot upload files; new photos are added securely by the site owner through the project repository."
     >
       <GalleryUploader />
     </PageLayout>
