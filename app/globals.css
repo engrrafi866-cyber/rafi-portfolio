@@ -3435,3 +3435,98 @@ body {
 .footer-bottom a {
   color: #fff !important;
 }
+
+
+/* Homepage hero background slideshow: image behind, portfolio information above */
+.hero-with-background {
+  display: block;
+  min-height: clamp(430px, 56vw, 640px);
+  padding: clamp(48px, 8vw, 104px) clamp(24px, 6vw, 82px);
+  overflow: hidden;
+  border-color: rgba(255, 255, 255, .2);
+  background: #171719;
+  isolation: isolate;
+}
+.hero-with-background::after {
+  z-index: -1;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: linear-gradient(90deg, rgba(16, 16, 17, .94) 0%, rgba(16, 16, 17, .76) 48%, rgba(16, 16, 17, .34) 100%);
+}
+.hero-background-layer,
+.hero-background-shade {
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  overflow: hidden;
+}
+.hero-background-image {
+  position: absolute;
+  inset: -2%;
+  display: block;
+  width: 104%;
+  height: 104%;
+  object-fit: cover;
+  object-position: center 32%;
+  opacity: 0;
+  transform: scale(1.035);
+  transition: opacity 1.1s ease, transform 6s ease;
+}
+.hero-background-image.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+.hero-background-shade {
+  z-index: -2;
+  background:
+    linear-gradient(90deg, rgba(16, 16, 17, .92) 0%, rgba(16, 16, 17, .72) 54%, rgba(16, 16, 17, .38) 100%),
+    linear-gradient(0deg, rgba(16, 16, 17, .44), transparent 42%, rgba(16, 16, 17, .34));
+}
+.hero-with-background .hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+}
+.hero-with-background .hero h1,
+.hero-with-background .hero-role,
+.hero-with-background .hero-socials,
+.hero-with-background .hero-actions {
+  position: relative;
+}
+.hero-background-progress {
+  position: absolute;
+  z-index: 3;
+  right: clamp(18px, 3vw, 34px);
+  bottom: 20px;
+  display: flex;
+  gap: 7px;
+}
+.hero-background-progress span {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .58);
+  transition: width .25s ease, background .25s ease;
+}
+.hero-background-progress span.is-active {
+  width: 24px;
+  background: var(--accent);
+}
+@media (max-width: 760px) {
+  .hero-with-background {
+    min-height: 470px;
+    padding: 42px 22px 58px;
+  }
+  .hero-background-image {
+    object-position: 58% 28%;
+  }
+  .hero-background-shade {
+    background:
+      linear-gradient(180deg, rgba(16, 16, 17, .78) 0%, rgba(16, 16, 17, .84) 70%, rgba(16, 16, 17, .95) 100%);
+  }
+  .hero-with-background .hero-copy {
+    max-width: none;
+  }
+}

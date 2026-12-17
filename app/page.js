@@ -1,9 +1,9 @@
 import Link from "next/link";
-import Image from "next/image";
 import SocialLinks from "../components/SocialLinks";
 import HoverDetails from "../components/HoverDetails";
 import WhatsAppIcon from "../components/WhatsAppIcon";
 import GalleryCarousel from "../components/GalleryCarousel";
+import HeroBackground from "../components/HeroBackground";
 
 export const metadata = {
   title: "Rafi Ahammed Ullas | Portfolio",
@@ -96,7 +96,7 @@ function Category({ icon, label, title, teaser, children, className = "" }) {
 export default function HomePage() {
   return (
     <div className="home-wrap">
-      <section className="hero" aria-labelledby="hero-title">
+      <HeroBackground>
         <div className="hero-copy">
           <p className="eyebrow">Personal portfolio · Rajshahi, Bangladesh</p>
           <h1 id="hero-title">Rafi Ahammed Ullas</h1>
@@ -107,20 +107,7 @@ export default function HomePage() {
             <a className="button button-secondary" href="mailto:engrrafi866@gmail.com">Email me</a>
           </div>
         </div>
-        <figure className="hero-portrait">
-          <div className="hero-portrait-frame">
-            <Image
-              className="hero-profile-photo"
-              src={`${assetPrefix}/cv-profile-photo.jpg`}
-              alt="Rafi Ahammed Ullas"
-              width={520}
-              height={650}
-              priority
-              quality={88}
-            />
-          </div>
-        </figure>
-      </section>
+      </HeroBackground>
 
 
       <section className="section-block portfolio-explorer" aria-label="Portfolio categories">
