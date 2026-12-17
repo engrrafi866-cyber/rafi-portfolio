@@ -3530,3 +3530,30 @@ body {
     max-width: none;
   }
 }
+
+
+/* Keep the full hero photo inside the measured hero area without cropping */
+.hero-background-layer {
+  background: #171719;
+}
+.hero-background-image {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 82% center;
+  transform: scale(.96);
+  background: #171719;
+}
+.hero-background-image.is-active {
+  transform: scale(1);
+}
+@media (max-width: 760px) {
+  .hero-background-image {
+    object-position: center center;
+    transform: scale(.94);
+  }
+  .hero-background-image.is-active {
+    transform: scale(1);
+  }
+}
