@@ -15,8 +15,9 @@ concurrency:
 
 jobs:
   deploy:
-    name: Build static site and deploy over FTPS
+    name: Build static site and deploy to InfinityFree
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -47,15 +48,38 @@ jobs:
             echo "::notice::Add INFINITYFREE_FTP_USERNAME and INFINITYFREE_FTP_PASSWORD in repository Actions secrets to enable the InfinityFree upload."
           fi
 
-      - name: Upload static export to InfinityFree
+      - name: Upload static export over FTPS
+        id: ftps-upload
         if: steps.ftp-secrets.outputs.configured == 'true'
+        continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ftpupload.net
           port: 21
           protocol: ftps
-          security: strict
+          security: loose
+          timeout: 120000
           username: ${{ secrets.INFINITYFREE_FTP_USERNAME }}
           password: ${{ secrets.INFINITYFREE_FTP_PASSWORD }}
           local-dir: ./out/
           server-dir: /htdocs/
+
+      - name: Upload static export over FTP fallback
+        id: ftp-upload
+        if: steps.ftp-secrets.outputs.configured == 'true' && steps.ftps-upload.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ftpupload.net
+          port: 21
+          protocol: ftp
+          timeout: 120000
+          username: ${{ secrets.INFINITYFREE_FTP_USERNAME }}
+          password: ${{ secrets.INFINITYFREE_FTP_PASSWORD }}
+          local-dir: ./out/
+          server-dir: /htdocs/
+
+      - name: Fail if both upload methods failed
+        if: steps.ftp-secrets.outputs.configured == 'true' && steps.ftps-upload.outcome == 'failure' && steps.ftp-upload.outcome == 'failure'
+        run: |
+          echo "InfinityFree upload failed over both FTPS and FTP."
+          exit 1
