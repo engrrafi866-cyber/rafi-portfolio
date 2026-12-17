@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const DB_NAME = "rafi-portfolio-gallery";
 const STORE_NAME = "images";
@@ -165,8 +165,20 @@ function makeId() {
 export default function GalleryUploader() {
   const [images, setImages] = useState([]);
   const [busy, setBusy] = useState(false);
+  const objectUrls = useRef(new Set());
   const [message, setMessage] = useState("");
   const [storageError, setStorageError] = useState("");
+
+  function createObjectUrl(blob) {
+    const source = URL.createObjectURL(blob);
+    objectUrls.current.add(source);
+    return source;
+  }
+
+  function revokeObjectUrl(source) {
+    URL.revokeObjectURL(source);
+    objectUrls.current.delete(source);
+  }
 
   useEffect(() => {
     let active = true;
@@ -174,7 +186,7 @@ export default function GalleryUploader() {
     getStoredImages()
       .then((records) => {
         if (!active) return;
-        setImages(records.map((record) => ({ ...record, src: URL.createObjectURL(record.blob) })));
+        setImages(records.map((record) => ({ ...record, src: createObjectUrl(record.blob) })));
       })
       .catch((error) => {
         if (active) setStorageError(error.message);
@@ -182,14 +194,10 @@ export default function GalleryUploader() {
 
     return () => {
       active = false;
+      objectUrls.current.forEach((source) => URL.revokeObjectURL(source));
+      objectUrls.current.clear();
     };
   }, []);
-
-  useEffect(() => {
-    return () => {
-      images.forEach((image) => URL.revokeObjectURL(image.src));
-    };
-  }, [images]);
 
   async function handleUpload(event) {
     const files = Array.from(event.target.files || []).filter((file) => file.type.startsWith("image/"));
@@ -216,7 +224,7 @@ export default function GalleryUploader() {
         };
 
         await saveStoredImage(record);
-        added.push({ ...record, src: URL.createObjectURL(record.blob) });
+        added.push({ ...record, src: createObjectUrl(record.blob) });
       }
 
       setImages((current) => [...added, ...current]);
@@ -231,7 +239,7 @@ export default function GalleryUploader() {
   async function handleDelete(image) {
     try {
       await removeStoredImage(image.id);
-      URL.revokeObjectURL(image.src);
+      revokeObjectUrl(image.src);
       setImages((current) => current.filter((item) => item.id !== image.id));
     } catch (error) {
       setMessage(error.message || "The photo could not be removed.");
@@ -243,7 +251,7 @@ export default function GalleryUploader() {
 
     try {
       await clearStoredImages();
-      images.forEach((image) => URL.revokeObjectURL(image.src));
+      images.forEach((image) => revokeObjectUrl(image.src));
       setImages([]);
       setMessage("Gallery cleared.");
     } catch (error) {
