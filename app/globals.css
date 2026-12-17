@@ -3758,3 +3758,14 @@ body {
     gap: 4px 16px;
   }
 }
+
+
+/* Keep photo captions out of the hero and keep the lower image edge clean */
+.hero-with-background .hero-portrait figcaption {
+  display: none;
+}
+.hero-with-background .hero-background-shade {
+  background:
+    linear-gradient(90deg, rgba(16, 16, 17, .62) 0%, rgba(16, 16, 17, .34) 52%, rgba(16, 16, 17, .14) 100%),
+    linear-gradient(0deg, rgba(16, 16, 17, .78) 0%, rgba(16, 16, 17, .28) 22%, rgba(16, 16, 17, .06) 54%, rgba(16, 16, 17, .14) 100%);
+}
