@@ -3599,3 +3599,34 @@ body {
     transform: translateX(50%);
   }
 }
+
+
+/* Move the restored profile photo to the upper-left of the hero */
+.hero-with-background .hero-copy {
+  max-width: 760px;
+  padding-top: 126px;
+}
+.hero-with-background .hero-portrait {
+  top: clamp(22px, 4vw, 46px);
+  right: auto;
+  left: clamp(24px, 4vw, 54px);
+  bottom: auto;
+  width: min(154px, 18vw);
+}
+.hero-with-background .hero-portrait::before {
+  top: -9px;
+  right: -10px;
+}
+@media (max-width: 760px) {
+  .hero-with-background .hero-copy {
+    padding-top: 148px;
+    padding-bottom: 28px;
+  }
+  .hero-with-background .hero-portrait {
+    top: 20px;
+    right: auto;
+    left: 22px;
+    width: 124px;
+    transform: none;
+  }
+}

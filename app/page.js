@@ -3,7 +3,6 @@ import Image from "next/image";
 import SocialLinks from "../components/SocialLinks";
 import HoverDetails from "../components/HoverDetails";
 import WhatsAppIcon from "../components/WhatsAppIcon";
-import GalleryCarousel from "../components/GalleryCarousel";
 import HeroBackground from "../components/HeroBackground";
 
 export const metadata = {
@@ -189,8 +188,6 @@ export default function HomePage() {
           </Category>
         </div>
       </section>
-
-      <GalleryCarousel />
     </div>
   );
 }
