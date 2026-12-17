@@ -11,13 +11,13 @@ permissions:
 
 concurrency:
   group: infinityfree-production
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
     name: Build static site and deploy to InfinityFree
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Check out source
         uses: actions/checkout@v4
