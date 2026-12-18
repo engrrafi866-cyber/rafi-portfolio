@@ -4433,3 +4433,104 @@ body {
     bottom: 18px !important;
   }
 }
+
+/* Hero profile order: portrait above the name, single-row socials and actions */
+.hero-with-background .hero-portrait {
+  display: block !important;
+  width: clamp(82px, 9vw, 112px) !important;
+  margin: 0 0 18px !important;
+  padding: 6px !important;
+  align-self: flex-start !important;
+  border: 1px solid rgba(255, 106, 50, .68) !important;
+  border-radius: 20px !important;
+  background: rgba(20, 19, 21, .76) !important;
+}
+.hero-with-background .hero-portrait-frame,
+.hero-with-background .hero-profile-photo {
+  border-radius: 14px !important;
+}
+.hero-with-background .hero-profile-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero-with-background .hero-copy h1 {
+  white-space: nowrap;
+}
+.hero-with-background .hero-socials {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: clamp(7px, 1.2vw, 12px) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+}
+.hero-with-background .hero-socials .social-link {
+  flex: 0 0 auto !important;
+  width: 42px !important;
+  min-width: 42px !important;
+  min-height: 42px !important;
+  padding: 0 !important;
+  justify-content: center !important;
+}
+.hero-with-background .hero-socials .social-link > span:last-child {
+  display: none !important;
+}
+.hero-with-background .hero-socials .social-icon,
+.hero-with-background .hero-socials .social-icon-facebook,
+.hero-with-background .hero-socials .social-icon-linkedin,
+.hero-with-background .hero-socials .social-icon-behance,
+.hero-with-background .hero-socials .social-icon-email,
+.hero-with-background .hero-socials .social-icon-youtube,
+.hero-with-background .hero-socials .social-icon-whatsapp {
+  width: 25px !important;
+  height: 25px !important;
+}
+.hero-with-background .hero-actions {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+.hero-with-background .hero-actions .button {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+}
+@media (max-width: 760px) {
+  .hero-with-background .hero-copy h1 {
+    white-space: normal;
+  }
+  .hero-with-background .hero-portrait {
+    width: 82px !important;
+    margin-bottom: 14px !important;
+  }
+  .hero-with-background .hero-socials {
+    gap: 5px !important;
+  }
+  .hero-with-background .hero-socials .social-link {
+    width: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+  }
+  .hero-with-background .hero-socials .social-icon,
+  .hero-with-background .hero-socials .social-icon-facebook,
+  .hero-with-background .hero-socials .social-icon-linkedin,
+  .hero-with-background .hero-socials .social-icon-behance,
+  .hero-with-background .hero-socials .social-icon-email,
+  .hero-with-background .hero-socials .social-icon-youtube,
+  .hero-with-background .hero-socials .social-icon-whatsapp {
+    width: 22px !important;
+    height: 22px !important;
+  }
+  .hero-with-background .hero-actions {
+    gap: 8px !important;
+  }
+  .hero-with-background .hero-actions .button {
+    padding-inline: 14px !important;
+    font-size: .9rem !important;
+  }
+}
