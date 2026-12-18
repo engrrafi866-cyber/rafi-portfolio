@@ -113,6 +113,11 @@ export default function HomePage() {
           </figure>
           <h1 id="hero-title">Rafi Ahammed Ullas</h1>
           <p className="hero-role">Computer Operator <span>·</span> CSE Student</p>
+          <div className="hero-details" aria-label="Profile details">
+            <p><span className="hero-detail-icon" aria-hidden="true"><CategoryIcon icon="about" /></span><span>Computer Operator</span></p>
+            <p><span className="hero-detail-icon" aria-hidden="true"><CategoryIcon icon="education" /></span><span>CSE Student · Department of CSE</span></p>
+            <p><span className="hero-detail-icon" aria-hidden="true"><CategoryIcon icon="skills" /></span><span>North Bengal International University (NBIU)</span></p>
+          </div>
           <SocialLinks className="hero-socials" />
           <div className="hero-actions">
             <Link className="button button-primary" href="/cv-resume/">View my CV</Link>

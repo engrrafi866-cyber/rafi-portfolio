@@ -4858,3 +4858,235 @@ a:hover {
     min-height: 184px !important;
   }
 }
+
+/* Gallery hero layout matching the supplied reference */
+.hero-with-background {
+  grid-template-columns: minmax(310px, .72fr) minmax(0, 1.28fr) !important;
+  min-height: clamp(620px, 52vw, 780px) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: 22px !important;
+}
+.hero-with-background .hero-copy {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  align-self: stretch !important;
+  justify-content: center !important;
+  max-width: none !important;
+  padding: clamp(42px, 5vw, 78px) clamp(26px, 4vw, 68px) !important;
+  text-align: left !important;
+  align-items: flex-start !important;
+}
+.hero-with-background .hero-portrait {
+  width: clamp(150px, 16vw, 232px) !important;
+  height: auto !important;
+  aspect-ratio: 1 !important;
+  margin: 0 0 28px !important;
+  padding: 8px !important;
+  border-radius: 50% !important;
+}
+.hero-with-background .hero-portrait-frame,
+.hero-with-background .hero-profile-photo {
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: 1 !important;
+  border-radius: 50% !important;
+}
+.hero-with-background .hero-profile-photo {
+  object-fit: cover !important;
+  object-position: 50% 22% !important;
+}
+.hero-with-background .hero-copy h1 {
+  max-width: none !important;
+  margin: 0 !important;
+  font-size: clamp(2rem, 3.2vw, 3.25rem) !important;
+  line-height: 1.06 !important;
+  white-space: nowrap !important;
+}
+.hero-with-background .hero-role {
+  display: none !important;
+}
+.hero-details {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  margin: 27px 0 0;
+}
+.hero-details p {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 11px;
+  margin: 0;
+  color: #b9c3df;
+  font-size: clamp(.88rem, 1.2vw, 1.08rem);
+  line-height: 1.4;
+}
+.hero-detail-icon {
+  display: inline-grid;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: #8b7cf6;
+}
+.hero-detail-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.hero-with-background .hero-socials {
+  margin-top: 30px !important;
+  width: 100% !important;
+  gap: 9px !important;
+}
+.hero-with-background .hero-socials .social-link {
+  width: 46px !important;
+  min-width: 46px !important;
+  min-height: 46px !important;
+  border-radius: 50% !important;
+}
+.hero-with-background .hero-actions {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  width: min(270px, 100%) !important;
+  gap: 12px !important;
+  margin-top: 28px !important;
+}
+.hero-with-background .hero-actions .button {
+  width: 100% !important;
+  min-height: 50px !important;
+}
+.hero-with-background .hero-background-layer.hero-media {
+  position: relative !important;
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  min-height: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  border-left: 1px solid #263a79 !important;
+  background:
+    radial-gradient(circle at 54% 50%, rgba(91, 80, 230, .25), transparent 24rem),
+    #0a1532 !important;
+}
+.hero-with-background .hero-media-card.hero-media-primary {
+  inset: 46px 8% 38px !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(110, 129, 202, .45) !important;
+  border-radius: 18px !important;
+  background: #0d1938 !important;
+}
+.hero-with-background .hero-media-card .hero-background-image {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #0d1938 !important;
+  filter: brightness(1) saturate(1.05) contrast(1.02) !important;
+  transform: none !important;
+}
+.hero-with-background .hero-media::after {
+  background: linear-gradient(90deg, rgba(10,21,50,.2), transparent 30%, transparent 74%, rgba(10,21,50,.18)) !important;
+}
+.hero-gallery-count {
+  position: absolute;
+  z-index: 5;
+  top: 24px;
+  right: 28px;
+  padding: 10px 16px;
+  border: 1px solid rgba(139, 156, 215, .48);
+  border-radius: 999px;
+  background: rgba(20, 33, 70, .88);
+  color: #dbe3ff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.hero-gallery-arrow {
+  position: absolute;
+  z-index: 6;
+  top: 50%;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(139, 156, 215, .6);
+  border-radius: 50%;
+  background: rgba(24, 39, 83, .86);
+  color: #dbe3ff;
+  cursor: pointer;
+  font-size: 32px;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+.hero-gallery-arrow:hover,
+.hero-gallery-arrow:focus-visible {
+  border-color: #a78bfa;
+  background: #8b5cf6;
+  color: #070d25;
+}
+.hero-gallery-prev { left: 18px; }
+.hero-gallery-next { right: 18px; }
+.hero-with-background .hero-background-progress {
+  right: 50% !important;
+  bottom: 54px !important;
+  gap: 7px !important;
+  transform: translateX(50%) !important;
+}
+.hero-with-background .hero-background-progress button {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #65739e;
+  cursor: pointer;
+}
+.hero-with-background .hero-background-progress button.is-active {
+  width: 26px;
+  border-radius: 999px;
+  background: #f0f4ff;
+}
+@media (max-width: 760px) {
+  .hero-with-background {
+    grid-template-columns: 1fr !important;
+    min-height: 0 !important;
+  }
+  .hero-with-background .hero-copy {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    min-height: 620px !important;
+    padding: 38px 24px 42px !important;
+  }
+  .hero-with-background .hero-copy h1 {
+    font-size: clamp(2rem, 10vw, 3rem) !important;
+    white-space: normal !important;
+  }
+  .hero-with-background .hero-portrait {
+    width: 150px !important;
+    margin-bottom: 22px !important;
+  }
+  .hero-with-background .hero-background-layer.hero-media {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    min-height: 520px !important;
+    height: 520px !important;
+    border-top: 1px solid #263a79 !important;
+    border-left: 0 !important;
+  }
+  .hero-with-background .hero-media-card.hero-media-primary {
+    inset: 48px 22px 34px !important;
+  }
+  .hero-gallery-count {
+    top: 17px;
+    right: 18px;
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+  .hero-gallery-prev { left: 10px; }
+  .hero-gallery-next { right: 10px; }
+  .hero-with-background .hero-background-progress {
+    bottom: 20px !important;
+  }
+}

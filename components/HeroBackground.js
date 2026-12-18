@@ -37,22 +37,22 @@ export default function HeroBackground({ children }) {
   }, [slides.length]);
 
   const primary = slides[active] || fallbackSlide;
-  const secondary = slides.length > 1 ? slides[(active + 1) % slides.length] : primary;
+  const goTo = (index) => setActive((index + slides.length) % slides.length);
 
   return (
     <section className="hero hero-with-background" aria-labelledby="hero-title">
-      <div className="hero-background-layer hero-media" aria-hidden="true">
+      <div className="hero-background-layer hero-media">
         <figure className="hero-media-card hero-media-primary">
-          <img className="hero-background-image is-active" src={imagePath(primary)} alt="" />
+          <img className="hero-background-image is-active" src={imagePath(primary)} alt="" aria-hidden="true" />
         </figure>
-        <figure className="hero-media-card hero-media-secondary">
-          <img className="hero-background-image is-active" src={imagePath(secondary)} alt="" />
-        </figure>
+        <div className="hero-gallery-count" aria-live="polite">Photo Gallery · {active + 1} of {slides.length}</div>
+        <button className="hero-gallery-arrow hero-gallery-prev" type="button" onClick={() => goTo(active - 1)} aria-label="Previous gallery photo">‹</button>
+        <button className="hero-gallery-arrow hero-gallery-next" type="button" onClick={() => goTo(active + 1)} aria-label="Next gallery photo">›</button>
       </div>
       <div className="hero-background-shade" aria-hidden="true" />
-      <div className="hero-background-progress" aria-hidden="true">
+      <div className="hero-background-progress" aria-label="Gallery slides">
         {slides.map((slide, index) => (
-          <span key={slide.file} className={index === active ? "is-active" : ""} />
+          <button key={slide.file || index} type="button" className={index === active ? "is-active" : ""} onClick={() => goTo(index)} aria-label={`Show gallery photo ${index + 1}`} />
         ))}
       </div>
       {children}
