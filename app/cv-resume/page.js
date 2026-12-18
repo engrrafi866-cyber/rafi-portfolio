@@ -47,7 +47,10 @@ export default function CvResumePage() {
       <div className="cv-actions">
         <PrintCvButton />
         <a className="button button-secondary cv-pdf-download" href={`${assetPrefix}/rafi-ahammed-ullas-cv.pdf`} download="Rafi-Ahammed-Ullas-CV.pdf">Download CV as PDF</a>
-        <a className="button button-primary cv-ats-download" href={`${assetPrefix}/rafi-ahammed-ullas-ats-cv.pdf`} download="Rafi-Ahammed-Ullas-ATS-CV.pdf">Download ATS CV (PDF)</a>
+        <div className="cv-ats-options">
+          <a className="button button-primary cv-ats-download" href={`${assetPrefix}/rafi-ahammed-ullas-ats-cv.pdf`} download="Rafi-Ahammed-Ullas-ATS-CV.pdf">ATS CV with photo</a>
+          <a className="cv-ats-fallback" href={`${assetPrefix}/rafi-ahammed-ullas-ats-cv-no-photo.pdf`} download="Rafi-Ahammed-Ullas-ATS-CV-No-Photo.pdf" aria-label="Download ATS CV without photo">Without photo</a>
+        </div>
       </div>
       <article className="cv-resume-document">
         <header className="cv-resume-header">
