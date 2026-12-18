@@ -5987,3 +5987,33 @@ a:hover {
     font-size: 9px;
   }
 }
+
+
+/* Smaller portfolio category boxes while keeping labels readable */
+.portfolio-explorer .category-grid-primary {
+  gap: 5px !important;
+}
+.portfolio-explorer .category-card {
+  border-radius: 8px !important;
+}
+.portfolio-explorer .category-card summary,
+.portfolio-explorer .category-card[open] summary {
+  min-height: 58px !important;
+  padding: 23px 6px 6px !important;
+}
+.portfolio-explorer .category-icon {
+  top: 6px;
+  width: 18px;
+  height: 18px;
+}
+.portfolio-explorer .category-icon svg {
+  width: 16px;
+  height: 16px;
+}
+@media (max-width: 560px) {
+  .portfolio-explorer .category-card summary,
+  .portfolio-explorer .category-card[open] summary {
+    min-height: 52px !important;
+    padding-top: 21px !important;
+  }
+}
