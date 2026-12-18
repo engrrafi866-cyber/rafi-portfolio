@@ -36,17 +36,18 @@ export default function HeroBackground({ children }) {
     return () => window.clearInterval(timer);
   }, [slides.length]);
 
+  const primary = slides[active] || fallbackSlide;
+  const secondary = slides.length > 1 ? slides[(active + 1) % slides.length] : primary;
+
   return (
     <section className="hero hero-with-background" aria-labelledby="hero-title">
-      <div className="hero-background-layer" aria-hidden="true">
-        {slides.map((slide, index) => (
-          <img
-            key={slide.file}
-            className={"hero-background-image" + (index === active ? " is-active" : "")}
-            src={imagePath(slide)}
-            alt=""
-          />
-        ))}
+      <div className="hero-background-layer hero-media" aria-hidden="true">
+        <figure className="hero-media-card hero-media-primary">
+          <img className="hero-background-image is-active" src={imagePath(primary)} alt="" />
+        </figure>
+        <figure className="hero-media-card hero-media-secondary">
+          <img className="hero-background-image is-active" src={imagePath(secondary)} alt="" />
+        </figure>
       </div>
       <div className="hero-background-shade" aria-hidden="true" />
       <div className="hero-background-progress" aria-hidden="true">
