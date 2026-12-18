@@ -5753,3 +5753,135 @@ a:hover {
     transform: translateX(-50%);
   }
 }
+
+
+/* Extra compact homepage sizing */
+.identity-gallery-shell {
+  margin: 10px 0 6px;
+  border-radius: 12px;
+}
+.identity-gallery-shell .identity-card {
+  min-height: 390px;
+  gap: 12px;
+  padding: 24px 28px;
+}
+.identity-panel {
+  width: min(100%, 330px);
+}
+.identity-photo {
+  width: clamp(82px, 10vw, 140px);
+  margin-bottom: 7px;
+  padding: 4px;
+}
+.identity-content h1 {
+  font-size: clamp(1.3rem, 2.8vw, 2.15rem);
+}
+.identity-details {
+  gap: 3px;
+  margin-top: 7px;
+}
+.identity-details p {
+  font-size: clamp(.66rem, .95vw, .8rem);
+}
+.identity-detail-icon {
+  width: 17px;
+  height: 17px;
+}
+.identity-detail-icon svg {
+  width: 15px;
+  height: 15px;
+}
+.identity-socials {
+  gap: 4px !important;
+  margin-top: 9px !important;
+}
+.identity-socials .social-link {
+  width: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+}
+.identity-socials .social-icon,
+.identity-socials .social-icon-facebook,
+.identity-socials .social-icon-linkedin,
+.identity-socials .social-icon-behance,
+.identity-socials .social-icon-email,
+.identity-socials .social-icon-youtube,
+.identity-socials .social-icon-whatsapp {
+  width: 15px !important;
+  height: 15px !important;
+}
+.identity-actions {
+  gap: 6px;
+  width: min(100%, 260px);
+  margin-top: 9px;
+}
+.identity-actions .button {
+  min-height: 32px;
+  padding-inline: 8px;
+  font-size: 10px;
+}
+.identity-gallery-arrow {
+  width: 27px;
+  height: 27px;
+  font-size: 21px;
+}
+.identity-gallery-meta {
+  top: 7px;
+  right: 7px;
+  padding: 4px 7px;
+  font-size: 9px;
+}
+.identity-gallery-progress {
+  bottom: 7px;
+}
+.portfolio-explorer {
+  padding-bottom: 10px !important;
+}
+.portfolio-explorer .category-grid-primary {
+  gap: 6px !important;
+}
+.portfolio-explorer .category-card summary,
+.portfolio-explorer .category-card[open] summary {
+  min-height: 78px !important;
+  padding: 34px 9px 9px !important;
+}
+.portfolio-explorer .category-icon {
+  top: 9px;
+  width: 21px;
+  height: 21px;
+}
+.portfolio-explorer .category-icon svg {
+  width: 19px;
+  height: 19px;
+}
+@media (max-width: 760px) {
+  .identity-gallery-shell .identity-card {
+    min-height: 0;
+    gap: 8px;
+    padding: 18px 12px 20px;
+  }
+  .identity-panel {
+    width: min(100%, 300px);
+  }
+}
+@media (max-width: 560px) {
+  .identity-photo {
+    width: 76px;
+    margin-bottom: 6px;
+  }
+  .identity-content h1 {
+    font-size: clamp(1.18rem, 6.5vw, 1.7rem);
+  }
+  .identity-details p {
+    font-size: .62rem;
+  }
+  .identity-actions .button {
+    min-height: 30px;
+    font-size: 9px;
+  }
+  .portfolio-explorer .category-card summary,
+  .portfolio-explorer .category-card[open] summary {
+    min-height: 68px !important;
+    padding: 30px 8px 8px !important;
+  }
+}
