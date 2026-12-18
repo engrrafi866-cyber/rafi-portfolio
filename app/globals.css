@@ -5090,3 +5090,91 @@ a:hover {
     bottom: 20px !important;
   }
 }
+
+/* Keep the profile panel stable at intermediate desktop widths */
+.hero-with-background .hero-copy {
+  min-width: 0 !important;
+  overflow: visible !important;
+}
+.hero-with-background .hero-copy > * {
+  position: static !important;
+  min-width: 0 !important;
+}
+.hero-with-background .hero-copy h1 {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+.hero-details,
+.hero-details p,
+.hero-details p > span:last-child {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.hero-details p > span:last-child {
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+.hero-with-background .hero-socials {
+  position: static !important;
+  flex: 0 0 auto !important;
+  max-width: 100% !important;
+}
+.hero-with-background .hero-actions {
+  position: static !important;
+  flex: 0 0 auto !important;
+}
+@media (min-width: 901px) and (max-width: 1150px) {
+  .hero-with-background {
+    grid-template-columns: minmax(400px, .94fr) minmax(0, 1.06fr) !important;
+  }
+  .hero-with-background .hero-copy {
+    padding: 42px 30px !important;
+  }
+  .hero-with-background .hero-copy h1 {
+    font-size: clamp(2rem, 3.45vw, 2.85rem) !important;
+  }
+  .hero-with-background .hero-portrait {
+    width: 150px !important;
+    margin-bottom: 20px !important;
+  }
+  .hero-details {
+    gap: 8px !important;
+    margin-top: 18px !important;
+  }
+  .hero-details p {
+    font-size: .95rem !important;
+  }
+  .hero-with-background .hero-socials {
+    gap: 6px !important;
+    margin-top: 20px !important;
+  }
+  .hero-with-background .hero-socials .social-link {
+    width: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+  }
+  .hero-with-background .hero-actions {
+    margin-top: 20px !important;
+  }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .hero-with-background {
+    grid-template-columns: 1fr !important;
+  }
+  .hero-with-background .hero-copy {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    min-height: 610px !important;
+    padding: 48px 34px !important;
+  }
+  .hero-with-background .hero-background-layer.hero-media {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    min-height: 540px !important;
+    height: 540px !important;
+    border-top: 1px solid #263a79 !important;
+    border-left: 0 !important;
+  }
+}
