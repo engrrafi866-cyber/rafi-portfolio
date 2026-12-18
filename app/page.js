@@ -101,6 +101,7 @@ export default function HomePage() {
       <IdentityGallery>
       <section className="identity-hero" aria-labelledby="identity-title">
         <div className="identity-card">
+          <div className="identity-panel">
           <figure className="identity-photo">
             <Image
               src={`${assetPrefix}/cv-profile-photo.jpg`}
@@ -124,6 +125,7 @@ export default function HomePage() {
               <a className="button button-secondary" href="mailto:engrrafi866@gmail.com">Email me</a>
             </div>
           </div>
+        </div>
         </div>
       </section>
       </IdentityGallery>

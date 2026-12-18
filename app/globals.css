@@ -5657,3 +5657,99 @@ a:hover {
     padding: 38px 10px 10px !important;
   }
 }
+
+
+/* Split identity layout: content left, dark gallery image right */
+.identity-gallery-shell {
+  margin: 16px 0 12px;
+  border-color: rgba(109, 93, 231, .5);
+  border-radius: 18px;
+  background: #07102a;
+}
+.identity-gallery-bg {
+  inset: 12px 12px 12px 50%;
+  z-index: -3;
+  border-radius: 16px;
+}
+.identity-gallery-overlay {
+  z-index: -2;
+  background:
+    linear-gradient(90deg, rgba(7, 14, 38, .98) 0%, rgba(7, 14, 38, .84) 34%, rgba(7, 14, 38, .22) 72%, rgba(7, 14, 38, .38) 100%),
+    linear-gradient(0deg, rgba(7, 14, 38, .42), rgba(7, 14, 38, .2));
+}
+.identity-gallery-shell .identity-hero {
+  min-height: 0;
+}
+.identity-gallery-shell .identity-card {
+  display: grid;
+  grid-template-columns: minmax(270px, .78fr) minmax(0, 1.22fr);
+  align-items: center;
+  min-height: 560px;
+  gap: 20px;
+  padding: 38px 42px;
+  background: transparent;
+  backdrop-filter: none;
+  text-align: left;
+}
+.identity-panel {
+  display: flex;
+  width: min(100%, 390px);
+  flex-direction: column;
+  align-items: center;
+  justify-self: start;
+  text-align: center;
+}
+.identity-panel .identity-content {
+  width: 100%;
+}
+.identity-panel .identity-details p {
+  justify-content: center;
+}
+.identity-panel .identity-actions {
+  width: min(100%, 320px);
+}
+.identity-gallery-arrow-prev {
+  left: calc(50% + 12px);
+}
+.identity-gallery-arrow-next {
+  right: 12px;
+}
+.identity-gallery-progress {
+  left: 75%;
+  right: auto;
+  transform: translateX(-50%);
+}
+@media (max-width: 760px) {
+  .identity-gallery-shell {
+    border-radius: 14px;
+  }
+  .identity-gallery-bg {
+    inset: 8px;
+    border-radius: 12px;
+  }
+  .identity-gallery-overlay {
+    background:
+      linear-gradient(90deg, rgba(7, 14, 38, .9), rgba(7, 14, 38, .46)),
+      linear-gradient(0deg, rgba(7, 14, 38, .5), rgba(7, 14, 38, .32));
+  }
+  .identity-gallery-shell .identity-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 10px;
+    padding: 28px 18px 30px;
+  }
+  .identity-panel {
+    width: min(100%, 390px);
+    justify-self: center;
+  }
+  .identity-gallery-arrow-prev {
+    left: 8px;
+  }
+  .identity-gallery-arrow-next {
+    right: 8px;
+  }
+  .identity-gallery-progress {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
