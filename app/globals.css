@@ -6017,3 +6017,30 @@ a:hover {
     padding-top: 21px !important;
   }
 }
+
+
+/* Equal icon frames and centered, undistorted SVGs on the home card. */
+.home-wrap .identity-socials .social-link {
+  display: inline-grid !important;
+  place-items: center;
+  height: 28px;
+  line-height: 0;
+}
+.home-wrap .identity-socials .social-link .social-icon {
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  margin: 0;
+}
+.home-wrap .identity-socials .social-link svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+}
+.home-wrap .identity-socials .social-link:hover .social-icon {
+  transform: none;
+}
+.home-wrap .identity-socials .social-link:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 2px;
+}

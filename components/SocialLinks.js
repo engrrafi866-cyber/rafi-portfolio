@@ -1,4 +1,4 @@
-function SocialIcon({ name }) {
+export function SocialIcon({ name }) {
   const common = {
     viewBox: "0 0 24 24",
     width: 17,
@@ -17,7 +17,7 @@ function SocialIcon({ name }) {
   }
 
   if (name === "behance") {
-    return <svg {...common}><text x="1.5" y="16.8" fill="currentColor" fontFamily="Arial, sans-serif" fontSize="14" fontWeight="800" letterSpacing="-1">Bē</text></svg>;
+    return <svg {...common}><path fill="currentColor" fillRule="evenodd" d="M2 5h5.2c2.6 0 4 1.2 4 3.3 0 1.3-.6 2.3-1.7 2.8 1.6.4 2.5 1.6 2.5 3.3 0 2.5-1.8 3.9-4.6 3.9H2Zm2.7 2.2v3h2.2c1.1 0 1.7-.5 1.7-1.5s-.6-1.5-1.7-1.5Zm0 5.1v3.7h2.5c1.3 0 2-.6 2-1.8s-.7-1.9-2-1.9Z" /><path fill="currentColor" d="M14.8 5.7H21v1.6h-6.2Zm3.1 2.9c2.8 0 4.5 2.1 4.5 5.1v.7h-6.8c.2 1.3 1 2.1 2.5 2.1 1 0 1.7-.4 2-1.1h2.1c-.5 1.9-2 3.1-4.3 3.1-2.8 0-4.7-2-4.7-4.9s1.9-5 4.7-5Zm0 1.9c-1.2 0-1.9.6-2.2 2h4.3c-.1-1.2-.9-2-2.1-2Z" /></svg>;
   }
 
   if (name === "email") {
@@ -25,7 +25,7 @@ function SocialIcon({ name }) {
   }
 
   if (name === "youtube") {
-    return <svg {...common} width="19" height="17"><path fill="currentColor" d="M21.6 7.1a2.8 2.8 0 0 0-2-2C17.9 4.6 12 4.6 12 4.6s-5.9 0-7.6.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.9 2.8 2.8 0 0 0 2 2c1.7.5 7.6.5 7.6.5s5.9 0 7.6-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.9Z" /><path fill="white" d="m10 9 5.2 3-5.2 3z" /></svg>;
+    return <svg {...common}><path fill="currentColor" fillRule="evenodd" d="M21.6 7.1a2.8 2.8 0 0 0-2-2C17.9 4.6 12 4.6 12 4.6s-5.9 0-7.6.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.9 2.8 2.8 0 0 0 2 2c1.7.5 7.6.5 7.6.5s5.9 0 7.6-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.9ZM10 9v6l5.2-3Z" /></svg>;
   }
 
   if (name === "whatsapp") {
