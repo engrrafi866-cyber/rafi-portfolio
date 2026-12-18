@@ -5336,3 +5336,114 @@ a:hover {
     width: min(100%, 290px);
   }
 }
+
+/* Gallery background behind the identity card */
+.identity-gallery-shell {
+  position: relative;
+  isolation: isolate;
+  margin: 28px 0 18px;
+  overflow: hidden;
+  border: 1px solid #2d4387;
+  border-radius: 24px;
+  background: #091432;
+  box-shadow: 0 24px 66px rgba(1, 5, 24, .42);
+}
+.identity-gallery-bg,
+.identity-gallery-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.identity-gallery-bg {
+  z-index: -3;
+  overflow: hidden;
+}
+.identity-gallery-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 560px;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(.62) saturate(.9) contrast(1.04);
+  animation: identity-gallery-fade 1.1s ease both;
+}
+@keyframes identity-gallery-fade {
+  from { opacity: 0; transform: scale(1.035); }
+  to { opacity: 1; transform: scale(1); }
+}
+.identity-gallery-overlay {
+  z-index: -2;
+  background:
+    linear-gradient(90deg, rgba(7, 14, 38, .95) 0%, rgba(7, 14, 38, .72) 48%, rgba(7, 14, 38, .42) 100%),
+    linear-gradient(0deg, rgba(7, 14, 38, .86), rgba(7, 14, 38, .3));
+}
+.identity-gallery-shell .identity-hero {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.identity-gallery-shell .identity-card {
+  min-height: 560px;
+  background: rgba(8, 18, 46, .62);
+  backdrop-filter: blur(4px);
+}
+.identity-gallery-meta {
+  position: absolute;
+  z-index: 4;
+  top: 18px;
+  right: 20px;
+  padding: 8px 13px;
+  border: 1px solid rgba(167, 183, 232, .48);
+  border-radius: 999px;
+  background: rgba(20, 34, 73, .84);
+  color: #dce4ff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.identity-gallery-progress {
+  position: absolute;
+  z-index: 4;
+  right: 50%;
+  bottom: 18px;
+  display: flex;
+  gap: 6px;
+  transform: translateX(50%);
+}
+.identity-gallery-progress span {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #6b78a4;
+}
+.identity-gallery-progress span.is-active {
+  width: 24px;
+  background: #a78bfa;
+}
+.identity-photo {
+  overflow: hidden;
+  border-radius: 50% !important;
+  background: #0a1535 !important;
+  box-shadow: 0 0 0 8px rgba(139, 92, 246, .08), 0 0 0 2px rgba(167, 139, 250, .58), 0 18px 46px rgba(1, 5, 24, .48) !important;
+}
+@media (max-width: 560px) {
+  .identity-gallery-shell {
+    margin-top: 16px;
+    border-radius: 18px;
+  }
+  .identity-gallery-image {
+    min-height: 620px;
+  }
+  .identity-gallery-shell .identity-card {
+    min-height: 620px;
+  }
+  .identity-gallery-meta {
+    top: 13px;
+    right: 13px;
+    font-size: 11px;
+  }
+}

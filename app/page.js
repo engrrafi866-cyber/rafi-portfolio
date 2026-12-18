@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import SocialLinks from "../components/SocialLinks";
+import IdentityGallery from "../components/IdentityGallery";
 import HoverDetails from "../components/HoverDetails";
 import WhatsAppIcon from "../components/WhatsAppIcon";
 
@@ -97,6 +98,7 @@ export default function HomePage() {
     <div className="home-wrap">
 
 
+      <IdentityGallery>
       <section className="identity-hero" aria-labelledby="identity-title">
         <div className="identity-card">
           <figure className="identity-photo">
