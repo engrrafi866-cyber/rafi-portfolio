@@ -106,6 +106,22 @@
 .cv-resume-document .cv-entry p { margin: 2px 0 0; color: #111; font-size: .93em; }
 .cv-resume-document .cv-entry .cv-meta { font-weight: 650; }
 .cv-entry + .cv-entry { margin-top: 5px; padding-top: 5px; border-top: 1px solid var(--cv-rule); }
+.cv-entry-boxes {
+  display: grid;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cv-entry-boxes > .cv-entry {
+  min-width: 0;
+  margin: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--cv-rule);
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+}
+
 
 @media (max-width: 600px) {
   .cv-resume-page { width: calc(100% - 20px); padding: 14px 0 20px; }
@@ -136,4 +152,6 @@
   .cv-table thead { display: table-header-group; }
   .cv-table tr, .cv-entry, .cv-resume-header { break-inside: avoid; }
   .cv-more { margin-top: 2mm; }
+  .cv-entry-boxes { margin-top: 1mm; gap: 1mm; }
+  .cv-entry-boxes > .cv-entry { padding: 1mm 1.5mm; }
 }

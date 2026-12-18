@@ -84,14 +84,16 @@ export default function CvResumePage() {
         <div className="cv-more">
           <section className="cv-card" aria-labelledby="cv-projects">
             <h2 id="cv-projects">Projects</h2>
-            <div className="cv-entry">
-              <h3>Graphic Design</h3>
-              <p>Selected graphic design work is available in my Behance portfolio: <a href="https://www.behance.net/rafi66" target="_blank" rel="noopener noreferrer">View work on Behance</a>.</p>
-            </div>
-            <div className="cv-entry">
-              <h3>AI Coding in Google Colab</h3>
-              <p>Worked on AI coding in Google Colab during a three-month attachment at BDSET, Hi-Tech Park, Rajshahi, and achieved good results. <a href="https://github.com/engrrafi866-cyber/Project" target="_blank" rel="noopener noreferrer">View project on GitHub</a>.</p>
-            </div>
+            <ul className="cv-entry-boxes" role="list">
+              <li className="cv-entry">
+                <h3>Graphic Design</h3>
+                <p>Selected graphic design work is available in my Behance portfolio: <a href="https://www.behance.net/rafi66" target="_blank" rel="noopener noreferrer">View work on Behance</a>.</p>
+              </li>
+              <li className="cv-entry">
+                <h3>AI Coding in Google Colab</h3>
+                <p>Worked on AI coding in Google Colab during a three-month attachment at BDSET, Hi-Tech Park, Rajshahi, and achieved good results. <a href="https://github.com/engrrafi866-cyber/Project" target="_blank" rel="noopener noreferrer">View project on GitHub</a>.</p>
+              </li>
+            </ul>
           </section>
 
           <section className="cv-card" aria-labelledby="cv-volunteering">
@@ -106,16 +108,18 @@ export default function CvResumePage() {
 
           <section className="cv-card" aria-labelledby="cv-references">
             <h2 id="cv-references">References</h2>
-            <div className="cv-entry">
-              <h3>Abdur Rashid</h3>
-              <p className="cv-meta">Ex-Chief Instructor, Rajshahi Polytechnic Institute</p>
-              <p className="cv-entry-action">Phone: <a href="tel:+8801552498515">+8801552498515</a></p>
-            </div>
-            <div className="cv-entry">
-              <h3>Fazlul Huq</h3>
-              <p className="cv-meta">Instructor, Rajshahi Polytechnic Institute</p>
-              <p className="cv-entry-action">Phone: <a href="tel:+8801913540578">+8801913540578</a></p>
-            </div>
+            <ul className="cv-entry-boxes" role="list">
+              <li className="cv-entry">
+                <h3>Abdur Rashid</h3>
+                <p className="cv-meta">Ex-Chief Instructor, Rajshahi Polytechnic Institute</p>
+                <p className="cv-entry-action">Phone: <a href="tel:+8801552498515">+8801552498515</a></p>
+              </li>
+              <li className="cv-entry">
+                <h3>Fazlul Huq</h3>
+                <p className="cv-meta">Instructor, Rajshahi Polytechnic Institute</p>
+                <p className="cv-entry-action">Phone: <a href="tel:+8801913540578">+8801913540578</a></p>
+              </li>
+            </ul>
           </section>
         </div>
       </article>
