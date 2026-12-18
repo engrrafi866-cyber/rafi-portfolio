@@ -1,9 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
-import SocialLinks from "../components/SocialLinks";
 import HoverDetails from "../components/HoverDetails";
 import WhatsAppIcon from "../components/WhatsAppIcon";
-import HeroBackground from "../components/HeroBackground";
 
 export const metadata = {
   title: "Rafi Ahammed Ullas | Portfolio",
@@ -96,35 +93,6 @@ function Category({ icon, label, title, teaser, children, className = "" }) {
 export default function HomePage() {
   return (
     <div className="home-wrap">
-      <HeroBackground>
-        <div className="hero-copy">
-          <figure className="hero-portrait">
-            <div className="hero-portrait-frame">
-              <Image
-                className="hero-profile-photo"
-                src={`${assetPrefix}/cv-profile-photo.jpg`}
-                alt="Rafi Ahammed Ullas"
-                width={520}
-                height={650}
-                priority
-                quality={88}
-              />
-            </div>
-          </figure>
-          <h1 id="hero-title">Rafi Ahammed Ullas</h1>
-          <p className="hero-role">Computer Operator <span>·</span> CSE Student</p>
-          <div className="hero-details" aria-label="Profile details">
-            <p><span className="hero-detail-icon" aria-hidden="true"><CategoryIcon icon="about" /></span><span>Computer Operator</span></p>
-            <p><span className="hero-detail-icon" aria-hidden="true"><CategoryIcon icon="education" /></span><span>CSE Student · Department of CSE</span></p>
-            <p><span className="hero-detail-icon" aria-hidden="true"><CategoryIcon icon="skills" /></span><span>North Bengal International University (NBIU)</span></p>
-          </div>
-          <SocialLinks className="hero-socials" />
-          <div className="hero-actions">
-            <Link className="button button-primary" href="/cv-resume/">View my CV</Link>
-            <a className="button button-secondary" href="mailto:engrrafi866@gmail.com">Email me</a>
-          </div>
-        </div>
-      </HeroBackground>
 
 
       <section className="section-block portfolio-explorer" aria-label="Portfolio categories">
