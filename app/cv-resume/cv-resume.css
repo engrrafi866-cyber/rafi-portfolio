@@ -12,15 +12,6 @@
   gap: 8px 12px;
 }
 .cv-actions { justify-content: flex-end; margin-bottom: 14px; }
-.cv-ats-options {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  max-width: 100%;
-}
-.cv-ats-fallback { color: var(--ink); font-size: 12px; }
-.cv-ats-fallback:hover { color: var(--accent); }
 .cv-print-hint { margin: 0; color: var(--muted); font-size: 12px; }
 .cv-download-button svg { flex: none; }
 .cv-resume-document {
@@ -35,8 +26,9 @@
   font-size: 14px;
   line-height: 1.4;
 }
-.cv-resume-document a { color: inherit; }
-.cv-resume-document a:hover { text-decoration-color: var(--cv-accent); }
+.cv-resume-document a { color: inherit; text-decoration: none; }
+.cv-resume-document a:hover,
+.cv-resume-document a:focus-visible { color: var(--cv-accent); }
 .cv-resume-document a:focus-visible { outline: 2px solid var(--cv-accent); outline-offset: 3px; }
 .cv-resume-header { padding: 0 0 12px; border-bottom: 2px solid var(--cv-accent); }
 .cv-header-layout { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; }
@@ -61,7 +53,6 @@
   overflow-wrap: anywhere;
   text-decoration: none;
 }
-.cv-contact-item:hover, .cv-social-item:hover { text-decoration: underline; }
 .cv-contact-item svg, .cv-social-item svg { flex: none; width: 1em; height: 1em; }
 .cv-resume-document .cv-card,
 .cv-resume-document .cv-card:hover {

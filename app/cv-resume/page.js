@@ -46,11 +46,7 @@ export default function CvResumePage() {
     <div className="content-wrap cv-resume-page">
       <div className="cv-actions">
         <PrintCvButton />
-        <a className="button button-secondary cv-pdf-download" href={`${assetPrefix}/rafi-ahammed-ullas-cv.pdf`} download="Rafi-Ahammed-Ullas-CV.pdf">Download CV as PDF</a>
-        <div className="cv-ats-options">
-          <a className="button button-primary cv-ats-download" href={`${assetPrefix}/rafi-ahammed-ullas-ats-cv.pdf`} download="Rafi-Ahammed-Ullas-ATS-CV.pdf">ATS CV with photo</a>
-          <a className="cv-ats-fallback" href={`${assetPrefix}/rafi-ahammed-ullas-ats-cv-no-photo.pdf`} download="Rafi-Ahammed-Ullas-ATS-CV-No-Photo.pdf" aria-label="Download ATS CV without photo">Without photo</a>
-        </div>
+        <a className="button button-primary cv-pdf-download" href={`${assetPrefix}/rafi-ahammed-ullas-cv.pdf`} download="Rafi-Ahammed-Ullas-CV.pdf">Download CV as PDF</a>
       </div>
       <article className="cv-resume-document">
         <header className="cv-resume-header">
@@ -97,10 +93,6 @@ export default function CvResumePage() {
                 <h3>AI Coding in Google Colab</h3>
                 <p>Worked on AI coding in Google Colab during a three-month attachment at BDSET, Hi-Tech Park, Rajshahi, and achieved good results. <a href="https://github.com/engrrafi866-cyber/Project" target="_blank" rel="noopener noreferrer">View project on GitHub</a>.</p>
               </div>
-              <div className="cv-entry">
-                <h3>Personal Portfolio Website</h3>
-                <p>Developed and deployed a responsive personal website showcasing skills, academic background, and projects.</p>
-              </div>
             </section>
 
             <section className="cv-card" aria-labelledby="cv-volunteering">
@@ -108,8 +100,7 @@ export default function CvResumePage() {
               <div className="cv-entry">
                 <h3>Volunteer — 20th Apex Astro-Olympiad 2025</h3>
                 <p className="cv-meta">Member, <a href="https://www.facebook.com/computersocietynbiu" target="_blank" rel="noopener noreferrer">Computer Society - NBIU</a></p>
-                <p>Department of Computer Science and Engineering (CSE), North Bengal International University.</p>
-                <p>Volunteered through the club at the event hosted by the Bangladesh Astronomical Association.</p>
+                <p>CSE Department, NBIU. Club volunteer at an event hosted by the Bangladesh Astronomical Association.</p>
                 <p><a href={`${assetPrefix}/certificates/apex-astro-olympiad-2025.webp`} target="_blank" rel="noopener noreferrer">View Certificate of Excellence in Volunteering</a></p>
               </div>
             </section>
