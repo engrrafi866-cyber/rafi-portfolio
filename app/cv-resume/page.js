@@ -127,6 +127,17 @@ export default function CvResumePage() {
           </div>
         </section>
 
+        <section className="cv-card" aria-labelledby="cv-volunteering">
+          <h2 id="cv-volunteering">Club Activities &amp; Volunteering</h2>
+          <div className="cv-entry">
+            <h3>Volunteer — 20th Apex Astro-Olympiad 2025</h3>
+            <p className="cv-meta">Member, <a href="https://www.facebook.com/computersocietynbiu" target="_blank" rel="noopener noreferrer">Computer Society - NBIU</a></p>
+            <p>Department of Computer Science and Engineering (CSE), North Bengal International University.</p>
+            <p>Volunteered through the club at the event hosted by the Bangladesh Astronomical Association.</p>
+            <p><a href={`${assetPrefix}/certificates/apex-astro-olympiad-2025.webp`} target="_blank" rel="noopener noreferrer">View Certificate of Excellence in Volunteering</a></p>
+          </div>
+        </section>
+
         <section className="cv-card">
           <h2>References</h2>
           <div className="cv-entry">
