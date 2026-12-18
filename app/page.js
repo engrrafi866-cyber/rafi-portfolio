@@ -126,6 +126,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </IdentityGallery>
 
       <section className="section-block portfolio-explorer" aria-label="Portfolio categories">
         <div className="reference-section-heading">
