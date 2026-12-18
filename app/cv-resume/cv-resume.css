@@ -32,7 +32,7 @@
 .cv-resume-document a:focus-visible { outline: 2px solid var(--cv-accent); outline-offset: 3px; }
 .cv-resume-header { padding: 0 0 12px; border-bottom: 2px solid var(--cv-accent); }
 .cv-header-layout { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; }
-.cv-header-copy h1 { margin: 0; font-size: clamp(1.35rem, 5vw, 2.55rem); line-height: 1.05; letter-spacing: -.045em; }
+.cv-header-copy h1 { margin: 0; font-size: clamp(1.25rem, 4.3vw, 2.18rem); font-weight: 800; line-height: 1.05; letter-spacing: -.04em; }
 .cv-header-copy > p { margin: 5px 0 8px; }
 .cv-profile-photo {
   display: block;
@@ -92,18 +92,9 @@
 .cv-table thead th { background: #f3f3f7; }
 .cv-table-meta { display: block; font-weight: 600; }
 .cv-more {
-  display: grid;
-  grid-template-columns: minmax(0, 2.25fr) minmax(0, 1fr);
-  align-items: stretch;
-  gap: 0 16px;
   border-top: 1px solid var(--cv-rule);
   margin-top: 12px;
 }
-.cv-resume-document .cv-more > .cv-card {
-  padding-inline-start: 16px;
-  border-inline-start: 1px solid var(--cv-rule) !important;
-}
-.cv-more-main { min-width: 0; }
 .cv-resume-document .cv-entry .cv-entry-action { margin-top: 4px; }
 .cv-entry-action a[href^="tel:"] { white-space: nowrap; }
 .cv-resume-document .cv-entry h3 { margin: 0; color: #111; font-weight: 750; font-size: .95em; line-height: 1.35; }
@@ -120,14 +111,6 @@
   .cv-table th, .cv-table td { padding: 4px 5px; }
 }
 
-@media screen and (max-width: 800px) {
-  .cv-more { grid-template-columns: minmax(0, 1fr); }
-  .cv-resume-document .cv-more > .cv-card {
-    padding-inline-start: 0;
-    border-inline-start: 0 !important;
-  }
-}
-
 @page { size: A4; margin: 10mm; }
 @media print {
   html, body { background: #fff !important; color: #111 !important; }
@@ -136,7 +119,7 @@
   .cv-resume-page { width: 100%; margin: 0; padding: 0; overflow: visible; }
   .cv-resume-document { border: 0; padding: 0; font-size: 9pt; line-height: 1.25; }
   .cv-resume-header { padding-bottom: 2mm; }
-  .cv-header-copy h1 { font-size: 19pt; }
+  .cv-header-copy h1 { font-size: 17pt; }
   .cv-profile-photo { width: 18mm; }
   .cv-resume-document .cv-card { padding-top: 2mm; }
   .cv-table th, .cv-table td { padding: 1mm 1.4mm; }
@@ -147,6 +130,5 @@
   }
   .cv-table thead { display: table-header-group; }
   .cv-table tr, .cv-entry, .cv-resume-header { break-inside: avoid; }
-  .cv-more { gap: 0 2mm; margin-top: 2mm; }
-  .cv-resume-document .cv-more > .cv-card { padding-inline-start: 2mm; }
+  .cv-more { margin-top: 2mm; }
 }
