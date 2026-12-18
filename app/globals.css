@@ -4135,3 +4135,197 @@ body {
     grid-row: 2;
   }
 }
+
+
+/* Persona-style full background hero while preserving the portfolio palette and data */
+.hero-with-background {
+  position: relative;
+  display: block;
+  min-height: clamp(520px, 58vw, 680px);
+  padding: clamp(62px, 9vw, 112px) clamp(28px, 7vw, 92px) 72px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: #171719;
+  box-shadow: none;
+}
+.hero-with-background .hero-background-layer.hero-media {
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #171719;
+}
+.hero-media-card,
+.hero-media-secondary {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+  box-shadow: none;
+}
+.hero-media-primary {
+  display: block;
+}
+.hero-media-card .hero-background-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% center;
+  filter: brightness(.58) saturate(.94) contrast(1.06);
+  transform: scale(1.02);
+}
+.hero-with-background .hero-background-shade {
+  position: absolute;
+  z-index: -2;
+  display: block;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(16, 16, 17, .97) 0%, rgba(16, 16, 17, .82) 36%, rgba(16, 16, 17, .38) 72%, rgba(16, 16, 17, .2) 100%),
+    linear-gradient(0deg, rgba(16, 16, 17, .72), transparent 42%, rgba(16, 16, 17, .24));
+}
+.hero-with-background .hero-copy {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  width: min(620px, 58%);
+  max-width: 620px;
+  margin: 0;
+  padding: 0;
+  align-items: flex-start;
+  text-align: left;
+}
+.hero-with-background .hero-portrait {
+  width: 112px;
+  margin: 0 0 18px;
+  padding: 7px;
+  border-color: rgba(255, 106, 50, .62);
+  background: rgba(20, 19, 21, .74);
+}
+.hero-with-background .hero-portrait::before {
+  top: -12px;
+  right: -12px;
+  background: var(--accent);
+}
+.hero-with-background .hero-socials,
+.hero-with-background .hero-actions {
+  justify-content: flex-start;
+}
+.hero-with-background .hero-background-progress {
+  right: clamp(22px, 4vw, 58px);
+  bottom: 26px;
+  z-index: 4;
+}
+.reference-section-heading {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+  margin: 0 0 26px;
+}
+.reference-section-heading .section-number {
+  margin: 0 0 8px;
+}
+.reference-section-heading h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 780;
+  letter-spacing: -.07em;
+  line-height: 1;
+}
+.portfolio-explorer {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.portfolio-explorer .category-grid-primary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.portfolio-explorer .category-card {
+  min-height: 230px;
+  border-color: rgba(255, 255, 255, .08);
+  border-radius: 4px;
+  background: #1a191b;
+}
+.portfolio-explorer .category-card:first-child {
+  border-color: rgba(255, 106, 50, .76);
+  background: var(--accent);
+  color: #0c0c0d;
+}
+.portfolio-explorer .category-card:first-child .category-title,
+.portfolio-explorer .category-card:first-child .category-teaser,
+.portfolio-explorer .category-card:first-child .category-icon {
+  color: #0c0c0d;
+}
+.portfolio-explorer .category-card summary,
+.portfolio-explorer .category-card[open] summary {
+  min-height: 230px;
+  padding: 70px 24px 24px;
+}
+.portfolio-explorer .category-icon {
+  top: 23px;
+  left: 24px;
+  width: 31px;
+  height: 31px;
+  transform: none;
+}
+.portfolio-explorer .category-icon svg {
+  width: 30px;
+  height: 30px;
+}
+.portfolio-explorer .category-card summary::after {
+  top: 21px;
+  right: 20px;
+  border-color: currentColor;
+}
+@media (max-width: 900px) {
+  .hero-with-background .hero-copy {
+    width: min(650px, 68%);
+  }
+  .portfolio-explorer .category-grid-primary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .hero-with-background {
+    min-height: 560px;
+    padding: 42px 22px 62px;
+  }
+  .hero-media-card .hero-background-image {
+    object-position: 64% center;
+  }
+  .hero-with-background .hero-copy {
+    width: 100%;
+    max-width: none;
+  }
+  .hero-with-background .hero-portrait {
+    width: 104px;
+  }
+  .portfolio-explorer .category-grid-primary {
+    grid-template-columns: 1fr;
+  }
+  .portfolio-explorer .category-card,
+  .portfolio-explorer .category-card summary,
+  .portfolio-explorer .category-card[open] summary {
+    min-height: 190px;
+  }
+  .portfolio-explorer .category-card summary,
+  .portfolio-explorer .category-card[open] summary {
+    padding: 58px 20px 20px;
+  }
+}

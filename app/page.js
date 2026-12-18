@@ -123,6 +123,10 @@ export default function HomePage() {
 
 
       <section className="section-block portfolio-explorer" aria-label="Portfolio categories">
+        <div className="reference-section-heading">
+          <p className="section-number">01.</p>
+          <h2>Portfolio</h2>
+        </div>
         <div className="category-grid category-grid-primary">
           <Category className="category-about" icon="about" label="About" title="The person behind the portfolio" teaser="Background, interests, and working style">
             <p className="category-paragraph">I’m Rafi Ahammed Ullas, a Computer Operator and CSE student interested in technology, creative skills, continuous learning, and discovering new places.</p>
