@@ -92,16 +92,17 @@
 .cv-table-meta { display: block; font-weight: 600; }
 .cv-more {
   display: grid;
-  grid-template-columns: minmax(0, 1.23fr) minmax(0, 1.02fr) minmax(0, .75fr);
+  grid-template-columns: minmax(0, 2.25fr) minmax(0, 1fr);
   align-items: stretch;
   gap: 0 16px;
   border-top: 1px solid var(--cv-rule);
   margin-top: 12px;
 }
-.cv-resume-document .cv-more > .cv-card + .cv-card {
+.cv-resume-document .cv-more > .cv-card {
   padding-inline-start: 16px;
   border-inline-start: 1px solid var(--cv-rule) !important;
 }
+.cv-more-main { min-width: 0; }
 .cv-resume-document .cv-entry .cv-entry-action { margin-top: 4px; }
 .cv-entry-action a[href^="tel:"] { white-space: nowrap; }
 .cv-resume-document .cv-entry h3 { margin: 0; color: #111; font-weight: 750; font-size: .95em; line-height: 1.35; }
@@ -120,7 +121,7 @@
 
 @media screen and (max-width: 800px) {
   .cv-more { grid-template-columns: minmax(0, 1fr); }
-  .cv-resume-document .cv-more > .cv-card + .cv-card {
+  .cv-resume-document .cv-more > .cv-card {
     padding-inline-start: 0;
     border-inline-start: 0 !important;
   }
@@ -146,5 +147,5 @@
   .cv-table thead { display: table-header-group; }
   .cv-table tr, .cv-entry, .cv-resume-header { break-inside: avoid; }
   .cv-more { gap: 0 2mm; margin-top: 2mm; }
-  .cv-resume-document .cv-more > .cv-card + .cv-card { padding-inline-start: 2mm; }
+  .cv-resume-document .cv-more > .cv-card { padding-inline-start: 2mm; }
 }

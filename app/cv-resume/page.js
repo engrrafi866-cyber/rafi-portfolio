@@ -82,34 +82,33 @@ export default function CvResumePage() {
         <CvTable id="cv-training" title="Industrial Attachment & Training" columns={["Training", "Details"]} rows={cvTables.training} />
 
         <div className="cv-more">
-          <section className="cv-card" aria-labelledby="cv-projects">
-            <h2 id="cv-projects">Projects</h2>
-            <div className="cv-entry">
-              <h3>Graphic Design</h3>
-              <p>Selected graphic design work is available in my Behance portfolio.</p>
-              <p className="cv-entry-action"><a href="https://www.behance.net/rafi66" target="_blank" rel="noopener noreferrer">View work on Behance</a></p>
-            </div>
-            <div className="cv-entry">
-              <h3>AI Coding in Google Colab</h3>
-              <p>Worked on AI coding in Google Colab during a three-month attachment at BDSET, Hi-Tech Park, Rajshahi, and achieved good results.</p>
-              <p className="cv-entry-action"><a href="https://github.com/engrrafi866-cyber/Project" target="_blank" rel="noopener noreferrer">View project on GitHub</a></p>
-            </div>
-            <div className="cv-entry">
-              <h3>Personal Portfolio Website</h3>
-              <p>Developed and deployed a responsive personal website showcasing skills, academic background, and projects.</p>
-            </div>
-          </section>
+          <div className="cv-more-main">
+            <section className="cv-card" aria-labelledby="cv-projects">
+              <h2 id="cv-projects">Projects</h2>
+              <div className="cv-entry">
+                <h3>Graphic Design</h3>
+                <p>Selected designs: <a href="https://www.behance.net/rafi66" target="_blank" rel="noopener noreferrer">View on Behance</a>.</p>
+              </div>
+              <div className="cv-entry">
+                <h3>AI Coding in Google Colab</h3>
+                <p>AI coding with good results during a three-month attachment at BDSET, Hi-Tech Park, Rajshahi. <a href="https://github.com/engrrafi866-cyber/Project" target="_blank" rel="noopener noreferrer">View project on GitHub</a>.</p>
+              </div>
+              <div className="cv-entry">
+                <h3>Personal Portfolio Website</h3>
+                <p>Built and deployed a responsive site showcasing skills, education, and projects.</p>
+              </div>
+            </section>
 
-          <section className="cv-card" aria-labelledby="cv-volunteering">
-            <h2 id="cv-volunteering">Club Activities &amp; Volunteering</h2>
-            <div className="cv-entry">
-              <h3>Volunteer — 20th Apex Astro-Olympiad 2025</h3>
-              <p className="cv-meta">Member, <a href="https://www.facebook.com/computersocietynbiu" target="_blank" rel="noopener noreferrer">Computer Society - NBIU</a></p>
-              <p>Department of Computer Science and Engineering (CSE), North Bengal International University.</p>
-              <p>Volunteered through the club at the event hosted by the Bangladesh Astronomical Association.</p>
-              <p className="cv-entry-action"><a href={`${assetPrefix}/certificates/apex-astro-olympiad-2025.webp`} target="_blank" rel="noopener noreferrer">View Certificate of Excellence in Volunteering</a></p>
-            </div>
-          </section>
+            <section className="cv-card" aria-labelledby="cv-volunteering">
+              <h2 id="cv-volunteering">Club Activities &amp; Volunteering</h2>
+              <div className="cv-entry">
+                <h3>Volunteer — 20th Apex Astro-Olympiad 2025</h3>
+                <p className="cv-meta">Member, <a href="https://www.facebook.com/computersocietynbiu" target="_blank" rel="noopener noreferrer">Computer Society - NBIU</a></p>
+                <p>Department of Computer Science and Engineering (CSE), North Bengal International University.</p>
+                <p>Volunteered through the club at the event hosted by the Bangladesh Astronomical Association. <a href={`${assetPrefix}/certificates/apex-astro-olympiad-2025.webp`} target="_blank" rel="noopener noreferrer">View Certificate of Excellence in Volunteering</a>.</p>
+              </div>
+            </section>
+          </div>
 
           <section className="cv-card" aria-labelledby="cv-references">
             <h2 id="cv-references">References</h2>
