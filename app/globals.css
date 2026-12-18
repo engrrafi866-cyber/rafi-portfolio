@@ -5454,3 +5454,206 @@ a:hover {
     font-size: 11px;
   }
 }
+
+
+/* Compact gallery controls and cards */
+.identity-gallery-shell {
+  margin: 12px 0 8px;
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(1, 5, 24, .3);
+}
+.identity-gallery-shell .identity-card {
+  min-height: 0;
+  padding: 20px 18px 18px;
+}
+.identity-gallery-bg {
+  inset: 10px;
+  border-radius: 12px;
+}
+.identity-gallery-arrow {
+  position: absolute;
+  z-index: 6;
+  top: 50%;
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(220, 228, 255, .62);
+  border-radius: 50%;
+  background: rgba(8, 18, 46, .78);
+  color: #fff;
+  cursor: pointer;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1;
+  transform: translateY(-50%);
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.identity-gallery-arrow:hover,
+.identity-gallery-arrow:focus-visible {
+  border-color: #a78bfa;
+  background: #7c62ef;
+  outline: none;
+  transform: translateY(-50%) scale(1.06);
+}
+.identity-gallery-arrow-prev { left: 12px; }
+.identity-gallery-arrow-next { right: 12px; }
+.identity-gallery-meta {
+  top: 10px;
+  right: 10px;
+  padding: 5px 9px;
+  font-size: 10px;
+}
+.identity-gallery-progress {
+  bottom: 10px;
+  gap: 4px;
+}
+.identity-gallery-progress span {
+  width: 6px;
+  height: 6px;
+}
+.identity-gallery-progress span.is-active {
+  width: 18px;
+}
+.identity-photo {
+  width: clamp(98px, 13vw, 170px);
+  margin-bottom: 10px;
+  padding: 5px;
+}
+.identity-content h1 {
+  font-size: clamp(1.45rem, 3.5vw, 2.55rem);
+}
+.identity-details {
+  gap: 5px;
+  margin-top: 10px;
+}
+.identity-details p {
+  font-size: clamp(.75rem, 1.1vw, .92rem);
+}
+.identity-detail-icon {
+  width: 19px;
+  height: 19px;
+}
+.identity-detail-icon svg {
+  width: 17px;
+  height: 17px;
+}
+.identity-socials {
+  gap: 6px !important;
+  margin-top: 13px !important;
+}
+.identity-socials .social-link {
+  width: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+}
+.identity-socials .social-icon,
+.identity-socials .social-icon-facebook,
+.identity-socials .social-icon-linkedin,
+.identity-socials .social-icon-behance,
+.identity-socials .social-icon-email,
+.identity-socials .social-icon-youtube,
+.identity-socials .social-icon-whatsapp {
+  width: 18px !important;
+  height: 18px !important;
+}
+.identity-actions {
+  gap: 8px;
+  width: min(100%, 320px);
+  margin-top: 13px;
+}
+.identity-actions .button {
+  min-height: 38px;
+  padding-inline: 10px;
+  font-size: 12px;
+}
+.portfolio-explorer {
+  padding: 0 0 18px !important;
+}
+.portfolio-explorer .category-grid-primary {
+  gap: 8px !important;
+}
+.portfolio-explorer .category-card {
+  min-height: 0;
+  border-radius: 10px !important;
+}
+.portfolio-explorer .category-card summary,
+.portfolio-explorer .category-card[open] summary {
+  min-height: 106px !important;
+  padding: 44px 12px 12px !important;
+}
+.portfolio-explorer .category-icon {
+  top: 12px;
+  width: 24px;
+  height: 24px;
+}
+.portfolio-explorer .category-icon svg {
+  width: 22px;
+  height: 22px;
+}
+@media (max-width: 560px) {
+  .identity-gallery-shell {
+    margin: 8px 0 6px;
+    border-radius: 12px;
+  }
+  .identity-gallery-bg {
+    inset: 7px;
+    border-radius: 10px;
+  }
+  .identity-gallery-shell .identity-card {
+    padding: 14px 10px 14px;
+  }
+  .identity-gallery-arrow {
+    width: 28px;
+    height: 28px;
+    font-size: 22px;
+  }
+  .identity-gallery-arrow-prev { left: 8px; }
+  .identity-gallery-arrow-next { right: 8px; }
+  .identity-photo {
+    width: 88px;
+    margin-bottom: 8px;
+  }
+  .identity-content h1 {
+    font-size: clamp(1.35rem, 7vw, 2rem);
+  }
+  .identity-details {
+    gap: 3px;
+    margin-top: 7px;
+  }
+  .identity-details p {
+    font-size: .68rem;
+  }
+  .identity-detail-icon {
+    width: 16px;
+    height: 16px;
+  }
+  .identity-detail-icon svg {
+    width: 15px;
+    height: 15px;
+  }
+  .identity-socials {
+    margin-top: 9px !important;
+  }
+  .identity-socials .social-link {
+    width: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+  }
+  .identity-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 280px);
+    margin-top: 9px;
+  }
+  .identity-actions .button {
+    min-height: 34px;
+    padding-inline: 7px;
+    font-size: 10px;
+  }
+  .portfolio-explorer .category-card summary,
+  .portfolio-explorer .category-card[open] summary {
+    min-height: 88px !important;
+    padding: 38px 10px 10px !important;
+  }
+}

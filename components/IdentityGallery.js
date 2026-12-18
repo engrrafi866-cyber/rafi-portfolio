@@ -37,6 +37,9 @@ export default function IdentityGallery({ children }) {
   }, [slides.length]);
 
   const current = slides[active] || fallbackSlide;
+  const goTo = (direction) => {
+    setActive((value) => (value + direction + slides.length) % slides.length);
+  };
 
   return (
     <section className="identity-gallery-shell" aria-label="Profile gallery">
@@ -44,6 +47,8 @@ export default function IdentityGallery({ children }) {
         <img key={active} className="identity-gallery-image" src={imagePath(current)} alt="" />
       </div>
       <div className="identity-gallery-overlay" aria-hidden="true" />
+      <button type="button" className="identity-gallery-arrow identity-gallery-arrow-prev" onClick={() => goTo(-1)} aria-label="Show previous gallery image">‹</button>
+      <button type="button" className="identity-gallery-arrow identity-gallery-arrow-next" onClick={() => goTo(1)} aria-label="Show next gallery image">›</button>
       <div className="identity-gallery-meta" aria-live="polite">Gallery · {active + 1} of {slides.length}</div>
       <div className="identity-gallery-progress" aria-hidden="true">
         {slides.map((slide, index) => (
