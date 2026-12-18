@@ -46,6 +46,7 @@
   display: block;
   width: clamp(60px, 12vw, 94px);
   height: auto;
+  object-fit: contain;
   border: 1px solid var(--cv-rule);
   border-radius: 8px;
 }

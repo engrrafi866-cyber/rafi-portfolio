@@ -2,49 +2,49 @@
   "education": [
     {
       "title": "B.Sc. in Computer Science and Engineering (CSE)",
-      "meta": "2024–Present · Batch 28",
+      "meta": "2024 – Present · Batch: 28th",
       "description": "North Bengal International University, Rajshahi."
     },
     {
       "title": "Four-Year Diploma in Engineering — Computer Technology",
-      "meta": "2023 · Session 2018–19 · CGPA 3.32/4.00",
+      "meta": "2023 · Session: 2018–19 · CGPA: 3.32 / 4.00",
       "description": "Rajshahi Polytechnic Institute, Rajshahi (Bangladesh Technical Education Board, Dhaka)."
     },
     {
-      "title": "Secondary School Certificate (SSC Vocational) — Computer & Information Technology",
-      "meta": "2018 · Session 2016 · GPA 4.93/5.00",
+      "title": "Secondary School Certificate (S.S.C. Vocational) — Computer & Information Technology",
+      "meta": "2018 · Session: 2016 · GPA: 4.93 / 5.00",
       "description": "Jotraghab Bilateral High School, Rajshahi (Bangladesh Technical Education Board, Dhaka)."
     }
   ],
   "skills": [
     {
       "title": "Office & Computer Operations",
-      "description": "Computer operation, office management, Microsoft Word, Excel and PowerPoint (MS Office)"
+      "description": "Computer Operation, Office Management, MS Word, MS Excel, MS PowerPoint"
     },
     {
       "title": "Typing & Language Proficiency",
-      "description": "English and Bangla; typing: 30 WPM in each"
+      "description": "English Typing (30 WPM), Bangla Typing (30 WPM), Bangla & English"
     },
     {
       "title": "Graphic Design & Programming",
-      "description": "Adobe Photoshop, Adobe Illustrator, Python and C (beginner), Google Colab (AI coding), IT support"
+      "description": "Adobe Photoshop, Adobe Illustrator, Python (Beginner), C Language (Beginner), Google Colab (AI Coding), IT Support"
     }
   ],
   "training": [
     {
       "title": "Industrial Attachment — AI Project (Google Colab)",
-      "meta": "2026 · 3 months · BDSET, Hi-Tech Park, Rajshahi",
-      "description": "AI coding in Google Colab; good results."
+      "meta": "2026 · 3 Months · BDSET, Hi-Tech Park, Rajshahi",
+      "description": "Worked on AI coding in Google Colab and achieved good results."
     },
     {
       "title": "Professional Training — Graphic Design",
-      "meta": "2024 · 3 months · RAJIT",
-      "description": "Hands-on digital design and print-ready document layout."
+      "meta": "2024 · 3 Months · RAJIT",
+      "description": "Completed hands-on training in digital graphic design and print-ready document layout."
     },
     {
       "title": "Industrial Attachment — Graphic Design",
-      "meta": "2023 · 3 months · ARODESK, Hi-Tech Park, Rajshahi",
-      "description": "Industry attachment in graphic design and visual production."
+      "meta": "2023 · 3 Months · ARODESK, Hi-Tech Park, Rajshahi",
+      "description": "Completed industry attachment in graphic design and visual production."
     }
   ]
 }

@@ -76,7 +76,7 @@ export default function CvResumePage() {
 
         <section className="cv-card">
           <h2>Career Summary</h2>
-          <p>Computer Operator with a four-year Diploma in Computer Technology (CGPA 3.32/4.00), now pursuing a B.Sc. in CSE. Seeking Computer Operator or IT Support roles in accurate documentation, office operations, and technical support.</p>
+          <p>Computer Operator with a Four-Year Diploma in Engineering in Computer Technology (CGPA 3.32/4.00), currently pursuing a B.Sc. in Computer Science and Engineering (CSE). Skilled in computer operation, office management, MS Word, MS Excel, MS PowerPoint, English and Bangla typing at 30 WPM, Adobe Photoshop, Adobe Illustrator, Python (Beginner), C Language (Beginner), Google Colab (AI Coding), and IT Support. Seeking a Computer Operator or IT Support position where I can contribute accurate documentation, efficient office operations, and reliable technical support.</p>
         </section>
 
         <CvTable id="cv-education" title="Education" columns={["Qualification", "Institution & results"]} rows={cvTables.education} />
@@ -91,15 +91,15 @@ export default function CvResumePage() {
               <h2 id="cv-projects">Projects</h2>
               <div className="cv-entry">
                 <h3>Graphic Design</h3>
-                <p>Selected designs: <a href="https://www.behance.net/rafi66" target="_blank" rel="noopener noreferrer">View on Behance</a>.</p>
+                <p>Selected graphic design work is available in my Behance portfolio: <a href="https://www.behance.net/rafi66" target="_blank" rel="noopener noreferrer">View work on Behance</a>.</p>
               </div>
               <div className="cv-entry">
                 <h3>AI Coding in Google Colab</h3>
-                <p>Three-month AI coding attachment at BDSET, Hi-Tech Park, Rajshahi; good results. <a href="https://github.com/engrrafi866-cyber/Project" target="_blank" rel="noopener noreferrer">View project on GitHub</a>.</p>
+                <p>Worked on AI coding in Google Colab during a three-month attachment at BDSET, Hi-Tech Park, Rajshahi, and achieved good results. <a href="https://github.com/engrrafi866-cyber/Project" target="_blank" rel="noopener noreferrer">View project on GitHub</a>.</p>
               </div>
               <div className="cv-entry">
                 <h3>Personal Portfolio Website</h3>
-                <p>Built and deployed a responsive portfolio for skills, education, and projects.</p>
+                <p>Developed and deployed a responsive personal website showcasing skills, academic background, and projects.</p>
               </div>
             </section>
 
@@ -109,7 +109,8 @@ export default function CvResumePage() {
                 <h3>Volunteer — 20th Apex Astro-Olympiad 2025</h3>
                 <p className="cv-meta">Member, <a href="https://www.facebook.com/computersocietynbiu" target="_blank" rel="noopener noreferrer">Computer Society - NBIU</a></p>
                 <p>Department of Computer Science and Engineering (CSE), North Bengal International University.</p>
-                <p>Volunteered through the club at the event hosted by the Bangladesh Astronomical Association. <a href={`${assetPrefix}/certificates/apex-astro-olympiad-2025.webp`} target="_blank" rel="noopener noreferrer">View Certificate of Excellence in Volunteering</a>.</p>
+                <p>Volunteered through the club at the event hosted by the Bangladesh Astronomical Association.</p>
+                <p><a href={`${assetPrefix}/certificates/apex-astro-olympiad-2025.webp`} target="_blank" rel="noopener noreferrer">View Certificate of Excellence in Volunteering</a></p>
               </div>
             </section>
           </div>
