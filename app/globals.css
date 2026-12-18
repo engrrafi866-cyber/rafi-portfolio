@@ -4089,3 +4089,49 @@ body {
   .gallery-lightbox-prev { left: 8px; }
   .gallery-lightbox-next { right: 8px; }
 }
+
+
+/* Desktop hero balance: photos on the left, profile and information on the right */
+@media (min-width: 761px) {
+  .hero-with-background {
+    grid-template-columns: minmax(0, 1.12fr) minmax(360px, .88fr);
+  }
+  .hero-with-background .hero-background-layer.hero-media {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .hero-with-background .hero-copy {
+    grid-column: 2;
+    grid-row: 1;
+    width: min(100%, 480px);
+    max-width: 480px;
+    align-items: center;
+    text-align: center;
+  }
+  .hero-with-background .hero-socials,
+  .hero-with-background .hero-actions {
+    justify-content: center;
+  }
+  .hero-background-progress {
+    right: auto;
+    left: clamp(18px, 3vw, 34px);
+  }
+}
+@media (max-width: 760px) {
+  .hero-with-background .hero-copy {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    max-width: none;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .hero-with-background .hero-socials,
+  .hero-with-background .hero-actions {
+    justify-content: flex-start;
+  }
+  .hero-with-background .hero-background-layer.hero-media {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
