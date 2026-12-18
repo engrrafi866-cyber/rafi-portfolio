@@ -4329,3 +4329,107 @@ body {
     padding: 58px 20px 20px;
   }
 }
+
+/* Split Persona hero: copy stays left while one rotating photo fills the right */
+.hero-with-background {
+  display: grid !important;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr) !important;
+  min-height: clamp(560px, 60vw, 720px) !important;
+  padding: 0 !important;
+  background: #171719 !important;
+}
+.hero-with-background .hero-background-layer.hero-media {
+  position: relative !important;
+  inset: auto !important;
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: clamp(560px, 60vw, 720px) !important;
+  z-index: 1 !important;
+  background: #171719 !important;
+}
+.hero-with-background .hero-media-card.hero-media-primary {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+}
+.hero-with-background .hero-media-card.hero-media-secondary {
+  display: none !important;
+}
+.hero-with-background .hero-media-card .hero-background-image {
+  object-position: center center !important;
+  filter: brightness(.72) saturate(.92) contrast(1.06) !important;
+}
+.hero-with-background .hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #171719 0%, rgba(23,23,25,.76) 9%, rgba(23,23,25,.16) 42%, rgba(23,23,25,0) 100%),
+    linear-gradient(0deg, rgba(23,23,25,.52), transparent 34%, rgba(23,23,25,.08));
+}
+.hero-with-background .hero-background-shade {
+  display: none !important;
+}
+.hero-with-background .hero-copy {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  align-self: stretch !important;
+  justify-content: center !important;
+  width: auto !important;
+  max-width: 620px !important;
+  margin: 0 !important;
+  padding: clamp(56px, 8vw, 110px) clamp(28px, 6vw, 92px) !important;
+  text-align: left !important;
+  align-items: flex-start !important;
+  z-index: 2 !important;
+}
+.hero-with-background .hero-portrait {
+  display: none !important;
+}
+.hero-with-background .hero-copy h1 {
+  max-width: 100%;
+  margin-top: 0;
+}
+.hero-with-background .hero-socials,
+.hero-with-background .hero-actions {
+  justify-content: flex-start !important;
+}
+.hero-with-background .hero-background-progress {
+  right: clamp(22px, 4vw, 58px) !important;
+  left: auto !important;
+  bottom: 24px !important;
+  z-index: 4 !important;
+}
+@media (max-width: 760px) {
+  .hero-with-background {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+  .hero-with-background .hero-copy {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    min-height: 450px;
+    padding: 48px 22px 42px !important;
+  }
+  .hero-with-background .hero-background-layer.hero-media {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    min-height: 360px !important;
+    height: 360px !important;
+  }
+  .hero-with-background .hero-media-card .hero-background-image {
+    object-position: center center !important;
+  }
+  .hero-with-background .hero-background-progress {
+    right: 22px !important;
+    bottom: 18px !important;
+  }
+}
