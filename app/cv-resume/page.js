@@ -15,7 +15,7 @@ function CvIcon({ name }) {
   if (name === "phone") return <svg {...common}><path d="M21 16.5v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3 5.7 2 2 0 0 1 5 3.5h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L9 11.1a16 16 0 0 0 4 4l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 2.1 2.4Z" /></svg>;
   if (name === "email") return <svg {...common}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>;
   if (name === "website") return <svg {...common}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" /></svg>;
-  return <SocialIcon name={name} />;
+  return <SocialIcon name={name} branded />;
 }
 
 function CvTable({ id, title, columns, rows }) {

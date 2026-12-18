@@ -119,7 +119,7 @@ export default function HomePage() {
               <p><span className="identity-detail-icon" aria-hidden="true"><CategoryIcon icon="education" /></span><span>CSE Student · Department of CSE</span></p>
               <p><span className="identity-detail-icon" aria-hidden="true"><CategoryIcon icon="skills" /></span><span>North Bengal International University (NBIU)</span></p>
             </div>
-            <SocialLinks className="identity-socials" />
+            <SocialLinks className="identity-socials" branded />
             <div className="identity-actions">
               <Link className="button button-primary" href="/cv-resume/">View my CV</Link>
               <a className="button button-secondary" href="mailto:engrrafi866@gmail.com">Email me</a>

@@ -1,9 +1,4 @@
 /* CV styles are scoped to the resume route. */
-.site-main:has(.cv-resume-page) {
-  background: #fff;
-  color: #111;
-  color-scheme: light;
-}
 .cv-resume-page {
   width: min(960px, calc(100% - 32px));
   margin: 0 auto;
@@ -17,7 +12,7 @@
   gap: 8px 12px;
 }
 .cv-actions { justify-content: flex-end; margin-bottom: 14px; }
-.cv-print-hint { margin: 0; color: #252525; font-size: 12px; }
+.cv-print-hint { margin: 0; color: var(--muted); font-size: 12px; }
 .cv-download-button svg { flex: none; }
 .cv-resume-document {
   --cv-rule: #d9dce2;
