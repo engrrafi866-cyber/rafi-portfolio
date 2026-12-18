@@ -118,6 +118,11 @@
   .cv-profile-photo { width: 18mm; }
   .cv-resume-document .cv-card { padding-top: 2mm; }
   .cv-table th, .cv-table td { padding: 1mm 1.4mm; }
+  html.motion-ready .cv-resume-document [data-site-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
   .cv-table thead { display: table-header-group; }
   .cv-table tr, .cv-entry, .cv-resume-header { break-inside: avoid; }
   .cv-more { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4mm; }

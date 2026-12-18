@@ -71,8 +71,8 @@ export default function CvResumePage() {
         </header>
 
         <section className="cv-card">
-          <h2>Professional Summary</h2>
-          <p>Computer Operator with a Four-Year Diploma in Engineering in Computer Technology (CGPA 3.32/4.00), currently pursuing a B.Sc. in Computer Science and Engineering (CSE). Skilled in computer operation, office management, MS Word, MS Excel, MS PowerPoint, English and Bangla typing at 30 WPM, Adobe Photoshop, Adobe Illustrator, Python (Beginner), C Language (Beginner), Google Colab (AI Coding), and IT Support. Seeking a Computer Operator or IT Support position where I can contribute accurate documentation, efficient office operations, and reliable technical support.</p>
+          <h2>Career Summary</h2>
+          <p>Computer Operator pursuing a B.Sc. in CSE, with a four-year Diploma in Engineering in Computer Technology (CGPA 3.32/4.00). Skilled in computer operations, office management, MS Word, Excel and PowerPoint, English and Bangla typing (30 WPM each), Adobe Photoshop and Illustrator, and IT support. Beginner in Python and C, with Google Colab AI coding experience. Seeking a Computer Operator or IT Support role focused on accurate documentation, efficient office operations and reliable support.</p>
         </section>
 
         <CvTable id="cv-education" title="Education" columns={["Qualification", "Institution & results"]} rows={cvTables.education} />
