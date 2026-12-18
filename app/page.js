@@ -76,9 +76,9 @@ function CategoryIcon({ icon }) {
   return <svg {...common}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>;
 }
 
-function Category({ icon, label, title, teaser, children, className = "" }) {
+function Category({ icon, label, title, teaser, children, className = "", id }) {
   return (
-    <HoverDetails className={"category-card " + className} name="home-category">
+    <HoverDetails id={id} className={"category-card " + className} name="home-category">
       <summary>
         <span className="category-icon" aria-hidden="true"><CategoryIcon icon={icon} /></span>
         <span className="category-title">{label}</span>
@@ -143,7 +143,7 @@ export default function HomePage() {
             <Link className="text-link" href="/about/">Read more about me</Link>
           </Category>
 
-          <Category icon="education" label="Education" title="From computer technology to CSE" teaser="Three milestones in my learning journey">
+          <Category id="education" icon="education" label="Education" title="From computer technology to CSE" teaser="Three milestones in my learning journey">
             <div className="education-grid">
               {education.map((item) => (
                 <article className="education-card" key={item.title}>

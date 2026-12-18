@@ -5897,3 +5897,77 @@ a:hover {
     font-size: clamp(1rem, 5.2vw, 1.45rem);
   }
 }
+
+
+/* Desktop header navigation and centered compact cards */
+@media (min-width: 1041px) {
+  .desktop-nav {
+    display: flex !important;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(7px, 1.1vw, 15px);
+    min-width: 0;
+  }
+  .desktop-nav a {
+    color: var(--muted);
+    font-size: clamp(10px, .9vw, 12px);
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .desktop-nav a:hover,
+  .desktop-nav a:focus-visible {
+    color: var(--accent);
+    outline: none;
+  }
+  .main-menu {
+    display: none !important;
+  }
+}
+.portfolio-explorer .category-card summary,
+.portfolio-explorer .category-card[open] summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70px !important;
+  padding: 28px 8px 8px !important;
+  text-align: center;
+}
+.portfolio-explorer .category-title {
+  display: block;
+  overflow: hidden;
+  max-width: 100%;
+  font-size: 10px !important;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.portfolio-explorer .category-teaser {
+  display: none !important;
+}
+.portfolio-explorer .category-icon {
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+}
+@media (max-width: 1040px) {
+  .desktop-nav {
+    display: none !important;
+  }
+  .mobile-site-menu,
+  .social-menu {
+    display: block;
+  }
+}
+@media (max-width: 560px) {
+  .portfolio-explorer .category-card summary,
+  .portfolio-explorer .category-card[open] summary {
+    min-height: 62px !important;
+    padding-top: 26px !important;
+  }
+  .portfolio-explorer .category-title {
+    font-size: 9px !important;
+  }
+}

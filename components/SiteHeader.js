@@ -14,6 +14,7 @@ const contactHref = "https://wa.me/8801708341448";
 const links = [
   { href: "/", label: "Home" },
   { href: "/about/", label: "About" },
+  { href: "/#education", label: "Education" },
   { href: "/skills/", label: "Skills" },
   { href: "/projects/", label: "Projects" },
   { href: "/gallery/", label: "Gallery" },
@@ -32,6 +33,9 @@ export default function SiteHeader() {
             <small>Portfolio · Rajshahi, Bangladesh</small>
           </span>
         </Link>
+        <nav className="desktop-nav" aria-label="Desktop navigation">
+          {links.map((link) => <Link href={link.href} key={link.href}>{link.label}</Link>)}
+        </nav>
         <HoverDetails className="main-menu" name="header-menu">
           <summary>Menu</summary>
           <nav className="menu-popover" aria-label="Main navigation">
