@@ -5355,14 +5355,16 @@ a:hover {
   pointer-events: none;
 }
 .identity-gallery-bg {
+  inset: 18px;
   z-index: -3;
   overflow: hidden;
+  border-radius: 18px;
 }
 .identity-gallery-image {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 560px;
+  min-height: 0;
   object-fit: cover;
   object-position: center;
   filter: brightness(.84) saturate(1.05) contrast(1.02);
@@ -5435,8 +5437,12 @@ a:hover {
     margin-top: 16px;
     border-radius: 18px;
   }
+  .identity-gallery-bg {
+    inset: 12px;
+    border-radius: 14px;
+  }
   .identity-gallery-image {
-    min-height: 620px;
+    min-height: 0;
   }
   .identity-gallery-shell .identity-card {
     min-height: 620px;
