@@ -16,7 +16,7 @@ export default function PrintCvButton() {
         </svg>
         <span>Print / save as PDF</span>
       </button>
-      <p className="cv-print-hint">Use your browser’s print dialog to print or save a PDF copy.</p>
+      <span className="cv-print-spacer" aria-hidden="true" />
     </div>
   );
 }

@@ -12,7 +12,12 @@
   gap: 8px 12px;
 }
 .cv-actions { justify-content: flex-end; margin-bottom: 14px; }
-.cv-print-hint { margin: 0; color: var(--muted); font-size: 12px; }
+.cv-print-spacer { font-size: 12px; user-select: none; }
+.cv-print-spacer::before {
+  /* Measure the previous hint in the same font without displaying it. */
+  content: "Use your browser’s print dialog to print or save a PDF copy.";
+  visibility: hidden;
+}
 .cv-download-button svg { flex: none; }
 .cv-resume-document {
   --cv-rule: #d9dce2;
