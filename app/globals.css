@@ -5971,3 +5971,19 @@ a:hover {
     font-size: 9px !important;
   }
 }
+
+
+/* Smaller footer text only; footer dimensions stay unchanged */
+.footer-bottom,
+.footer-bottom span,
+.footer-bottom a {
+  font-size: 10px;
+  line-height: 1.2;
+}
+@media (max-width: 560px) {
+  .footer-bottom,
+  .footer-bottom span,
+  .footer-bottom a {
+    font-size: 9px;
+  }
+}
