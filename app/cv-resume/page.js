@@ -46,7 +46,8 @@ export default function CvResumePage() {
     <div className="content-wrap cv-resume-page">
       <div className="cv-actions">
         <PrintCvButton />
-        <a className="button button-primary cv-pdf-download" href={`${assetPrefix}/rafi-ahammed-ullas-cv.pdf`} download="Rafi-Ahammed-Ullas-CV.pdf">Download CV as PDF</a>
+        <a className="button button-secondary cv-pdf-download" href={`${assetPrefix}/rafi-ahammed-ullas-cv.pdf`} download="Rafi-Ahammed-Ullas-CV.pdf">Download CV as PDF</a>
+        <a className="button button-primary cv-ats-download" href={`${assetPrefix}/rafi-ahammed-ullas-ats-cv.pdf`} download="Rafi-Ahammed-Ullas-ATS-CV.pdf">Download ATS CV (PDF)</a>
       </div>
       <article className="cv-resume-document">
         <header className="cv-resume-header">
@@ -72,7 +73,7 @@ export default function CvResumePage() {
 
         <section className="cv-card">
           <h2>Career Summary</h2>
-          <p>Computer Operator pursuing a B.Sc. in CSE, with a four-year Diploma in Engineering in Computer Technology (CGPA 3.32/4.00). Skilled in computer operations, office management, MS Word, Excel and PowerPoint, English and Bangla typing (30 WPM each), Adobe Photoshop and Illustrator, and IT support. Beginner in Python and C, with Google Colab AI coding experience. Seeking a Computer Operator or IT Support role focused on accurate documentation, efficient office operations and reliable support.</p>
+          <p>Computer Operator with a four-year Diploma in Computer Technology (CGPA 3.32/4.00), now pursuing a B.Sc. in CSE. Seeking Computer Operator or IT Support roles in accurate documentation, office operations, and technical support.</p>
         </section>
 
         <CvTable id="cv-education" title="Education" columns={["Qualification", "Institution & results"]} rows={cvTables.education} />
@@ -91,11 +92,11 @@ export default function CvResumePage() {
               </div>
               <div className="cv-entry">
                 <h3>AI Coding in Google Colab</h3>
-                <p>AI coding with good results during a three-month attachment at BDSET, Hi-Tech Park, Rajshahi. <a href="https://github.com/engrrafi866-cyber/Project" target="_blank" rel="noopener noreferrer">View project on GitHub</a>.</p>
+                <p>Three-month AI coding attachment at BDSET, Hi-Tech Park, Rajshahi; good results. <a href="https://github.com/engrrafi866-cyber/Project" target="_blank" rel="noopener noreferrer">View project on GitHub</a>.</p>
               </div>
               <div className="cv-entry">
                 <h3>Personal Portfolio Website</h3>
-                <p>Built and deployed a responsive site showcasing skills, education, and projects.</p>
+                <p>Built and deployed a responsive portfolio for skills, education, and projects.</p>
               </div>
             </section>
 
