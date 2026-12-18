@@ -1,0 +1,90 @@
+{
+  "source_site": {
+    "url": "https://rafi984.wordpress.com/",
+    "title": "Rafi Ahammed Ullas",
+    "description": "Personal website | Computer Science & Engineering | Design, learning & journeys",
+    "platform": "WordPress.com",
+    "status": "previously reported suspended",
+    "export_received": "2026-11-14",
+    "export_format": "WordPress WXR 1.2"
+  },
+  "exported_pages": [
+    {
+      "id": 1,
+      "slug": "about",
+      "title": "About"
+    },
+    {
+      "id": 6,
+      "slug": "cv-resume",
+      "title": "CV PDF"
+    },
+    {
+      "id": 7,
+      "slug": "home",
+      "title": "Home"
+    },
+    {
+      "id": 8,
+      "slug": "skills",
+      "title": "Skills"
+    },
+    {
+      "id": 9,
+      "slug": "projects",
+      "title": "Projects"
+    },
+    {
+      "id": 10,
+      "slug": "contact",
+      "title": "Let’s connect"
+    }
+  ],
+  "exported_site_components": [
+    "Main navigation",
+    "Header template part",
+    "Footer template part",
+    "Page and portfolio-home templates",
+    "Theme global style records"
+  ],
+  "media_attachments": [
+    {
+      "filename": "rafi-profile-photo.jpg",
+      "type": "image",
+      "bytes_in_xml": false,
+      "status": "Attachment metadata/reference only; local portrait is stored as public/cv-profile-photo.jpg."
+    },
+    {
+      "filename": "i-love-rajshahi-riverfront-01.jpg",
+      "type": "image",
+      "bytes_in_xml": false,
+      "status": "Attachment metadata/reference only; original binary is not present in this repository."
+    },
+    {
+      "filename": "i-love-rajshahi-sign-02.jpg",
+      "type": "image",
+      "bytes_in_xml": false,
+      "status": "Attachment metadata/reference only; original binary is not present in this repository."
+    },
+    {
+      "filename": "cv-2k26.pdf",
+      "type": "application/pdf",
+      "bytes_in_xml": false,
+      "status": "Two-page CV attachment metadata is present in WXR; the HTML CV page also supports browser print/save as PDF."
+    }
+  ],
+  "independent_portfolio_routes": [
+    "/",
+    "/about/",
+    "/skills/",
+    "/projects/",
+    "/cv-resume/",
+    "/contact/",
+    "/gallery/"
+  ],
+  "limitations": [
+    "WXR is a content export, not a complete WordPress backup.",
+    "The XML does not embed the media binaries referenced by attachment records.",
+    "WordPress database, users, roles, plugins, native comments, and all theme/runtime configuration are not included."
+  ]
+}
