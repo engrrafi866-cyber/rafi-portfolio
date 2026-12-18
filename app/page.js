@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import SocialLinks from "../components/SocialLinks";
 import HoverDetails from "../components/HoverDetails";
 import WhatsAppIcon from "../components/WhatsAppIcon";
 
@@ -94,6 +96,34 @@ export default function HomePage() {
   return (
     <div className="home-wrap">
 
+
+      <section className="identity-hero" aria-labelledby="identity-title">
+        <div className="identity-card">
+          <figure className="identity-photo">
+            <Image
+              src={`${assetPrefix}/cv-profile-photo.jpg`}
+              alt="Rafi Ahammed Ullas"
+              width={520}
+              height={650}
+              priority
+              quality={88}
+            />
+          </figure>
+          <div className="identity-content">
+            <h1 id="identity-title">Rafi Ahammed Ullas</h1>
+            <div className="identity-details" aria-label="Profile information">
+              <p><span className="identity-detail-icon" aria-hidden="true"><CategoryIcon icon="about" /></span><span>Computer Operator</span></p>
+              <p><span className="identity-detail-icon" aria-hidden="true"><CategoryIcon icon="education" /></span><span>CSE Student · Department of CSE</span></p>
+              <p><span className="identity-detail-icon" aria-hidden="true"><CategoryIcon icon="skills" /></span><span>North Bengal International University (NBIU)</span></p>
+            </div>
+            <SocialLinks className="identity-socials" />
+            <div className="identity-actions">
+              <Link className="button button-primary" href="/cv-resume/">View my CV</Link>
+              <a className="button button-secondary" href="mailto:engrrafi866@gmail.com">Email me</a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="section-block portfolio-explorer" aria-label="Portfolio categories">
         <div className="reference-section-heading">
