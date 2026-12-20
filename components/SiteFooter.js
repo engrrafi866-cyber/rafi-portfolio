@@ -4,7 +4,7 @@ export default function SiteFooter() {
       <div className="footer-inner">
         <div className="footer-bottom">
           <span>© 2027 All rights reserved.</span>
-          <span>Developed by <a href="https://www.facebook.com/rafiahammed66" rel="noopener noreferrer">Rafi Ahammed Ullas</a></span>
+          <span>Developed by <strong>Rafi Ahammed Ullas</strong></span>
         </div>
       </div>
     </footer>

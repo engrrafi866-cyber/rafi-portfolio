@@ -135,7 +135,7 @@
 @page { size: A4; margin: 10mm; }
 @media print {
   html, body { background: #fff !important; color: #111 !important; }
-  .skip-link, .site-header, .site-footer, .cv-actions, .facebook-post-popup { display: none !important; }
+  .skip-link, .site-header, .site-footer, .cv-actions { display: none !important; }
   .site-main:has(.cv-resume-page) { min-height: 0; }
   .cv-resume-page { width: 100%; margin: 0; padding: 0; overflow: visible; }
   .cv-resume-document { border: 0; padding: 0; font-size: 9pt; line-height: 1.25; }

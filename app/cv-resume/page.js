@@ -62,7 +62,6 @@ export default function CvResumePage() {
                 <a className="cv-social-item" href="https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/" target="_blank" rel="noopener noreferrer"><CvIcon name="linkedin" /><span>LinkedIn</span></a>
                 <a className="cv-social-item" href="https://www.behance.net/rafi66" target="_blank" rel="noopener noreferrer"><CvIcon name="behance" /><span>Behance</span></a>
                 <a className="cv-social-item" href={`${assetPrefix}/`} aria-label="Portfolio website"><CvIcon name="website" /><span>Portfolio</span></a>
-                <a className="cv-social-item" href="https://www.facebook.com/rafiahammed66" target="_blank" rel="noopener noreferrer"><CvIcon name="facebook" /><span>Facebook</span></a>
                 <a className="cv-social-item" href="https://www.youtube.com/@rs-866" target="_blank" rel="noopener noreferrer"><CvIcon name="youtube" /><span>YouTube</span></a>
               </nav>
             </div>
@@ -100,7 +99,7 @@ export default function CvResumePage() {
             <h2 id="cv-volunteering">Club Activities &amp; Volunteering</h2>
             <div className="cv-entry">
               <h3>Volunteer — 20th Apex Astro-Olympiad 2025</h3>
-              <p className="cv-meta">Member, <a href="https://www.facebook.com/computersocietynbiu" target="_blank" rel="noopener noreferrer">Computer Society - NBIU</a></p>
+              <p className="cv-meta">Member, Computer Society - NBIU</p>
               <p>CSE Department, NBIU. Club volunteer at an event hosted by the Bangladesh Astronomical Association.</p>
               <p><a href={`${assetPrefix}/certificates/apex-astro-olympiad-2025.webp`} target="_blank" rel="noopener noreferrer">View Certificate of Excellence in Volunteering</a></p>
             </div>

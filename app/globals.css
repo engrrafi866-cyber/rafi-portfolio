@@ -558,7 +558,6 @@ button { font: inherit; }
 .social-link:hover { border-color: var(--accent); color: var(--accent); }
 .social-icon { display: inline-grid; width: 22px; height: 22px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: var(--soft); color: var(--mint); }
 .social-icon svg { display: block; }
-.social-icon-facebook { border-radius: 6px; background: #1877f2; color: #fff; }
 .social-icon-linkedin { border-radius: 5px; background: #0a66c2; color: #fff; }
 .social-icon-email { background: var(--soft); color: var(--mint); }
 .social-icon-youtube { width: 24px; height: 20px; border-radius: 0; background: transparent; color: #ff0033; }
@@ -583,7 +582,6 @@ button { font: inherit; }
   white-space: nowrap;
 }
 .hero-socials .social-icon,
-.hero-socials .social-icon-facebook,
 .hero-socials .social-icon-linkedin,
 .hero-socials .social-icon-email,
 .hero-socials .social-icon-youtube {
@@ -1647,7 +1645,6 @@ html.motion-ready [data-site-reveal] {
   flex: 0 0 auto;
 }
 .hero-socials .social-icon,
-.hero-socials .social-icon-facebook,
 .hero-socials .social-icon-linkedin,
 .hero-socials .social-icon-behance,
 .hero-socials .social-icon-email,
@@ -2004,344 +2001,6 @@ canvas {
   .social-popover {
     width: min(246px, calc(100vw - 24px));
   }
-}
-
-
-/* Facebook post popup */
-.facebook-post-popup {
-  position: fixed;
-  z-index: 100;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  background: rgba(0, 0, 0, .8);
-  backdrop-filter: blur(5px);
-}
-.facebook-post-popup-panel {
-  width: min(560px, 100%);
-  max-height: min(90svh, 760px);
-  overflow: auto;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: #101011;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, .62);
-}
-.facebook-post-popup-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 16px 18px 12px;
-  border-bottom: 1px solid var(--line);
-}
-.facebook-post-popup-kicker {
-  margin: 0 0 3px;
-  color: var(--accent);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-.facebook-post-popup-header h2 {
-  margin: 0;
-  color: var(--ink);
-  font-size: 18px;
-  line-height: 1.25;
-}
-.facebook-post-popup-close {
-  display: grid;
-  width: 32px;
-  height: 32px;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-  font-size: 25px;
-  line-height: 1;
-}
-.facebook-post-popup-close:hover,
-.facebook-post-popup-close:focus-visible {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-.facebook-post-popup-frame {
-  padding: 12px;
-}
-.facebook-post-popup-frame iframe {
-  display: block;
-  width: 100%;
-  min-height: 430px;
-  border: 0;
-  border-radius: 10px;
-  background: #fff;
-}
-.facebook-post-popup-link {
-  display: inline-flex;
-  margin: 0 18px 18px;
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 750;
-  text-decoration: none;
-}
-.facebook-post-popup-link:hover {
-  color: var(--ink);
-}
-@media (max-width: 600px) {
-  .facebook-post-popup {
-    padding: 10px;
-  }
-  .facebook-post-popup-panel {
-    max-height: 88svh;
-    border-radius: 15px;
-  }
-  .facebook-post-popup-header {
-    padding: 13px 14px 10px;
-  }
-  .facebook-post-popup-frame {
-    padding: 8px;
-  }
-  .facebook-post-popup-frame iframe {
-    min-height: 360px;
-  }
-  .facebook-post-popup-link {
-    margin: 0 14px 14px;
-  }
-}
-
-
-.facebook-post-fallback {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  margin-bottom: 10px;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #171719;
-}
-.facebook-post-fallback-icon {
-  display: grid;
-  width: 30px;
-  height: 30px;
-  flex: 0 0 auto;
-  place-items: center;
-  border-radius: 8px;
-  background: #1877f2;
-  color: #fff;
-  font: 800 22px/1 Arial, sans-serif;
-}
-.facebook-post-fallback strong {
-  display: block;
-  color: var(--ink);
-  font-size: 13px;
-}
-.facebook-post-fallback p {
-  margin: 2px 0 0;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.35;
-}
-.facebook-post-fallback-button {
-  display: inline-flex;
-  min-height: 30px;
-  flex: 0 0 auto;
-  align-items: center;
-  margin-left: auto;
-  padding: 0 10px;
-  border: 1px solid #1877f2;
-  border-radius: 999px;
-  color: #6eabff;
-  font-size: 11px;
-  font-weight: 750;
-  text-decoration: none;
-}
-.facebook-post-fallback-button:hover {
-  background: #1877f2;
-  color: #fff;
-}
-@media (max-width: 600px) {
-  .facebook-post-fallback {
-    align-items: flex-start;
-    flex-wrap: wrap;
-  }
-  .facebook-post-fallback-button {
-    margin-left: 41px;
-  }
-}
-
-
-/* Compact Facebook popup without a blank embed area */
-.facebook-post-popup {
-  padding: 12px;
-}
-.facebook-post-popup-panel {
-  width: min(420px, 100%);
-  max-height: none;
-  overflow: hidden;
-  border-radius: 15px;
-}
-.facebook-post-popup-header {
-  padding: 12px 14px 9px;
-}
-.facebook-post-popup-header h2 {
-  font-size: 16px;
-}
-.facebook-post-popup-frame {
-  padding: 10px;
-}
-.facebook-post-fallback {
-  margin-bottom: 0;
-  padding: 10px;
-}
-.facebook-post-fallback p {
-  font-size: 10px;
-}
-.facebook-post-fallback-button {
-  min-height: 28px;
-  padding-inline: 9px;
-  font-size: 10px;
-}
-.facebook-post-popup-link {
-  margin: 0 14px 13px;
-  font-size: 12px;
-}
-@media (max-width: 600px) {
-  .facebook-post-popup {
-    padding: 10px;
-  }
-  .facebook-post-popup-panel {
-    width: min(390px, 100%);
-    max-height: none;
-  }
-  .facebook-post-popup-header {
-    padding: 11px 12px 8px;
-  }
-  .facebook-post-popup-frame {
-    padding: 8px;
-  }
-  .facebook-post-popup-link {
-    margin: 0 12px 11px;
-  }
-}
-
-
-.facebook-post-embed {
-  display: none;
-  margin-top: 10px;
-  overflow: hidden;
-  border-radius: 10px;
-}
-.facebook-post-embed.is-loaded {
-  display: block;
-}
-.facebook-post-embed iframe {
-  display: block;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-height: 0 !important;
-  border: 0;
-}
-
-
-.facebook-post-embed.is-loaded iframe {
-  display: block;
-  width: 100% !important;
-  height: 360px;
-  min-height: 300px !important;
-  border: 0;
-  border-radius: 10px;
-}
-@media (max-width: 600px) {
-  .facebook-post-embed.is-loaded iframe {
-    height: 300px;
-    min-height: 250px !important;
-  }
-}
-
-
-.facebook-profile-preview {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #171719;
-}
-.facebook-profile-avatar {
-  display: grid;
-  width: 38px;
-  height: 38px;
-  flex: 0 0 auto;
-  place-items: center;
-  border-radius: 50%;
-  background: #1877f2;
-  color: #fff;
-  font: 800 27px/1 Arial, sans-serif;
-}
-.facebook-profile-copy {
-  min-width: 0;
-  display: grid;
-  gap: 2px;
-}
-.facebook-profile-copy strong {
-  color: var(--ink);
-  font-size: 13px;
-}
-.facebook-profile-copy span {
-  color: var(--muted);
-  font-size: 11px;
-}
-@media (max-width: 600px) {
-  .facebook-profile-preview {
-    flex-wrap: wrap;
-  }
-  .facebook-profile-preview .facebook-post-fallback-button {
-    margin-left: 49px;
-  }
-}
-
-
-.facebook-profile-preview {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 11px;
-}
-.facebook-profile-photo {
-  display: block;
-  width: 64px;
-  height: 64px;
-  border: 2px solid var(--accent);
-  border-radius: 14px;
-  object-fit: cover;
-  background: #fff;
-}
-@media (max-width: 600px) {
-  .facebook-profile-preview {
-    grid-template-columns: 56px minmax(0, 1fr);
-  }
-  .facebook-profile-photo {
-    width: 56px;
-    height: 56px;
-  }
-  .facebook-profile-preview .facebook-post-fallback-button {
-    grid-column: 2;
-    justify-self: start;
-    margin-left: 0;
-  }
-}
-
-
-/* Keep the site visible behind the profile popup */
-.facebook-post-popup {
-  background: rgba(0, 0, 0, .32);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
 }
 
 
@@ -3154,7 +2813,7 @@ body {
 .footer-bottom {
   color: #fff;
 }
-.footer-bottom a {
+.footer-bottom strong {
   color: #fff !important;
 }
 @media (max-width: 760px) {
@@ -3432,7 +3091,7 @@ body {
 .footer-bottom {
   color: #fff;
 }
-.footer-bottom a {
+.footer-bottom strong {
   color: #fff !important;
 }
 
@@ -3691,7 +3350,7 @@ body {
   font-size: 12px;
   line-height: 1.45;
 }
-.footer-bottom a {
+.footer-bottom strong {
   font-weight: 800;
   text-decoration: none;
 }
@@ -4478,7 +4137,6 @@ body {
   display: none !important;
 }
 .hero-with-background .hero-socials .social-icon,
-.hero-with-background .hero-socials .social-icon-facebook,
 .hero-with-background .hero-socials .social-icon-linkedin,
 .hero-with-background .hero-socials .social-icon-behance,
 .hero-with-background .hero-socials .social-icon-email,
@@ -4517,7 +4175,6 @@ body {
     min-height: 36px !important;
   }
   .hero-with-background .hero-socials .social-icon,
-  .hero-with-background .hero-socials .social-icon-facebook,
   .hero-with-background .hero-socials .social-icon-linkedin,
   .hero-with-background .hero-socials .social-icon-behance,
   .hero-with-background .hero-socials .social-icon-email,
@@ -4665,7 +4322,6 @@ a:hover {
   background: transparent !important;
   color: currentColor !important;
 }
-.hero-with-background .hero-socials .social-icon-facebook,
 .hero-with-background .hero-socials .social-icon-linkedin {
   background: transparent !important;
 }
@@ -4827,11 +4483,8 @@ a:hover {
   background: #060b1e !important;
 }
 .footer-bottom,
-.footer-bottom a {
+.footer-bottom strong {
   color: #dfe3ff !important;
-}
-.footer-bottom a:hover {
-  color: #a78bfa !important;
 }
 .notice-track a {
   color: #aeb8d5 !important;
@@ -5284,7 +4937,6 @@ a:hover {
   display: none !important;
 }
 .identity-socials .social-icon,
-.identity-socials .social-icon-facebook,
 .identity-socials .social-icon-linkedin,
 .identity-socials .social-icon-behance,
 .identity-socials .social-icon-email,
@@ -5549,7 +5201,6 @@ a:hover {
   min-height: 34px !important;
 }
 .identity-socials .social-icon,
-.identity-socials .social-icon-facebook,
 .identity-socials .social-icon-linkedin,
 .identity-socials .social-icon-behance,
 .identity-socials .social-icon-email,
@@ -5801,7 +5452,6 @@ a:hover {
   min-height: 28px !important;
 }
 .identity-socials .social-icon,
-.identity-socials .social-icon-facebook,
 .identity-socials .social-icon-linkedin,
 .identity-socials .social-icon-behance,
 .identity-socials .social-icon-email,
@@ -5976,14 +5626,14 @@ a:hover {
 /* Smaller footer text only; footer dimensions stay unchanged */
 .footer-bottom,
 .footer-bottom span,
-.footer-bottom a {
+.footer-bottom strong {
   font-size: 10px;
   line-height: 1.2;
 }
 @media (max-width: 560px) {
   .footer-bottom,
   .footer-bottom span,
-  .footer-bottom a {
+  .footer-bottom strong {
     font-size: 9px;
   }
 }

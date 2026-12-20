@@ -8,10 +8,6 @@ export function SocialIcon({ name, branded = false }) {
     "aria-hidden": true
   };
 
-  if (name === "facebook") {
-    return <svg {...common}>{branded && <circle cx="12" cy="12" r="11" fill="#0866ff" />}<path fill={branded ? "#fff" : "currentColor"} transform={branded ? "translate(.5 0)" : undefined} d="M13.2 21v-8.2H16l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2H6.6v3.2h2.9V21z" /></svg>;
-  }
-
   if (name === "linkedin") {
     return <svg {...common}>{branded && <rect x="1" y="1" width="22" height="22" rx="3" fill="#0a66c2" />}<path fill={branded ? "#fff" : "currentColor"} transform={branded ? "translate(2 2.5) scale(.8)" : undefined} d="M5.1 8.8h3.2V20H5.1zM6.7 4a1.9 1.9 0 1 0 0 3.8A1.9 1.9 0 0 0 6.7 4M10.6 8.8h3.1v1.5c.6-1 1.6-1.8 3.4-1.8 3.2 0 3.8 2.1 3.8 4.9V20h-3.2v-6.1c0-1.4 0-3.2-1.9-3.2s-2.2 1.5-2.2 3.1V20h-3.1z" /></svg>;
   }
@@ -36,7 +32,6 @@ export function SocialIcon({ name, branded = false }) {
 }
 
 const links = [
-  { label: "Facebook", href: "https://www.facebook.com/rafiahammed66", icon: "facebook", external: true },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/", icon: "linkedin", external: true },
   { label: "Behance", href: "https://www.behance.net/rafi66", icon: "behance", external: true },
   { label: "Email", href: "mailto:engrrafi866@gmail.com", icon: "email", external: false },
